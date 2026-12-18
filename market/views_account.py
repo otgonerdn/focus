@@ -9,6 +9,7 @@ from .decorators import customer_required
 from .forms import OpenStoreForm, PhoneLoginForm, ProfileForm, RegisterForm, SellerRegisterForm
 from .services import CartService, ServiceError, open_store_for, register_customer, register_seller
 
+
 def _next(request, default='market:home'):
     target = request.POST.get('next') or request.GET.get('next') or ''
     if target and url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()}, require_https=request.is_secure()):

@@ -1,5 +1,4 @@
 from datetime import timedelta
-from decimal import Decimal
 
 from django.test import TestCase
 from django.urls import reverse
@@ -7,7 +6,7 @@ from django.utils import timezone
 
 from market.models import Delivery, Order, OrderSource, Payout, PaymentMethod, PaymentStatus, PlatformSettings, Review, SubStatus
 from market.services import (
-    ServiceError, advance_sub_order, confirm_transfer, place_chat_order, place_order, receipt_of, report_transfer, vat_included,
+    ServiceError, advance_sub_order, confirm_transfer, place_chat_order, place_order, receipt_of, vat_included,
 )
 from market.trust import MIN_ORDERS, stock_forecast, trust_of, watchlist
 
@@ -254,7 +253,6 @@ class ChatOrderLinkTests(TestCase):
         self.assertNotContains(r, '5000000000')
 
 
-
 class SellerChatViewTests(TestCase):
     def setUp(self):
         self.store = make_store('99110000', 'Mine')
@@ -408,4 +406,3 @@ class TrustViewsTests(TestCase):
         r = self.client.get(reverse('market:manage'))
         self.assertContains(r, 'Анхаарах дэлгүүр')
         self.assertContains(r, 'Mine')
-

@@ -15,7 +15,7 @@ from django.db.models import Avg, Count, Sum
 from django.utils import timezone
 
 from .models import (
-    LIVE_STATUSES, OrderItem, OrderSource, PaymentMethod, Product, ProductStatus, Review, Store, StoreStatus, SubOrder, SubStatus,
+    LIVE_STATUSES, OrderItem, OrderSource, PaymentMethod, ProductStatus, Review, Store, StoreStatus, SubOrder, SubStatus,
 )
 
 # A paid order that is still not shipped after this long counts as "left waiting".

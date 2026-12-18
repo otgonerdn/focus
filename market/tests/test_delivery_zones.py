@@ -2,7 +2,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from market import locations
-from market.models import Order, PaymentMethod, Product
+from market.models import Order
 from market.services import ServiceError, delivery_for, place_order, zone_summary, CartService
 
 from .factories import PASSWORD, make_customer, make_product, make_store

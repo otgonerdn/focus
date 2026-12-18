@@ -167,7 +167,6 @@ class StoreSettingsForm(forms.ModelForm):
             'accepts_cod': forms.CheckboxInput(attrs={'class': 'h-4 w-4 accent-[#2b7fff]'}),
         }
 
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if not getattr(settings, 'FOCUS_EXTRAS', False):

@@ -93,7 +93,7 @@ class CoreModeHidesExtras(TestCase):
             self.assertNotContains(page, extra)
 
     def test_shop_shows_no_favourites_trust_or_receipts(self):
-        customer = make_customer()
+        make_customer()
         self.client.login(username='99887766', password=PASSWORD)
         self.assertNotContains(self.client.get(reverse('market:catalog')), 'fav=1')
         self.assertNotContains(self.client.get(reverse('market:product', args=[self.p.pk])), 'Шинэ дэлгүүр')
@@ -214,7 +214,7 @@ class CoreModeHidesExtras(TestCase):
 
 class ExtrasCanBeSwitchedOn(TestCase):
     def test_default_test_run_has_them_on(self):
-        store = make_store('99110000', 'Mine')
+        make_store('99110000', 'Mine')
         self.client.login(username='99110000', password=PASSWORD)
         self.assertContains(self.client.get(reverse('market:seller_products')), '>Чат захиалга<')
         self.assertEqual(self.client.get(reverse('market:seller_chat')).status_code, 200)
