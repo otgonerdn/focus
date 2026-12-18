@@ -63,7 +63,7 @@ Focus үүнийг дарж бичээгүй тул анхдагч хэвээр�
 upload хийвэл `ValidationError` өгнө). **Нээлттэй асуудал:** файлын хэмжээний дээд хязгаар
 (`FILE_UPLOAD_MAX_MEMORY_SIZE`) эсвэл custom `clean_image()` validator тодорхой биш
 тодорхойлогдоогүй — хэт том файл серверийн санах ойг дүүргэж болзошгүй. Энэ нь цаашдын
-сайжруулалтын жагсаалтад орно (`docs/lab-reports/backlog.md`).
+сайжруулалтын жагсаалтад орно (BL-05, [`lab2-user-stories-backlog.md`](lab2-user-stories-backlog.md)).
 
 ## 9. ALLOWED_HOSTS ба Host header halдлага
 
