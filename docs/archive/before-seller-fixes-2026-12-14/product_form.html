@@ -1,0 +1,32 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}{% if editing %}Бараа засах{% else %}Бараа нэмэх{% endif %}{% endblock %}
+{% block seller %}
+<h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">{% if editing %}Бараа засах{% else %}Бараа нэмэх{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" data-validate novalidate class="card-soft max-w-2xl space-y-4 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">{% csrf_token %}
+  {% if form.non_field_errors %}<p role="alert" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">{{ form.non_field_errors.0 }}</p>{% endif %}
+  <div class="grid gap-3 sm:grid-cols-2">
+    {% include 'market/partials/field.html' with f=form.name cls='sm:col-span-2' %}
+    {% include 'market/partials/field.html' with f=form.category %}
+    {% include 'market/partials/field.html' with f=form.status %}
+    {% include 'market/partials/field.html' with f=form.price %}
+    {% include 'market/partials/field.html' with f=form.stock %}
+    <div class="sm:col-span-2">
+      <p class="mb-1 text-xs font-medium text-slate-600 dark:text-slate-300">Зураг</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-mk-line bg-slate-50 text-slate-300 dark:border-slate-700 dark:bg-slate-800">
+          {% if editing and editing.picture %}<img src="{{ editing.picture }}" alt="" class="h-full w-full object-cover">{% else %}{% icon 'image-plus' 20 %}{% endif %}
+        </span>
+        <label class="press cursor-pointer rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">Зураг оруулах<input type="file" name="image" accept="image/*" class="sr-only"></label>
+        <input name="image_url" value="{{ form.image_url.value|default:'' }}" placeholder="эсвэл зургийн холбоос" aria-label="Зургийн холбоос" class="fld min-w-52 flex-1">
+      </div>
+      {{ form.image.errors }}{{ form.image_url.errors }}
+    </div>
+    {% include 'market/partials/field.html' with f=form.description cls='sm:col-span-2' %}
+  </div>
+  <div class="flex gap-2">
+    <button class="press flex items-center gap-1.5 rounded-xl bg-mk px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-mk/25 transition-opacity hover:opacity-90">Хадгалах</button>
+    <a href="{% url 'market:seller_products' %}" class="press rounded-full border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 dark:border-slate-700 dark:text-slate-300">Болих</a>
+  </div>
+</form>
+{% endblock %}

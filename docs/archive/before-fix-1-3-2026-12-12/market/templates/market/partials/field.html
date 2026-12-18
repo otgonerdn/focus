@@ -1,0 +1,13 @@
+{% load market_extras %}
+{# A form field: small label, control, red message. A password gets an eye button (shown only when JavaScript runs). #}
+<div class="flex flex-col gap-1 {{ cls }}" data-field>
+  <label for="{{ f.id_for_label }}" class="text-xs font-medium text-slate-600 dark:text-slate-300">{{ f.label }}</label>
+  {% if f.field.widget.input_type == 'password' %}
+  <div class="relative [&>input]:pr-11">
+    {{ f }}
+    <button type="button" data-pw-toggle hidden aria-label="Нууц үг харах" aria-pressed="false" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-slate-400 transition-colors hover:text-mk focus-visible:text-mk"><span data-eye>{% icon 'eye' 18 %}</span><span data-eye-off hidden>{% icon 'eye-off' 18 %}</span></button>
+  </div>
+  {% else %}{{ f }}{% endif %}
+  <span role="alert" data-error class="text-[11px] leading-snug font-medium text-red-500 dark:text-red-400" {% if not f.errors %}hidden{% endif %}>{% for e in f.errors %}{{ e }}{% endfor %}</span>
+  {% if f.help_text and not f.errors %}<span data-help class="text-[11px] leading-snug text-slate-400">{{ f.help_text }}</span>{% endif %}
+</div>

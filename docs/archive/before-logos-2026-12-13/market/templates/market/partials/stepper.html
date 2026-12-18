@@ -1,0 +1,11 @@
+{% load market_extras %}
+{# step: 1 = address, 2 = payment, 3 = done. Mirrors the stepper of the Next.js checkout. #}
+<ol class="mx-auto flex max-w-md items-center gap-2" aria-label="Захиалгын алхам">
+  {% for n, label in steps %}
+  <li class="flex flex-1 items-center gap-2">
+    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold {% if n <= at %}bg-emerald-500 text-white{% elif n == at|add:1 %}bg-mk text-white{% else %}bg-slate-200 text-slate-500 dark:bg-slate-700{% endif %}">{% if n <= at %}{% icon 'check' 14 %}{% else %}{{ n }}{% endif %}</span>
+    <span class="text-xs font-medium {% if n == at|add:1 %}text-slate-900 dark:text-slate-100{% else %}text-slate-400{% endif %}">{{ label }}</span>
+    {% if not forloop.last %}<span class="h-px flex-1 bg-slate-200 dark:bg-slate-700"></span>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,52 @@
+---
+title: "Control ба Entity · Хэрэглэгч: цуцлах, хүлээн авах, үнэлэх (UC5, UC6, UC6a)"
+config:
+  layout: elk
+---
+classDiagram
+    direction TB
+    class CancelOrderController["MOCK07 · MOCK08 · UC5 · CancelOrderController"] {
+        <<Control>>
+        -currentCustomer : Customer
+        -order : Order
+        +showOrder(number) Order
+        +cancelOrder(order)
+    }
+    class ReceiptController["MOCK07 · MOCK08 · UC6 · ReceiptController"] {
+        <<Control>>
+        -currentCustomer : Customer
+        -subOrder : SubOrder
+        +confirmReceived(subOrder)
+    }
+    class ReviewController["MOCK09 · UC6a · ReviewController"] {
+        <<Control>>
+        -currentCustomer : Customer
+        -order : Order
+        +showReviewForm(order)
+        +rateProduct(order, product, rating, comment) Review
+    }
+    class Customer { <<Entity>> }
+    class Order { <<Entity>> }
+    class SubOrder { <<Entity>> }
+    class OrderItem { <<Entity>> }
+    class Payment { <<Entity>> }
+    class Delivery { <<Entity>> }
+    class Product { <<Entity>> }
+    class Review { <<Entity>> }
+    CancelOrderController o-- "1" Customer : current user
+    CancelOrderController o-- "1" Order : cancels
+    CancelOrderController o-- "1..*" SubOrder : marks cancelled
+    CancelOrderController o-- "0..1" Payment : marks failed
+    CancelOrderController o-- "0..*" Product : returns stock
+    ReceiptController o-- "1" Customer : current user
+    ReceiptController o-- "1..*" SubOrder : completes
+    ReceiptController o-- "0..1" Delivery : stamps delivered
+    ReviewController o-- "1" Customer : current user
+    ReviewController o-- "1..*" OrderItem : checks received goods
+    ReviewController o-- "1" Product : rates
+    ReviewController o-- "0..*" Review : creates
+    ReceiptController ..> ReviewController : include
+    classDef ctrl fill:#DBEAFE,stroke:#3B82F6,color:#0F172A
+    classDef ent fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    cssClass "CancelOrderController,ReceiptController,ReviewController" ctrl
+    cssClass "Customer,Order,SubOrder,OrderItem,Payment,Delivery,Product,Review" ent

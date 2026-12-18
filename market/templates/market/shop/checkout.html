@@ -1,0 +1,62 @@
+{% extends 'market/base.html' %}
+{% load market_extras %}
+{% block title %}Бараа захиалах{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  {% include 'market/partials/stepper.html' with at=1 steps=steps %}
+  <div class="mx-auto grid max-w-4xl grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <form method="post" class="space-y-4" data-validate novalidate>{% csrf_token %}
+      <a href="{% url 'market:cart' %}" class="press -ml-1 flex items-center gap-0.5 text-sm font-medium text-mk dark:text-violet-300">{% icon 'chevron-left' 16 %} Сагс</a>
+      <div><h1 class="text-xl font-semibold tracking-tight">Бараа захиалах</h1><p class="mt-0.5 text-xs text-slate-400">Хүргэлтийн мэдээллээ шалгаж, төлбөрийн хэлбэрээ сонгоно уу</p></div>
+      <p class="rounded-2xl bg-mk-soft px-3.5 py-2.5 text-xs font-medium text-violet-800 dark:bg-violet-500/10 dark:text-violet-300">{{ me_customer.full_name }} · {{ me_customer.phone }}</p>
+      {% if form.non_field_errors %}<p role="alert" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">{{ form.non_field_errors.0 }}</p>{% endif %}
+      <div class="mk-card space-y-3 rounded-2xl bg-white p-5 dark:bg-slate-900">
+        <p class="flex items-center gap-2 text-xs font-semibold text-slate-500"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-mk text-[10px] font-bold text-white">1</span> Хаяг оруулах</p>
+        {% include 'market/partials/field.html' with f=form.phone %}
+        <div class="grid gap-3 sm:grid-cols-2">
+          {% include 'market/partials/field.html' with f=form.region %}
+          {% include 'market/partials/field.html' with f=form.district %}
+          {% include 'market/partials/field.html' with f=form.khoroo %}
+          {% include 'market/partials/field.html' with f=form.details %}
+        </div>
+        <datalist id="district-list">{% for d in districts %}<option value="{{ d }}">{% endfor %}</datalist>
+        {% if extras %}{% include 'market/partials/field.html' with f=form.note %}{% endif %}
+        <p class="text-[11px] text-slate-400">Бүх талбар заавал. Улаанбаатарын дүүргийг жагсаалтаас сонгоно уу, аймгийн хувьд сумаа бичнэ үү.</p>
+        {% if extras and summary.zone == 'countryside' %}<p class="rounded-xl bg-mk-soft px-3 py-2 text-xs text-violet-800 dark:bg-violet-500/10 dark:text-violet-200">Орон нутаг руу автобус, ачааны компаниар явуулна. Хүргэлтийн үнэ дэлгүүр бүрт өөр.</p>{% endif %}
+        {% if summary.blocked %}<p role="alert" class="rounded-xl bg-red-50 px-3 py-2 text-xs font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">Орон нутаг руу хүргэдэггүй дэлгүүр: {{ summary.blocked|join:", " }}</p>{% endif %}
+      </div>
+      <div class="mk-card space-y-2.5 rounded-2xl bg-white p-5 dark:bg-slate-900" role="radiogroup" aria-label="Төлбөрийн хэлбэр" aria-required="true" data-radio-required="Төлбөрийн хэлбэрээ сонгоно уу.">
+        <p class="flex items-center gap-2 text-xs font-semibold text-slate-500"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-mk text-[10px] font-bold text-white">2</span> Төлбөр сонгох</p>
+        {% for o in options %}
+        <label class="flex items-start gap-3 rounded-xl border p-3 transition-colors {% if o.enabled %}cursor-pointer border-mk-line hover:border-mk dark:border-slate-700{% else %}cursor-not-allowed border-slate-100 opacity-50 dark:border-slate-800{% endif %}">
+          <input type="radio" name="payment_method" value="{{ o.value }}" {% if o.value == chosen %}checked{% endif %} {% if not o.enabled %}disabled{% endif %} class="mt-1 h-4 w-4 shrink-0 accent-mk">
+          <span class="min-w-0"><span class="block text-sm font-semibold">{{ o.label }}</span>
+            <span class="block text-xs text-slate-500 dark:text-slate-400">{{ o.hint }}</span>
+            {% if not o.enabled %}<span class="mt-0.5 block text-xs font-medium text-red-500">{{ o.reason }}</span>{% endif %}</span>
+        </label>
+        {% endfor %}
+        <p role="alert" data-radio-error class="text-xs font-medium text-red-500" {% if not method_error %}hidden{% endif %}>{{ method_error }}</p>
+      </div>
+      <button class="press flex w-full items-center justify-center gap-2 rounded-full bg-mk px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-mk/25 hover:bg-mk-hover">{% icon 'check' 16 %} Захиалга баталгаажуулах · {{ summary.total|money }}</button>
+    </form>
+
+    <aside class="mk-card h-fit space-y-4 !rounded-3xl bg-white p-5 max-lg:order-first dark:bg-slate-900">{# on a phone the summary comes first: see what is ordered before confirming #}
+      <h2 class="text-sm font-semibold">Захиалгын дүн</h2>
+      <ul class="space-y-3">
+        {% for g in groups %}{% for l in g.lines %}
+        <li class="flex items-center gap-3">
+          <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800">{% include 'market/partials/product_image.html' with p=l.product %}</span>
+          <span class="min-w-0 flex-1"><span class="line-clamp-2 text-sm font-medium">{{ l.product.name }}</span><span class="block text-xs text-slate-400">{{ g.store.name }} · × {{ l.quantity }}</span></span>
+          <span class="text-sm font-semibold tabular-nums">{{ l.total|money }}</span>
+        </li>
+        {% endfor %}{% endfor %}
+      </ul>
+      <div class="space-y-1.5 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+        <p class="flex justify-between text-slate-500"><span>Барааны үнэ</span><span class="tabular-nums">{{ summary.goods|money }}</span></p>
+        <p class="flex justify-between text-slate-500"><span>Хүргэлт{% if extras %} — {{ summary.label }}{% else %} (дэлгүүр бүрээр){% endif %}</span><span class="tabular-nums">{{ summary.delivery|money }}</span></p>
+        <p class="flex justify-between text-base font-semibold"><span>Төлөх дүн</span><span class="tabular-nums">{{ summary.total|money }}</span></p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

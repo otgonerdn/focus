@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1908 428" width="1908" height="428" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1908" height="428" fill="#fff"/>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#0F172A">Хэрэглэгч · UC3 Сагс, UC4 Бараа захиалах (UC4a Хаяг, UC4b Төлбөр)</text>
+<rect x="24" y="56" width="1868" height="118" fill="#DBEAFE" fill-opacity="0.45" stroke="#3B82F6"/>
+<rect x="24" y="56" width="44" height="118" fill="#DBEAFE" stroke="#3B82F6"/>
+<text transform="translate(51 115) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">Хэрэглэгч</text>
+<rect x="24" y="174" width="1868" height="230" fill="#CCFBF1" fill-opacity="0.45" stroke="#14B8A6"/>
+<rect x="24" y="174" width="44" height="230" fill="#CCFBF1" stroke="#14B8A6"/>
+<text transform="translate(51 289) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Систем</text>
+<polyline points="210,115 284,115" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="284,115 275.0,119.6 275.0,110.4" fill="#475569"/>
+<polyline points="452,115 466,115 466,246 484,246" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="484,246 475.0,250.6 475.0,241.4" fill="#475569"/>
+<polyline points="652,246 666,246 666,115 684,115" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="684,115 675.0,119.6 675.0,110.4" fill="#475569"/>
+<polyline points="852,115 884,115" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="884,115 875.0,119.6 875.0,110.4" fill="#475569"/>
+<polyline points="1052,115 1084,115" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1084,115 1075.0,119.6 1075.0,110.4" fill="#475569"/>
+<polyline points="1252,115 1368,115 1368,200" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1368,200 1363.4,191.0 1372.6,191.0" fill="#475569"/>
+<polyline points="1463,246 1484,246" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1484,246 1475.0,250.6 1475.0,241.4" fill="#475569"/>
+<polyline points="1368,292 1368,332" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1368,332 1363.4,323.0 1372.6,323.0" fill="#475569"/>
+<polyline points="1284,355 1262,355 1262,165 368,165 368,148" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="368,148 372.6,157.0 363.4,157.0" fill="#475569"/>
+<polyline points="1652,246 1698.425,246" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1698.425,246 1689.4,250.6 1689.4,241.4" fill="#475569"/>
+<rect x="126" y="99" width="84" height="32" rx="16" fill="#1E293B"/><text x="168" y="119.55" text-anchor="middle" fill="#fff" font-weight="600">Эхлэх</text>
+<rect x="284" y="82" width="168" height="66" rx="9" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="368" y="97" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8" letter-spacing=".04em">UC3</text>
+<text x="368" y="119.55" text-anchor="middle" fill="#0F172A" font-weight="600">Сагсанд бараа нэмж,</text><text x="368" y="135.55" text-anchor="middle" fill="#0F172A" font-weight="600">хасах</text>
+<rect x="484" y="213" width="168" height="66" rx="9" fill="#fff" stroke="#14B8A6" stroke-width="1.5"/>
+<text x="568" y="234.55" text-anchor="middle" fill="#0F172A" font-weight="400">Сагсыг дэлгүүрээр</text><text x="568" y="250.55" text-anchor="middle" fill="#0F172A" font-weight="400">бүлэглэж, нийт дүн</text><text x="568" y="266.55" text-anchor="middle" fill="#0F172A" font-weight="400">бодох</text>
+<rect x="684" y="90" width="168" height="50" rx="9" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="768" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8" letter-spacing=".04em">UC4</text>
+<text x="768" y="127.55" text-anchor="middle" fill="#0F172A" font-weight="600">Бараа захиалах</text>
+<rect x="884" y="90" width="168" height="50" rx="9" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="968" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8" letter-spacing=".04em">UC4a</text>
+<text x="968" y="127.55" text-anchor="middle" fill="#0F172A" font-weight="600">Хаяг оруулах</text>
+<rect x="1084" y="90" width="168" height="50" rx="9" fill="#fff" stroke="#3B82F6" stroke-width="1.5"/>
+<text x="1168" y="105" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8" letter-spacing=".04em">UC4b</text>
+<text x="1168" y="127.55" text-anchor="middle" fill="#0F172A" font-weight="600">Төлбөр сонгох</text>
+<polygon points="1368,200 1463,246 1368,292 1273,246" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.5"/><text x="1368" y="242.55" text-anchor="middle" fill="#713F12" font-weight="600">Үлдэгдэл</text><text x="1368" y="258.55" text-anchor="middle" fill="#713F12" font-weight="600">хүрэлцэх үү?</text>
+<rect x="1284" y="332" width="168" height="46" rx="9" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5"/>
+<text x="1368" y="359.55" text-anchor="middle" fill="#7F1D1D" font-weight="400">Алдаа харуулах</text>
+<rect x="1484" y="221" width="168" height="50" rx="9" fill="#fff" stroke="#14B8A6" stroke-width="1.5"/>
+<text x="1568" y="242.55" text-anchor="middle" fill="#0F172A" font-weight="400">Захиалга үүсгэж,</text><text x="1568" y="258.55" text-anchor="middle" fill="#0F172A" font-weight="400">үлдэгдэл хасах</text>
+<rect x="1698.425" y="230" width="139.14999999999998" height="32" rx="16" fill="#DCFCE7" stroke="#22C55E" stroke-width="2"/><text x="1768" y="250.55" text-anchor="middle" fill="#14532D" font-weight="600">Захиалга үүссэн</text>
+<rect x="1455.5" y="225" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1473.5" y="237" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Тийм</text>
+<rect x="1372" y="300" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1376" y="312" text-anchor="start" font-size="12" font-weight="600" fill="#334155">Үгүй</text>
+</svg>

@@ -1,0 +1,29 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}Профайл{% endblock %}
+{% block seller %}
+<div><h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Профайл</h1>
+  <p class="mt-0.5 text-xs text-slate-400">Таны хувийн мэдээлэл. Дэлгүүрийн мэдээлэл «Дэлгүүр» хэсэгт.</p></div>
+
+<div class="card-soft flex items-center gap-4 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+  <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xl font-semibold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">{{ seller.full_name|initial }}</span>
+  <div class="min-w-0 flex-1"><p class="truncate text-lg font-bold">{{ seller.full_name }}</p><p class="text-xs text-slate-400">{{ seller.phone|phone }} · {{ store.name }}</p></div>
+  <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold {% if store.status == 'active' %}bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300{% elif store.status == 'blocked' %}bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300{% else %}bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300{% endif %}">{{ store.get_status_display }}</span>
+</div>
+
+<div class="grid gap-5 lg:grid-cols-2">
+  <form method="post" class="card-soft space-y-4 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">{% csrf_token %}<input type="hidden" name="kind" value="info">
+    <h2 class="text-base font-semibold tracking-tight">Хувийн мэдээлэл</h2>
+    {% include 'market/partials/field.html' with f=info.full_name %}
+    <label class="flex flex-col gap-1"><span class="text-xs font-medium text-slate-600 dark:text-slate-300">Утасны дугаар (нэвтрэх нэр)</span><input class="fld opacity-60" value="{{ seller.phone }}" readonly></label>
+    <button class="press flex items-center gap-1.5 rounded-xl bg-mk px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-mk/25 transition-opacity hover:opacity-90">Хадгалах</button>
+  </form>
+
+  <form method="post" class="card-soft space-y-4 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">{% csrf_token %}<input type="hidden" name="kind" value="password">
+    <h2 class="text-base font-semibold tracking-tight">Нууц үг солих</h2>
+    {% if password.non_field_errors %}<p role="alert" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">{{ password.non_field_errors.0 }}</p>{% endif %}
+    {% for f in password %}{% include 'market/partials/field.html' %}{% endfor %}
+    <button class="press flex items-center gap-1.5 rounded-xl bg-mk px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-mk/25 transition-opacity hover:opacity-90">Нууц үг солих</button>
+  </form>
+</div>
+{% endblock %}

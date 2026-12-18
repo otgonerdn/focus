@@ -1,0 +1,37 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}Захиалга{% endblock %}
+{# «Захиалга харах»: the phone, the address, the goods and the money of each parcel. No buttons: the buyer confirms. #}
+{% block seller %}
+<div class="mx-auto w-full max-w-3xl space-y-4">
+  <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Захиалга</h1>
+  <div role="group" aria-label="Төлөв" class="flex flex-wrap gap-2">
+    {% for key, label, n in tabs %}<a href="?status={{ key }}" aria-pressed="{% if status == key %}true{% else %}false{% endif %}" class="press rounded-full px-3.5 py-2 text-xs font-semibold {% if status == key %}bg-mk text-white{% else %}border border-mk-line bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300{% endif %}">{{ label }} <span class="tabular-nums opacity-70">{{ n }}</span></a>{% endfor %}
+  </div>
+  <ul class="space-y-3">
+    {% for s in rows %}
+    <li class="mk-card !rounded-3xl p-5">
+      <div class="flex items-start justify-between gap-3">
+        <span class="min-w-0"><b class="block truncate text-sm">{{ s.order.order_number }}</b><span class="text-xs text-slate-400 tabular-nums">{{ s.order.created_at|date:"Y.m.d H:i" }}</span></span>
+        <span class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold {% if s.status == 'completed' %}bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300{% else %}bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300{% endif %}">{% if s.status == 'completed' %}Хүлээн авсан{% elif s.waited > 0 %}{{ s.waited }} хоног хүлээж байна{% else %}Өнөөдрийн захиалга{% endif %}</span>
+      </div>
+      <div class="mt-3 text-sm">
+        <div class="flex flex-wrap items-center gap-x-3">
+        {% if s.order.customer %}<span class="font-semibold">{{ s.order.customer.full_name }}</span>{% endif %}
+        <a href="tel:{{ s.delivery.phone }}" class="-my-1.5 inline-flex items-center gap-1.5 py-1.5 font-semibold text-mk dark:text-violet-300">{% icon 'phone' 13 %} {{ s.delivery.phone|phone }}</a>
+        </div>
+        <p class="mt-1 break-words text-slate-600 dark:text-slate-300">{{ s.delivery.address }}</p>
+        {% if s.delivery.note %}<p class="text-xs text-slate-500">{{ s.delivery.note }}</p>{% endif %}
+      </div>
+      <ul class="mt-3 space-y-1 border-t border-mk-line pt-3 text-sm dark:border-slate-800">
+        {% for i in s.items.all %}<li class="flex justify-between gap-3"><span class="line-clamp-2 min-w-0">{{ i.name }} × {{ i.quantity }}</span><span class="shrink-0 tabular-nums">{{ i.line_total|money }}</span></li>{% endfor %}
+        <li class="flex justify-between gap-3 text-slate-500"><span>Хүргэлт</span><span class="tabular-nums">{{ s.delivery_fee|money }}</span></li>
+      </ul>
+      <p class="mt-3 flex justify-between gap-3 border-t border-mk-line pt-3 text-sm font-bold dark:border-slate-800"><span>{% if s.order.payment_method != 'cod' %}Дансаар төлсөн{% elif s.status == 'completed' %}Бэлнээр авсан{% else %}Бэлнээр авах{% endif %}</span><span class="tabular-nums">{{ s.amount_due|money }}</span></p>
+    </li>
+    {% empty %}
+    <li class="mk-card !rounded-3xl py-12 text-center text-sm text-slate-400">{% if status == 'open' %}Хүргэх захиалга алга.{% else %}Захиалга алга.{% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

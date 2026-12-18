@@ -1,0 +1,115 @@
+{% extends 'market/base.html' %}
+{% load static market_extras %}
+{% block title %}{% if fav_only %}Дуртай бараа{% elif applied.q %}Хайлт{% elif active_store %}{{ active_store.name }}{% elif applied.sort == 'new' %}Шинэ бараа{% else %}Бүх бараа{% endif %}{% endblock %}
+{% block content %}
+<div class="space-y-5">
+{% if active_store %}
+  {# the shop's own header, in the manner of Shoppy.mn's brand page: the way back as a path, a big logo, the name, #}
+  {# then the facts a buyer needs in one row under a dashed line (no follow / share / shop stars: not in the diagram) #}
+  <nav aria-label="Байршил" class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+    <a href="{% url 'market:home' %}" class="hover:text-mk">Нүүр</a>{% icon 'chevron-right' 12 %}
+    <a href="{% url 'market:catalog' %}" class="hover:text-mk">Бүх бараа</a>{% icon 'chevron-right' 12 %}
+    <span class="truncate font-medium text-slate-700 dark:text-slate-200">{{ active_store.name }}</span>
+  </nav>
+  <section class="flex flex-col gap-5 rounded-3xl border border-[#E5E7EB] bg-white p-5 sm:flex-row sm:items-center sm:p-6 dark:border-slate-800 dark:bg-slate-900">
+    <span class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-mk to-sky-400 text-4xl font-bold text-white shadow-md sm:h-28 sm:w-28 sm:text-5xl" aria-hidden="true">{{ active_store.name|initial }}</span>
+    <div class="min-w-0 flex-1">
+      <h1 class="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">{{ active_store.name }}
+        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{% icon 'badge-check' 13 %} Баталгаажсан</span></h1>
+      {% if active_store.description %}<p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ active_store.description }}</p>{% endif %}
+      <ul class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-dashed border-slate-200 pt-4 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
+        <li class="flex items-center gap-2">{% if store_rating.count %}{% icon 'star' 17 'fill-amber-400 text-amber-400' %} <b class="font-semibold">{{ store_rating.avg }}</b> <span class="text-slate-400">({{ store_rating.count }} үнэлгээ)</span>{% else %}{% icon 'star' 17 'text-slate-300' %} <span class="text-slate-400">Үнэлгээ алга</span>{% endif %}</li>
+        <li class="flex items-center gap-2">{% icon 'package' 17 'text-slate-400' %} {{ store_total }} бараа</li>
+        <li class="flex flex-wrap items-center gap-x-2 gap-y-0.5">{% icon 'truck' 17 'text-slate-400' %} <span class="whitespace-nowrap">Хүргэлт {% if active_store.delivery_fee %}{{ active_store.delivery_fee|money }}{% else %}үнэгүй{% endif %}</span>{% if extras and active_store.free_delivery_over %}<span class="whitespace-nowrap text-slate-400">· {{ active_store.free_delivery_over|money }}-с дээш үнэгүй</span>{% endif %}</li>
+        {% if extras %}<li class="flex items-center gap-2">{% icon 'map-pin' 17 'text-slate-400' %} {% if active_store.delivers_countryside %}Орон нутаг руу хүргэнэ{% else %}Зөвхөн хот дотор{% endif %}</li>{% endif %}
+
+      </ul>
+    </div>
+  </section>
+{% endif %}
+
+<section>
+  <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 max-lg:sticky max-lg:top-[3.4rem] max-lg:z-20 max-lg:-mx-4 max-lg:bg-mk-bg/90 max-lg:px-4 max-lg:py-2 max-lg:backdrop-blur">
+    <div class="flex items-baseline gap-2">
+      {% if active_store %}<h2 class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">Дэлгүүрийн бараа</h2>{% else %}<h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">{% if fav_only %}Дуртай бараа{% elif applied.q %}"{{ applied.q }}"{% elif sub_node %}{{ sub_node.name }}{% elif cat_node %}{{ cat_node.name }}{% elif active_store %}{{ active_store.name }}{% elif applied.sort == 'new' %}Шинэ бараа{% else %}Бүх бараа{% endif %}</h1>{% endif %}
+      <span class="text-xs text-slate-400">{{ total }} бараа</span>
+    </div>
+    <form method="get" class="flex items-center gap-2">
+      {% for k, v in keep.items %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+      <button type="button" data-filters-open class="press flex items-center gap-1 rounded-full border border-mk-line bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 lg:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">{% icon 'sliders-horizontal' 13 %} Шүүлт</button>
+      {% if total > 1 %}<select name="sort" onchange="this.form.submit()" aria-label="Эрэмбэ" class="md:hidden rounded-full border border-mk-line bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 outline-none focus:border-mk/50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+        {% for k, v in sorts.items %}<option value="{{ k }}" {% if applied.sort == k %}selected{% endif %}>{{ v.1 }}</option>{% endfor %}
+      </select>{% endif %}
+    </form>
+    {% if total > 1 %}<nav aria-label="Эрэмбэ" class="hidden items-center gap-1 rounded-full border border-mk-line bg-white p-1 md:flex dark:border-slate-700 dark:bg-slate-900">
+      {% for s in sort_links %}<a href="{{ s.url }}" {% if s.on %}aria-current="true"{% endif %} class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors {% if s.on %}bg-mk text-white shadow-sm{% else %}text-slate-600 hover:bg-mk-bg hover:text-mk dark:text-slate-300{% endif %}">{{ s.label }}</a>{% endfor %}
+    </nav>{% endif %}
+  </div>
+
+  {% if chips %}
+  <div class="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Хэрэглэгдэж буй шүүлтүүр">
+    {% for label, url in chips %}<a href="{{ url }}" class="press group inline-flex items-center gap-1.5 rounded-full bg-mk-soft px-3 py-1.5 text-xs font-semibold text-mk hover:bg-mk hover:text-white dark:bg-violet-500/15 dark:text-violet-300" aria-label="{{ label }} шүүлтийг арилгах">{{ label }}{% icon 'x' 12 'opacity-60 group-hover:opacity-100' %}</a>{% endfor %}
+    {# with one filter its own × already does this; clearing all at once only helps from two #}
+    {% if chips|length > 1 %}<a href="{% url 'market:catalog' %}" class="text-xs font-semibold text-red-600 underline-offset-2 hover:underline dark:text-red-400">Цэвэрлэх</a>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if cat_node and sub_nodes %}
+  <div class="mb-2.5 flex flex-wrap gap-1.5 lg:hidden" role="group" aria-label="{{ cat_node.name }}">
+    <a href="?category={{ cat_node.slug }}{{ keep_q }}" class="press rounded-full px-3 py-1 text-xs font-semibold {% if not sub_node %}bg-mk text-white{% else %}border border-mk-line bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300{% endif %}">{{ cat_node.name }}</a>
+    {% for s in sub_nodes %}<a href="?category={{ s.slug }}{{ keep_q }}" class="press rounded-full px-3 py-1 text-xs font-semibold {% if sub_node and sub_node.pk == s.pk %}bg-mk text-white{% else %}border border-mk-line bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300{% endif %}">{{ s.name }}</a>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="grid gap-4 lg:grid-cols-[216px_1fr]">
+    <aside class="mk-card hidden h-fit !rounded-2xl p-5 lg:block">{% include 'market/partials/filter_panel.html' %}</aside>
+
+    <div>
+      {% if page.object_list %}
+        <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 md:grid-cols-4 xl:grid-cols-5">
+          {% for p in page %}{% include 'market/partials/product_card.html' with best=p.is_best %}{% endfor %}
+        </ul>
+        {% include 'market/partials/pager.html' %}
+      {% else %}
+        <div class="mk-card py-12 text-center">
+          {% icon 'package-search' 28 'mx-auto mb-2 text-slate-300' %}
+          <p class="text-sm font-bold">{% if fav_only %}Дуртай бараа алга{% else %}Тохирох бараа олдсонгүй{% endif %}</p>
+          <p class="mt-1 text-xs text-slate-500">Хайлтын үгээ өөрчлөх эсвэл шүүлтүүрээ багасгаж үзнэ үү.</p>
+          {% if searching %}<a href="{% url 'market:catalog' %}" class="press mt-3 inline-block rounded-full bg-mk px-5 py-2 text-xs font-bold text-white">Шүүлтийг цэвэрлэх</a>{% endif %}
+          {% if menu_categories %}<div class="mx-auto mt-5 flex max-w-xl flex-wrap justify-center gap-2"><span class="w-full text-[11px] font-semibold tracking-wide text-slate-400 uppercase">Ангиллаар үзэх</span>
+            {% for c in menu_categories %}<a href="{% url 'market:catalog' %}?category={{ c.slug }}" class="cat-chip {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-d' 'cat-e' 'cat-f' %} press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold">{% icon c|cat_icon 13 %} {{ c.name }}</a>{% endfor %}</div>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<p class="flex items-center justify-center gap-1.5 pt-2 text-[11px] text-slate-400">{% icon 'shopping-cart' 12 %} Олон дэлгүүрээс авсан ч нэг удаа төлнө, дэлгүүр бүр тусдаа хүргэнэ.</p>
+</div>
+
+<div id="filters-sheet" class="fixed inset-0 z-50 hidden lg:hidden">
+  <button type="button" data-filters-close aria-label="Хаах" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"></button>
+  <div role="dialog" aria-modal="true" aria-label="Шүүлтүүр" class="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-white p-5 shadow-2xl dark:bg-slate-900">
+    <div class="mb-3 flex items-center justify-between"><h2 class="text-sm font-bold">Шүүлтүүр</h2>
+      <button type="button" data-filters-close aria-label="Хаах" class="rounded-lg p-2 text-slate-400">{% icon 'x' 18 %}</button></div>
+    {% include 'market/partials/filter_panel.html' with sheet=1 %}
+  </div>
+</div>
+<script>
+  (function () {
+    var s = document.getElementById('filters-sheet');
+    document.querySelectorAll('[data-filters-open]').forEach(function (b) { b.addEventListener('click', function () { s.classList.remove('hidden'); }); });
+    // beside the list a choice applies at once; in the phone sheet it waits for "Үр дүнг харах"
+    document.querySelectorAll('[data-filters]:not([data-sheet]) [data-apply]').forEach(function (el) {
+      el.addEventListener('change', function () { el.form.requestSubmit(); });
+    });
+    // empty fields stay out of the address (no "min=&max=")
+    document.querySelectorAll('[data-filters]').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        form.querySelectorAll('input, select').forEach(function (f) { if (!f.value && f.name) f.disabled = true; });
+      });
+    });
+    document.querySelectorAll('[data-filters-close]').forEach(function (b) { b.addEventListener('click', function () { s.classList.add('hidden'); }); });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Focus — A3 постер</title>
+<style>
+  /* Удирдамж: Times New Roman, 24pt, мөр хоорондын зай 1.5, цаасны хэмжээ A3.
+     Гарчгийг (зөвхөн нэг мөр) 40pt, бусад бүх текст яг 24pt. */
+  @page { size: A3 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 297mm; height: 420mm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 24pt; line-height: 1.5; color: #111; background: #fff; }
+  .page { width: 297mm; height: 420mm; padding: 9mm; display: flex; flex-direction: column; gap: 6mm; overflow: hidden; }
+  .head { background: #1e3a8a; color: #fff; padding: 5mm 8mm; text-align: center; }
+  .head .uni { font-size: 24pt; line-height: 1.5; }
+  .head h1 { font-size: 40pt; line-height: 1.25; font-weight: bold; margin: 1mm 0; }
+  .head .sub { font-size: 24pt; line-height: 1.5; }
+  .row { display: grid; gap: 6mm; }
+  .r1 { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .box { border: 0.6mm solid #1e3a8a; }
+  .box h2 { font-size: 24pt; line-height: 1.5; background: #1e3a8a; color: #fff; padding: 0 5mm; }
+  .box .in { padding: 2mm 5mm 3mm; }
+  .box p, .box li { font-size: 24pt; line-height: 1.5; }
+  .box ul, .box ol { padding-left: 9mm; }
+  .box li { margin: 0; }
+  .imgs { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); gap: 0; }
+  .imgs figure { display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 0.3mm solid #fff; }
+  .imgs img { display: block; width: 100%; flex: 1 1 0; height: 0; min-height: 0; object-fit: cover; object-position: top left; }
+  .imgs figcaption { background: #1e3a8a; color: #fff; font-size: 24pt; line-height: 1.5; padding: 0 3mm; white-space: nowrap; }
+  .res { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .res .in { flex: 1; display: flex; flex-direction: column; gap: 2mm; padding: 0; min-height: 0; }
+  .res .txt { padding: 2mm 5mm 0; }
+  .res .imgs { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: minmax(0,1fr) minmax(0,1fr); gap: 0; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; background: #e8eefc; }
+  .nums div { font-size: 24pt; line-height: 1.5; border-left: 0.6mm solid #fff; }
+  .nums div:first-child { border-left: 0; }
+  .nums b { font-size: 24pt; color: #1e3a8a; }
+  .bars { display: grid; grid-template-columns: auto 1fr auto; column-gap: 4mm; align-items: center; }
+  .bars span { font-size: 24pt; line-height: 1.5; }
+  .bars i { display: block; height: 8mm; background: #94a3b8; }
+  .bars i.f { background: #1e3a8a; }
+  .row.r3 { grid-template-columns: 1.2fr 1fr; }
+  .team td { font-size: 24pt; line-height: 1.5; padding: 0 3mm 0 0; }
+  .team table { border-collapse: collapse; width: 100%; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <div class="uni">Шинжлэх ухаан технологийн их сургууль · F.CSM317</div>
+    <h1>«Focus» — олон дэлгүүрийн нэгдсэн цахим худалдааны систем</h1>
+  </div>
+
+  <div class="row r1">
+    <div class="box">
+      <h2>1. Зорилго</h2>
+      <div class="in"><p>Figma дизайнаар олон дэлгүүрийн худалдааны аппыг бүтээж, баазтай холбох.</p></div>
+      <h2>2. Зорилт</h2>
+      <div class="in"><ol>
+        <li>Судалгаа, шаардлага</li>
+        <li>Figma дизайн, UML</li>
+        <li>Код, SQL, тест</li>
+      </ol></div>
+    </div>
+    <div class="box">
+      <h2>3. Онолын судалгаа</h2>
+      <div class="in">
+        <ul>
+          <li>Marketplace, Django MTV</li>
+          <li>BCE, Хикийн хууль</li>
+        </ul>
+        <p><b>Барааны хуудасны control:</b></p>
+        <div class="bars">
+          <span>Shoppy.mn</span><i style="width:100%"></i><span>108</span>
+          <span>AliExpress</span><i style="width:89%"></i><span>96</span>
+          <span>Focus</span><i class="f" style="width:20%"></i><span><b>22</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box res">
+    <h2>4. Үр дүн</h2>
+    <div class="in">
+      <div class="nums">
+        <div><b>4</b> оролцогч</div><div><b>13</b> use case</div><div><b>15</b> хүснэгт</div><div><b>325</b> тест</div>
+      </div>
+      <div class="imgs">
+        <figure><img src="img/00-guest-home.jpg" alt=""><figcaption>MOCK01 · Нүүр</figcaption></figure>
+        <figure><img src="img/03-guest-product.jpg" alt=""><figcaption>MOCK03 · Бараа</figcaption></figure>
+        <figure><img src="img/05-customer-cart.jpg" alt=""><figcaption>MOCK05 · Сагс</figcaption></figure>
+        <figure><img src="img/06-customer-checkout-address.jpg" alt=""><figcaption>MOCK06 · Захиалах</figcaption></figure>
+        <figure><img src="img/13-seller-products.jpg" alt=""><figcaption>MOCK11 · Борлуулагч</figcaption></figure>
+        <figure><img src="img/16a-admin-dashboard.jpg" alt=""><figcaption>MOCK14 · Админ</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="row r3">
+    <div class="box">
+      <h2>5. Дүгнэлт</h2>
+      <div class="in"><p>13 use case бүрэн хэрэгжиж, 325 тестээр батлагдсан. Дараа нь QPay нэмнэ.</p></div>
+    </div>
+    <div class="box team">
+      <h2>6. Багийн гишүүд</h2>
+      <div class="in"><table>
+        <tr><td>Нэр:</td><td>____________________</td></tr>
+        <tr><td>Багш:</td><td>____________________</td></tr>
+      </table></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

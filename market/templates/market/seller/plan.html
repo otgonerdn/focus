@@ -1,0 +1,148 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}Ажлын төлөвлөгөө{% endblock %}
+{% block seller %}
+<h1 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Ажлын төлөвлөгөө</h1>
+
+<div class="card-soft flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-white px-5 py-3 dark:bg-slate-900">
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="flex items-center gap-1">
+      <a href="?week={{ prev_week|date:'Y-m-d' }}" aria-label="Өмнөх долоо хоног" class="press flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800">{% icon 'chevron-left' 16 %}</a>
+      <span class="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-slate-800">{% icon 'calendar-days' 15 'shrink-0 text-slate-400' %}<span class="text-xs whitespace-nowrap text-slate-500 dark:text-slate-400">Долоо хоног эхлэх</span><span class="tabular-nums">{{ plan.week_start|date:"Y.m.d" }}</span><span class="text-xs whitespace-nowrap text-slate-400 tabular-nums">— {{ week_end|date:"Y.m.d" }}</span></span>
+      <a href="?week={{ next_week|date:'Y-m-d' }}" aria-label="Дараах долоо хоног" class="press flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800">{% icon 'chevron-right' 16 %}</a>
+    </div>
+    {% if plan.week_start != this_week %}<a href="{% url 'market:seller_plan' %}" class="press rounded-xl bg-violet-50 px-3 py-2 text-xs font-semibold text-mk hover:bg-violet-100 dark:bg-violet-500/10 dark:text-violet-300">Энэ долоо хоног</a>{% endif %}
+    <span class="flex items-center gap-1.5 text-[11px] text-slate-400">{% icon 'check' 12 'text-emerald-500' %} Автоматаар хадгалагдана</span>
+  </div>
+  {% if not plan.archived %}
+  <div class="flex items-center gap-2">
+    <form method="post" action="{% url 'market:seller_plan_uncheck' %}" data-confirm="Бүх ажлын тэмдэглэгээг арилгах уу?">{% csrf_token %}<input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}"><button aria-label="Бүх тэмдэглэгээг арилгах" title="Бүх тэмдэглэгээг арилгах" class="press flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">{% icon 'rotate-ccw' 14 %}</button></form>
+    <form method="post" action="{% url 'market:seller_plan_archive' %}" data-confirm="Энэ долоо хоногийг архивлаад шинэ долоо хоног эхлүүлэх үү?">{% csrf_token %}<input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}"><button class="press flex h-9 items-center gap-1.5 rounded-xl bg-mk px-4 text-xs font-semibold text-white shadow-md shadow-mk/25 transition-opacity hover:opacity-90">{% icon 'archive' 13 'shrink-0' %} Хадгалаад шинэ долоо хоног</button></form>
+  </div>
+  {% else %}<span class="flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{% icon 'archive' 13 %} Архивлагдсан · засах боломжгүй</span>{% endif %}
+</div>
+
+<div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
+  <div class="card-soft flex flex-col rounded-3xl bg-white p-5 xl:col-span-5 dark:bg-slate-900">
+    <h3 class="text-base font-semibold">Нийт гүйцэтгэл</h3>
+    <p class="text-xs text-slate-400 dark:text-slate-500">Долоо хоногийн ажлын биелэлт</p>
+    {% if progress.total == 0 %}
+      <div class="flex flex-1 flex-col items-center justify-center gap-1 py-10 text-center"><p class="text-sm text-slate-500 dark:text-slate-400">Ажил нэмээгүй байна</p><p class="text-xs text-slate-400 dark:text-slate-500">Доорх өдрүүдээс ажлаа нэмнэ үү.</p></div>
+    {% else %}
+    <div class="mt-2 flex flex-1 flex-col-reverse items-center gap-5 sm:flex-row-reverse">
+      <div class="h-40 w-full min-w-0 flex-1">
+        <div class="flex h-full items-end gap-2" role="img" aria-label="Өдөр бүрийн гүйцэтгэл">
+          {% for b in bars %}
+          <div class="flex h-full flex-1 flex-col justify-end gap-0 text-center" title="{{ b.name }}: {{ b.done }} дууссан, {{ b.left }} үлдсэн">
+            <div class="flex flex-1 flex-col justify-end">
+              <div class="rounded-t-md bg-[#e2e8f0] dark:bg-[#334155]" style="height: {{ b.left_h }}%"></div>
+              <div class="rounded-b-md" style="height: {{ b.done_h }}%;background:linear-gradient(to bottom,#5aa2ff,#2b7fff)"></div>
+            </div>
+            <span class="mt-1 text-[10px] text-slate-400">{{ b.name }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="flex shrink-0 flex-col items-center gap-2">
+        {% gradient_donut progress.done progress.left progress.percent|stringformat:'s'|add:'%' 132 'week' %}
+        <div class="flex gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <span class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full" style="background:linear-gradient(135deg,#5aa2ff,#2b7fff)"></i>Дууссан <b class="text-slate-900 dark:text-slate-100">{{ progress.done }}</b></span>
+          <span class="flex items-center gap-1.5"><i class="h-2.5 w-2.5 rounded-full" style="background:linear-gradient(135deg,#94a3b8,#64748b)"></i>Үлдсэн <b class="text-slate-900 dark:text-slate-100">{{ progress.left }}</b></span>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card-soft flex flex-col rounded-3xl bg-white p-5 xl:col-span-7 dark:bg-slate-900">
+    <div class="mb-2 flex items-center justify-between gap-2"><h3 class="text-base font-semibold">Дадал хяналт</h3><span class="text-[11px] text-slate-400">энэ долоо хоногт {{ habit_rate }}%</span></div>
+    {% if not habits %}<p class="mb-3 rounded-xl border border-dashed border-violet-300 px-3 py-2 text-center text-xs font-semibold text-mk dark:border-violet-500/40 dark:text-violet-300">{% icon 'sparkles' 13 'inline' %} Жишээ: «Захиалгыг 12 цагаас өмнө баглах», «Сэтгэгдэлд хариулах»</p>{% endif %}
+    <div class="overflow-x-auto"><div class="min-w-[380px]">
+      <div class="grid grid-cols-[minmax(90px,1.6fr)_repeat(7,22px)_minmax(48px,1fr)] items-center gap-1.5 pb-1.5 text-[10px] font-semibold text-slate-400">
+        <span>Дадал</span>{% for c in columns %}<span class="text-center {% if c.is_today %}text-mk dark:text-violet-300{% endif %}">{{ c.name }}</span>{% endfor %}<span class="text-right">%</span>
+      </div>
+      {% for row in habits %}
+      <div class="group grid grid-cols-[minmax(90px,1.6fr)_repeat(7,22px)_minmax(48px,1fr)] items-center gap-1.5 border-t border-slate-50 py-1.5 dark:border-slate-800/60">
+        <div class="flex min-w-0 items-center gap-1"><span class="min-w-0 flex-1 truncate text-[13px] text-slate-800 dark:text-slate-200">{{ row.habit.text }}</span>
+          {% if not plan.archived %}<form method="post" action="{% url 'market:seller_habit_delete' row.habit.pk %}" data-confirm="«{{ row.habit.text }}» дадлыг устгах уу?">{% csrf_token %}<input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}"><button aria-label="Устгах: {{ row.habit.text }}" class="shrink-0 text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500 focus-visible:opacity-100">{% icon 'x' 12 %}</button></form>{% endif %}</div>
+        {% for i, on in row.cells %}
+        <form method="post" action="{% url 'market:seller_habit_toggle' row.habit.pk %}" class="justify-self-center">{% csrf_token %}<input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}"><input type="hidden" name="day" value="{{ i }}">
+          <button {% if plan.archived %}disabled{% endif %} aria-pressed="{% if on %}true{% else %}false{% endif %}" aria-label="{{ row.habit.text }}, {{ i|add:1 }}-р өдөр" class="press flex h-[18px] w-[18px] items-center justify-center rounded-md border-2 transition-all {% if on %}border-mk bg-mk text-white dark:border-violet-400 dark:bg-violet-400{% else %}border-slate-300 bg-white hover:border-mk dark:border-slate-600 dark:bg-slate-900{% endif %}">{% if on %}{% icon 'check' 11 %}{% endif %}</button></form>
+        {% endfor %}
+        <div class="flex items-center justify-end gap-1.5"><div class="hidden h-1.5 w-full max-w-[44px] overflow-hidden rounded-full bg-slate-100 sm:block dark:bg-slate-800"><div class="h-full rounded-full" style="width: {{ row.percent }}%;background:linear-gradient(90deg,#5aa2ff,#2b7fff)"></div></div><span class="w-8 text-right text-[11px] font-semibold text-slate-500 tabular-nums dark:text-slate-400">{{ row.percent }}%</span></div>
+      </div>
+      {% endfor %}
+    </div></div>
+    {% if not plan.archived %}
+    <form method="post" action="{% url 'market:seller_habit_add' %}" class="mt-3 flex max-w-sm gap-2 print:hidden">{% csrf_token %}<input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}">
+      <input name="text" maxlength="80" placeholder="Шинэ дадал" aria-label="Шинэ дадал" class="fld !py-1.5 !text-xs"><button class="press flex shrink-0 items-center gap-1 rounded-lg bg-violet-50 px-2.5 py-1 text-xs font-semibold text-mk hover:bg-violet-100 dark:bg-violet-500/10 dark:text-violet-300">{% icon 'plus' 12 %} Дадал</button></form>{% endif %}
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+  {% for c in columns %}
+  <div class="card-soft flex flex-col overflow-hidden !rounded-[24px] bg-white dark:bg-slate-900 {% if c.is_today %}ring-2 ring-mk dark:ring-violet-400{% endif %}">
+    <div class="px-3 pt-3 pb-3 text-center {% if c.is_today %}bg-mk text-white dark:bg-violet-500{% endif %}">
+      <h3 class="text-base font-semibold">{{ c.name }}</h3>
+      <p class="flex items-center justify-center gap-1.5 text-[11px] tabular-nums {% if c.is_today %}text-white/75{% else %}text-slate-400 dark:text-slate-500{% endif %}">{{ c.date|date:"Y.m.d" }}{% if c.is_today %}<span class="rounded-full bg-white/20 px-1.5 py-0.5 text-[9px] font-bold tracking-wide uppercase">Өнөөдөр</span>{% endif %}</p>
+    </div>
+    <div class="flex justify-center py-3">{% gradient_donut c.done c.left c.percent|stringformat:'s'|add:'%' 92 c.index %}</div>
+    <div class="flex-1 border-t border-slate-100 dark:border-slate-800">
+      {% for t in c.tasks %}
+      <div class="group flex items-start gap-2 border-b border-slate-50 px-3 py-1.5 dark:border-slate-800/60">
+        <form method="post" action="{% url 'market:seller_task_toggle' t.pk %}">{% csrf_token %}<button {% if plan.archived %}disabled{% endif %} aria-pressed="{% if t.done %}true{% else %}false{% endif %}" aria-label="{{ t.text }}" class="press mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border-2 transition-all {% if t.done %}border-mk bg-mk text-white dark:border-violet-400 dark:bg-violet-400{% else %}border-slate-300 bg-white hover:border-mk dark:border-slate-600 dark:bg-slate-900{% endif %}">{% if t.done %}{% icon 'check' 11 %}{% endif %}</button></form>
+        <span class="min-w-0 w-full flex-1 py-0 text-[12px] leading-snug break-words {% if t.done %}text-slate-400 line-through dark:text-slate-500{% else %}text-slate-800 dark:text-slate-200{% endif %}">{{ t.text }}</span>
+        {% if not plan.archived %}<form method="post" action="{% url 'market:seller_task_delete' t.pk %}">{% csrf_token %}<button class="shrink-0 text-slate-300 opacity-0 transition-opacity group-hover:opacity-100 hover:text-red-500 focus-visible:opacity-100 dark:text-slate-500" aria-label="Устгах: {{ t.text }}">{% icon 'x' 12 %}</button></form>{% endif %}
+      </div>
+      {% endfor %}
+      {% if not plan.archived %}
+      <form method="post" action="{% url 'market:seller_task_add' %}" class="flex items-center gap-1.5 px-3 py-2 print:hidden">{% csrf_token %}<input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}"><input type="hidden" name="day" value="{{ c.index }}">
+        <button aria-label="{{ c.name }}: ажил нэмэх" class="shrink-0 text-slate-400 transition-colors hover:text-mk dark:text-slate-500 dark:hover:text-violet-300">{% icon 'plus' 13 %}</button>
+        <input name="text" maxlength="200" placeholder="Ажил нэмэх" aria-label="{{ c.name }}: шинэ ажил" class="w-full min-w-0 border-none bg-transparent py-0 text-[11px] font-semibold text-slate-600 outline-none placeholder:text-slate-400 dark:text-slate-300">
+      </form>{% endif %}
+    </div>
+    <div class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-t border-slate-100 bg-slate-50/60 px-3 py-2.5 text-[11px] dark:border-slate-800 dark:bg-slate-800/30">
+      <span class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">{% if c.total and not c.left %}{% icon 'trophy' 12 'text-sky-500' %}{% else %}{% icon 'check' 12 'text-emerald-500' %}{% endif %}Дууссан <b class="text-slate-800 tabular-nums dark:text-slate-100">{{ c.done }}</b></span>
+      <span class="row-span-2 text-xl font-bold text-slate-300 tabular-nums dark:text-slate-600">{{ c.total }}</span>
+      <span class="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">{% icon 'hourglass' 12 'text-slate-400' %}Үлдсэн <b class="text-slate-800 tabular-nums dark:text-slate-100">{{ c.left }}</b></span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<form method="post" action="{% url 'market:seller_plan_notes' %}" class="card-soft grid gap-3 rounded-3xl bg-white p-5 sm:grid-cols-3 md:p-6 dark:bg-slate-900">{% csrf_token %}
+  <input type="hidden" name="week" value="{{ plan.week_start|date:'Y-m-d' }}">
+  <div class="sm:col-span-3"><h2 class="text-base font-semibold tracking-tight">Гол зорилго, шагнал, уриа</h2></div>
+  <label class="flex flex-col gap-1"><span class="text-xs font-medium text-slate-600 dark:text-slate-300">Долоо хоногийн гол зорилго</span><input name="focus" maxlength="200" value="{{ plan.focus }}" {% if plan.archived %}disabled{% endif %} class="fld"></label>
+  <label class="flex flex-col gap-1"><span class="text-xs font-medium text-slate-600 dark:text-slate-300">Биелүүлбэл өөрийгөө шагнах</span><input name="reward" maxlength="200" value="{{ plan.reward }}" {% if plan.archived %}disabled{% endif %} class="fld"></label>
+  <label class="flex flex-col gap-1"><span class="text-xs font-medium text-slate-600 dark:text-slate-300">Уриа</span><input name="mantra" maxlength="200" value="{{ plan.mantra }}" {% if plan.archived %}disabled{% endif %} class="fld"></label>
+  {% if not plan.archived %}<div class="sm:col-span-3"><button class="press flex h-9 items-center gap-1.5 rounded-xl bg-mk px-5 text-xs font-semibold text-white shadow-md shadow-mk/25 transition-opacity hover:opacity-90">Хадгалах</button></div>{% endif %}
+</form>
+<template id="tick-icon">{% icon 'check' 11 %}</template>
+<script>
+  // A click answers at once (the tick shows before the page comes back) and the page keeps its scroll position.
+  (function () {
+    var KEY = 'focus_plan_scroll';
+    try { var y = sessionStorage.getItem(KEY); if (y !== null) { sessionStorage.removeItem(KEY); window.scrollTo({ top: parseInt(y, 10) || 0, left: 0, behavior: 'instant' }); } } catch (e) {}
+    var tick = document.getElementById('tick-icon');
+    var ON = ['border-mk', 'bg-mk', 'text-white', 'dark:border-violet-400', 'dark:bg-violet-400'];
+    var OFF = ['border-slate-300', 'bg-white', 'dark:border-slate-600', 'dark:bg-slate-900'];
+    document.querySelectorAll('form[action*="/seller/plan/"]').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {}
+        if (form.action.indexOf('/toggle/') === -1) return;
+        var b = form.querySelector('button');
+        if (!b || b.disabled) return;
+        var on = b.getAttribute('aria-pressed') === 'true';
+        b.setAttribute('aria-pressed', on ? 'false' : 'true');
+        ON.forEach(function (c) { b.classList.toggle(c, !on); });
+        OFF.forEach(function (c) { b.classList.toggle(c, on); });
+        b.classList.remove('hover:border-mk');
+        if (on) { b.innerHTML = ''; } else if (tick) { b.innerHTML = tick.innerHTML; }
+        var label = form.parentElement && form.parentElement.querySelector('span.min-w-0');
+        if (label) { label.classList.toggle('line-through', !on); label.classList.toggle('text-slate-400', !on); }
+      });
+    });
+  })();
+</script>
+{% endblock %}

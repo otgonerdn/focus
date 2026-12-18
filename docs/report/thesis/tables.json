@@ -1,0 +1,1138 @@
+[
+ {
+  "table": "CUSTOMER",
+  "db": "market_customer",
+  "row": "Бүртгүүлсэн худалдан авагч",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "user_id",
+    "type": "int",
+    "keys": "FK UQ",
+    "null": false,
+    "text": "Нэвтрэлтийн бүртгэл",
+    "extra": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(8)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Утасны дугаар (нэвтрэх нэр)",
+    "extra": false
+   },
+   {
+    "name": "full_name",
+    "type": "varchar(120)",
+    "keys": "",
+    "null": false,
+    "text": "Нэр",
+    "extra": false
+   },
+   {
+    "name": "city",
+    "type": "varchar(60)",
+    "keys": "",
+    "null": false,
+    "text": "Аймаг, хот",
+    "extra": false
+   },
+   {
+    "name": "district",
+    "type": "varchar(60)",
+    "keys": "",
+    "null": false,
+    "text": "Дүүрэг, сум",
+    "extra": false
+   },
+   {
+    "name": "khoroo",
+    "type": "varchar(60)",
+    "keys": "",
+    "null": false,
+    "text": "Хороо, баг",
+    "extra": false
+   },
+   {
+    "name": "building",
+    "type": "varchar(120)",
+    "keys": "",
+    "null": false,
+    "text": "Байр, тоот",
+    "extra": false
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Бүртгүүлсэн огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "AUTH_USER",
+  "db": "auth_user",
+  "row": "Нэвтрэлтийн бүртгэл. Admin-ы эрхтэй хэрэглэгчийг тусад нь тэмдэглэнэ",
+  "columns": [
+   {
+    "name": "id",
+    "type": "int",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "password",
+    "type": "varchar(128)",
+    "keys": "",
+    "null": false,
+    "text": "Нууц үгийн hash",
+    "extra": false
+   },
+   {
+    "name": "username",
+    "type": "varchar(150)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Нэвтрэх нэр",
+    "extra": false
+   },
+   {
+    "name": "is_staff",
+    "type": "boolean",
+    "keys": "",
+    "null": false,
+    "text": "Admin эсэх",
+    "extra": false
+   },
+   {
+    "name": "is_active",
+    "type": "boolean",
+    "keys": "",
+    "null": false,
+    "text": "Идэвхтэй эсэх",
+    "extra": false
+   },
+   {
+    "name": "date_joined",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Бүртгүүлсэн огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "SELLER",
+  "db": "market_seller",
+  "row": "Дэлгүүрийн эзэн",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "user_id",
+    "type": "int",
+    "keys": "FK UQ",
+    "null": false,
+    "text": "Нэвтрэлтийн бүртгэл",
+    "extra": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(8)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Утасны дугаар",
+    "extra": false
+   },
+   {
+    "name": "full_name",
+    "type": "varchar(120)",
+    "keys": "",
+    "null": false,
+    "text": "Нэр",
+    "extra": false
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Бүртгүүлсэн огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "STORE",
+  "db": "market_store",
+  "row": "Дэлгүүр",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "seller_id",
+    "type": "bigint",
+    "keys": "FK UQ",
+    "null": false,
+    "text": "Эзэн (нэг эзэн нэг дэлгүүртэй)",
+    "extra": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(80)",
+    "keys": "",
+    "null": false,
+    "text": "Дэлгүүрийн нэр",
+    "extra": false
+   },
+   {
+    "name": "slug",
+    "type": "varchar(90)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Хаягт орох нэр",
+    "extra": false
+   },
+   {
+    "name": "description",
+    "type": "varchar(240)",
+    "keys": "",
+    "null": false,
+    "text": "Тайлбар",
+    "extra": false
+   },
+   {
+    "name": "logo",
+    "type": "varchar(100)",
+    "keys": "",
+    "null": false,
+    "text": "Лого зураг",
+    "extra": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "Холбоо барих утас",
+    "extra": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(10)",
+    "keys": "",
+    "null": false,
+    "text": "PENDING, ACTIVE, BLOCKED",
+    "extra": false
+   },
+   {
+    "name": "delivery_fee",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Хүргэлтийн үнэ, ₮",
+    "extra": false
+   },
+   {
+    "name": "delivery_time",
+    "type": "smallint",
+    "keys": "",
+    "null": false,
+    "text": "Хүргэх хугацааны сонголт",
+    "extra": false
+   },
+   {
+    "name": "free_delivery_over",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Үнэгүй хүргэлтийн босго",
+    "extra": true
+   },
+   {
+    "name": "delivers_countryside",
+    "type": "boolean",
+    "keys": "",
+    "null": false,
+    "text": "Орон нутагт хүргэх эсэх",
+    "extra": true
+   },
+   {
+    "name": "countryside_fee",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Орон нутгийн хүргэлтийн үнэ",
+    "extra": true
+   },
+   {
+    "name": "accepts_cod",
+    "type": "boolean",
+    "keys": "",
+    "null": false,
+    "text": "Бэлнээр төлбөр авах эсэх",
+    "extra": true
+   },
+   {
+    "name": "tin",
+    "type": "varchar(12)",
+    "keys": "",
+    "null": false,
+    "text": "Татвар төлөгчийн дугаар",
+    "extra": true
+   },
+   {
+    "name": "vat_payer",
+    "type": "boolean",
+    "keys": "",
+    "null": false,
+    "text": "НӨАТ төлөгч эсэх",
+    "extra": true
+   },
+   {
+    "name": "commission_rate",
+    "type": "decimal",
+    "keys": "",
+    "null": true,
+    "text": "Тусгай шимтгэлийн хувь",
+    "extra": true
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Нээсэн огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "CATEGORY",
+  "db": "market_category",
+  "row": "Барааны ангилал (хоёр түвшин)",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "parent_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": true,
+    "text": "Эцэг ангилал",
+    "extra": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(80)",
+    "keys": "",
+    "null": false,
+    "text": "Нэр",
+    "extra": false
+   },
+   {
+    "name": "slug",
+    "type": "varchar(90)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Хаягт орох нэр",
+    "extra": false
+   },
+   {
+    "name": "emoji",
+    "type": "varchar(4)",
+    "keys": "",
+    "null": false,
+    "text": "Дүрс тэмдэг",
+    "extra": false
+   },
+   {
+    "name": "sort",
+    "type": "smallint",
+    "keys": "",
+    "null": false,
+    "text": "Эрэмбэ",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "PRODUCT",
+  "db": "market_product",
+  "row": "Дэлгүүрийн бараа",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "store_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Дэлгүүр",
+    "extra": false
+   },
+   {
+    "name": "category_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Ангилал",
+    "extra": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(140)",
+    "keys": "",
+    "null": false,
+    "text": "Барааны нэр",
+    "extra": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "keys": "",
+    "null": false,
+    "text": "Тайлбар",
+    "extra": false
+   },
+   {
+    "name": "price",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Үнэ, ₮",
+    "extra": false
+   },
+   {
+    "name": "stock",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Үлдэгдэл",
+    "extra": false
+   },
+   {
+    "name": "image",
+    "type": "varchar(100)",
+    "keys": "",
+    "null": false,
+    "text": "Оруулсан зураг",
+    "extra": false
+   },
+   {
+    "name": "image_url",
+    "type": "varchar(500)",
+    "keys": "",
+    "null": false,
+    "text": "Зургийн холбоос",
+    "extra": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "ACTIVE, HIDDEN",
+    "extra": false
+   },
+   {
+    "name": "sold",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Зарагдсан тоо",
+    "extra": false
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Нэмсэн огноо",
+    "extra": false
+   },
+   {
+    "name": "updated_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Зассан огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "STOCK_RECEIPT",
+  "db": "market_stockreceipt",
+  "row": "Бараа орлого авсан бичлэг",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "product_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Бараа",
+    "extra": false
+   },
+   {
+    "name": "store_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Дэлгүүр",
+    "extra": false
+   },
+   {
+    "name": "quantity",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Орсон тоо",
+    "extra": false
+   },
+   {
+    "name": "note",
+    "type": "varchar(120)",
+    "keys": "",
+    "null": false,
+    "text": "Тэмдэглэл",
+    "extra": false
+   },
+   {
+    "name": "stock_after",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Орлогын дараах үлдэгдэл",
+    "extra": false
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "CART",
+  "db": "market_cart",
+  "row": "Хэрэглэгчийн сагс",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "customer_id",
+    "type": "bigint",
+    "keys": "FK UQ",
+    "null": false,
+    "text": "Эзэмшигч",
+    "extra": false
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Үүсгэсэн огноо",
+    "extra": false
+   },
+   {
+    "name": "updated_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Зассан огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "CART_ITEM",
+  "db": "market_cartitem",
+  "row": "Сагсны мөр",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "cart_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Сагс",
+    "extra": false
+   },
+   {
+    "name": "product_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Бараа",
+    "extra": false
+   },
+   {
+    "name": "quantity",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Тоо ширхэг",
+    "extra": false
+   }
+  ],
+  "unique": [
+   [
+    "cart",
+    "product"
+   ]
+  ]
+ },
+ {
+  "table": "ORDER",
+  "db": "market_order",
+  "row": "Хэрэглэгчийн нэг удаагийн захиалга",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "customer_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": true,
+    "text": "Захиалагч",
+    "extra": false
+   },
+   {
+    "name": "buyer_name",
+    "type": "varchar(120)",
+    "keys": "",
+    "null": false,
+    "text": "Бүртгэлгүй худалдан авагчийн нэр",
+    "extra": true
+   },
+   {
+    "name": "source",
+    "type": "varchar(4)",
+    "keys": "",
+    "null": false,
+    "text": "Захиалгын суваг",
+    "extra": true
+   },
+   {
+    "name": "pay_token",
+    "type": "varchar(24)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Төлбөрийн холбоосын түлхүүр",
+    "extra": true
+   },
+   {
+    "name": "order_number",
+    "type": "varchar(20)",
+    "keys": "UQ",
+    "null": false,
+    "text": "Захиалгын дугаар",
+    "extra": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "Хүлээн авах утас",
+    "extra": false
+   },
+   {
+    "name": "address",
+    "type": "varchar(300)",
+    "keys": "",
+    "null": false,
+    "text": "Хүргэх хаяг",
+    "extra": false
+   },
+   {
+    "name": "note",
+    "type": "varchar(240)",
+    "keys": "",
+    "null": false,
+    "text": "Нэмэлт тайлбар",
+    "extra": false
+   },
+   {
+    "name": "total_amount",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Нийт дүн, ₮",
+    "extra": false
+   },
+   {
+    "name": "payment_status",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "PENDING, PAID, COD, FAILED",
+    "extra": false
+   },
+   {
+    "name": "payment_method",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "TRANSFER, COD",
+    "extra": false
+   },
+   {
+    "name": "region",
+    "type": "varchar(40)",
+    "keys": "",
+    "null": false,
+    "text": "Аймаг, хот",
+    "extra": false
+   },
+   {
+    "name": "zone",
+    "type": "varchar(12)",
+    "keys": "",
+    "null": false,
+    "text": "Хүргэлтийн бүс",
+    "extra": true
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Захиалсан огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "SUB_ORDER",
+  "db": "market_suborder",
+  "row": "Захиалгын нэг дэлгүүрт ноогдох хэсэг",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "order_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Захиалга",
+    "extra": false
+   },
+   {
+    "name": "store_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Дэлгүүр",
+    "extra": false
+   },
+   {
+    "name": "sub_total",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Барааны дүн, ₮",
+    "extra": false
+   },
+   {
+    "name": "delivery_fee",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Хүргэлтийн төлбөр, ₮",
+    "extra": false
+   },
+   {
+    "name": "commission",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Платформын шимтгэл",
+    "extra": true
+   },
+   {
+    "name": "payout",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Дэлгүүрт очих дүн",
+    "extra": true
+   },
+   {
+    "name": "status",
+    "type": "varchar(10)",
+    "keys": "",
+    "null": false,
+    "text": "PENDING, COMPLETED, CANCELLED",
+    "extra": false
+   }
+  ],
+  "unique": [
+   [
+    "order",
+    "store"
+   ]
+  ]
+ },
+ {
+  "table": "ORDER_ITEM",
+  "db": "market_orderitem",
+  "row": "Захиалгын мөр",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "sub_order_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Дэлгүүрийн захиалга",
+    "extra": false
+   },
+   {
+    "name": "product_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": true,
+    "text": "Бараа",
+    "extra": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(140)",
+    "keys": "",
+    "null": false,
+    "text": "Захиалах үеийн нэр",
+    "extra": false
+   },
+   {
+    "name": "quantity",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Тоо ширхэг",
+    "extra": false
+   },
+   {
+    "name": "unit_price",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Захиалах үеийн нэгж үнэ, ₮",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "PAYMENT",
+  "db": "market_payment",
+  "row": "Захиалгын төлбөр",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "order_id",
+    "type": "bigint",
+    "keys": "FK UQ",
+    "null": false,
+    "text": "Захиалга",
+    "extra": false
+   },
+   {
+    "name": "method",
+    "type": "varchar(12)",
+    "keys": "",
+    "null": false,
+    "text": "Төлбөрийн хэлбэр",
+    "extra": false
+   },
+   {
+    "name": "amount",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Дүн, ₮",
+    "extra": false
+   },
+   {
+    "name": "status",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "PENDING, PAID, FAILED",
+    "extra": false
+   },
+   {
+    "name": "reference",
+    "type": "varchar(60)",
+    "keys": "",
+    "null": false,
+    "text": "Гүйлгээний лавлах дугаар",
+    "extra": false
+   },
+   {
+    "name": "paid_at",
+    "type": "datetime",
+    "keys": "",
+    "null": true,
+    "text": "Төлбөр баталгаажсан огноо",
+    "extra": false
+   },
+   {
+    "name": "reported_at",
+    "type": "datetime",
+    "keys": "",
+    "null": true,
+    "text": "«Би шилжүүлсэн» гэсэн огноо",
+    "extra": false
+   },
+   {
+    "name": "payer_note",
+    "type": "varchar(100)",
+    "keys": "",
+    "null": false,
+    "text": "Төлөгчийн тэмдэглэл",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "DELIVERY",
+  "db": "market_delivery",
+  "row": "Дэлгүүрийн захиалгын хүргэлт",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "sub_order_id",
+    "type": "bigint",
+    "keys": "FK UQ",
+    "null": false,
+    "text": "Дэлгүүрийн захиалга",
+    "extra": false
+   },
+   {
+    "name": "phone",
+    "type": "varchar(8)",
+    "keys": "",
+    "null": false,
+    "text": "Утас",
+    "extra": false
+   },
+   {
+    "name": "address",
+    "type": "varchar(300)",
+    "keys": "",
+    "null": false,
+    "text": "Хаяг",
+    "extra": false
+   },
+   {
+    "name": "note",
+    "type": "varchar(240)",
+    "keys": "",
+    "null": false,
+    "text": "Тайлбар",
+    "extra": false
+   },
+   {
+    "name": "fee",
+    "type": "int",
+    "keys": "",
+    "null": false,
+    "text": "Хүргэлтийн төлбөр, ₮",
+    "extra": false
+   },
+   {
+    "name": "shipped_at",
+    "type": "datetime",
+    "keys": "",
+    "null": true,
+    "text": "Илгээсэн огноо",
+    "extra": true
+   },
+   {
+    "name": "delivered_at",
+    "type": "datetime",
+    "keys": "",
+    "null": true,
+    "text": "Хүлээн авсан огноо",
+    "extra": false
+   }
+  ],
+  "unique": []
+ },
+ {
+  "table": "REVIEW",
+  "db": "market_review",
+  "row": "Хүлээн авсан барааны үнэлгээ",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "keys": "PK",
+    "null": false,
+    "text": "Анхдагч түлхүүр",
+    "extra": false
+   },
+   {
+    "name": "product_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Бараа",
+    "extra": false
+   },
+   {
+    "name": "customer_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Үнэлсэн хэрэглэгч",
+    "extra": false
+   },
+   {
+    "name": "order_id",
+    "type": "bigint",
+    "keys": "FK",
+    "null": false,
+    "text": "Захиалга",
+    "extra": false
+   },
+   {
+    "name": "rating",
+    "type": "smallint",
+    "keys": "",
+    "null": false,
+    "text": "1–5 од",
+    "extra": false
+   },
+   {
+    "name": "comment",
+    "type": "varchar(500)",
+    "keys": "",
+    "null": false,
+    "text": "Сэтгэгдэл",
+    "extra": false
+   },
+   {
+    "name": "created_at",
+    "type": "datetime",
+    "keys": "",
+    "null": false,
+    "text": "Огноо",
+    "extra": false
+   }
+  ],
+  "unique": [
+   [
+    "product",
+    "order",
+    "customer"
+   ]
+  ]
+ }
+]

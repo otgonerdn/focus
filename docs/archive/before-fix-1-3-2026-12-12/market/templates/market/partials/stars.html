@@ -1,0 +1,1 @@
+{% load market_extras %}<span class="inline-flex" aria-label="{{ value }} / 5">{% for n in "12345" %}{% if forloop.counter <= value|floatformat:"0"|add:0 %}{% icon 'star' size|default:14 'fill-mk text-mk' %}{% else %}{% icon 'star' size|default:14 'text-slate-300 dark:text-slate-600' %}{% endif %}{% endfor %}</span>

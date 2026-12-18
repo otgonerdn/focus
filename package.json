@@ -1,0 +1,12 @@
+{
+  "name": "focus-django-theme",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i theme/input.css -o market/static/market/css/focus.css --minify",
+    "watch:css": "tailwindcss -i theme/input.css -o market/static/market/css/focus.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

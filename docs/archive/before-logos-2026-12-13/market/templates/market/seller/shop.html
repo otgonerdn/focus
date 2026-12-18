@@ -1,0 +1,80 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}Дэлгүүрийн тохиргоо{% endblock %}
+{% block seller %}
+{# «Дэлгүүр нээж тохируулах»: who the shop is and on what terms it delivers, with a live look at how buyers will see it #}
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Дэлгүүрийн тохиргоо</h1>
+    <p class="mt-1 flex items-center gap-2 text-xs text-slate-500">{{ store.name }}
+      <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold {% if store.status == 'active' %}bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300{% elif store.status == 'pending' %}bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300{% else %}bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300{% endif %}">{{ store.get_status_display }}</span></p>
+  </div>
+  {% if store.status == 'active' %}<a href="{{ store.get_absolute_url }}" target="_blank" rel="noopener" class="press inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-600 shadow-sm hover:text-mk dark:bg-slate-900 dark:text-slate-300">Дэлгүүрийн хуудсыг харах {% icon 'arrow-up-right' 15 %}</a>{% endif %}
+</div>
+
+<form method="post" class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]" data-validate novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<p role="alert" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 lg:col-span-2">{{ form.non_field_errors.0 }}</p>{% endif %}
+  <div class="space-y-5">
+    <section class="card-soft space-y-4 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+      <header class="flex items-center gap-3"><span class="cat-bubble cat-a h-9 w-9 !rounded-xl" aria-hidden="true">{% icon 'store' 17 %}</span>
+        <div><h2 class="text-base font-semibold tracking-tight">Үндсэн мэдээлэл</h2><p class="text-xs text-slate-500">Худалдан авагч таны дэлгүүрийг үүгээр нь танина.</p></div></header>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {% include 'market/partials/field.html' with f=form.name %}
+        {% include 'market/partials/field.html' with f=form.phone %}
+        {% include 'market/partials/field.html' with f=form.description cls='sm:col-span-2' %}
+      </div>
+    </section>
+
+    <section class="card-soft space-y-4 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+      <header class="flex items-center gap-3"><span class="cat-bubble cat-b h-9 w-9 !rounded-xl" aria-hidden="true">{% icon 'truck' 17 %}</span>
+        <div><h2 class="text-base font-semibold tracking-tight">Хүргэлт</h2><p class="text-xs text-slate-500">Сагс, захиалгад дэлгүүр бүрийн хүргэлт тусдаа нэмэгдэнэ.</p></div></header>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {% include 'market/partials/money_field.html' with f=form.delivery_fee hint='Нэг захиалгын хүргэлтийн үнэ. 0 бол үнэгүй.' %}
+        {% include 'market/partials/field.html' with f=form.delivery_time %}
+        {% if form.free_delivery_over %}{% include 'market/partials/money_field.html' with f=form.free_delivery_over hint='Энэ дүнгээс дээш захиалгад хүргэлт үнэгүй. 0 бол ашиглахгүй.' %}{% endif %}
+      </div>
+      {% if form.delivers_countryside %}{# extras: delivery to the aimags at its own price #}
+      <label class="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-mk-line px-4 py-3 dark:border-slate-700">
+        <span><span class="block text-sm font-semibold">{{ form.delivers_countryside.label }}</span><span class="block text-xs text-slate-500">Автобус, ачааны компаниар явуулна.</span></span>
+        {{ form.delivers_countryside }}
+        <span aria-hidden="true" class="relative h-6 w-11 shrink-0 rounded-full bg-slate-200 transition-colors after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-mk peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-mk/40 dark:bg-slate-700"></span>
+      </label>
+      <div data-shown-by="countryside" {% if not form.delivers_countryside.value %}hidden{% endif %}>
+        {% include 'market/partials/money_field.html' with f=form.countryside_fee hint='Үнэгүй хүргэлтийн босго орон нутагт хамаарахгүй.' %}
+      </div>
+      {% endif %}
+      {% if form.accepts_cod %}<label class="flex items-center gap-2.5 text-sm">{{ form.accepts_cod }} <span>{{ form.accepts_cod.label }}</span></label>{% endif %}
+      {% if form.tin %}{# extras: the tax number and VAT serve the receipts #}
+      <div class="grid gap-3 sm:grid-cols-2">
+        {% include 'market/partials/field.html' with f=form.tin %}
+        <label class="flex items-center gap-2.5 self-end pb-2.5 text-sm">{{ form.vat_payer }} <span>{{ form.vat_payer.label }}</span></label>
+      </div>
+      {% endif %}
+    </section>
+    {% if extras %}<p class="text-xs text-slate-500">Платформын шимтгэл: <b>{{ store.rate }}%</b> (захиалгын барааны дүнгээс).</p>{% endif %}
+    <div class="flex items-center gap-3">
+      <button class="press flex items-center gap-1.5 rounded-xl bg-[#2b7fff] px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#2b7fff]/25 transition-opacity hover:opacity-90">{% icon 'check' 15 %} Хадгалах</button>
+      <span class="text-xs text-slate-400">Өөрчлөлт шинэ захиалгаас эхлэн хамаарна.</span>
+    </div>
+  </div>
+
+  {# how a buyer sees the shop: the same card as on the home page, updated while typing #}
+  <aside class="lg:sticky lg:top-6" aria-label="Урьдчилан харах">
+    <p class="mb-2 text-xs font-semibold text-slate-500">Худалдан авагчид ингэж харагдана</p>
+    <div class="rounded-3xl border border-[#E5E7EB] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-3">
+        <span class="cat-bubble cat-a h-12 w-12 shrink-0 !rounded-2xl text-lg font-bold" data-show="initial">{{ store.name|initial }}</span>
+        <div class="min-w-0 flex-1"><p class="flex items-center gap-1 font-bold"><span class="truncate" data-show="name">{{ store.name }}</span><span class="shrink-0 text-mk">{% icon 'badge-check' 16 %}</span></p>
+          <p class="text-xs text-slate-500">{{ store.products.count }} бараа</p></div>
+        <span class="shrink-0 text-sm font-semibold text-mk">Зочлох →</span>
+      </div>
+      <p class="mt-3 truncate text-xs text-slate-500" data-show="description">{{ store.description|default:"Олон төрлийн бараа" }}</p>
+      <ul class="mt-4 space-y-2 border-t border-dashed border-slate-200 pt-4 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
+        <li class="flex items-center gap-2">{% icon 'truck' 14 'text-slate-400' %} Хүргэлт <b data-show="fee">{% if store.delivery_fee %}{{ store.delivery_fee|money }}{% else %}үнэгүй{% endif %}</b></li>
+        {% if extras %}<li class="flex items-center gap-2" data-show="free-row" {% if not store.free_delivery_over %}hidden{% endif %}>{% icon 'circle-check' 14 'text-slate-400' %} <span><span data-show="free">{{ store.free_delivery_over|money }}</span>-с дээш үнэгүй</span></li>
+        <li class="flex items-center gap-2">{% icon 'map-pin' 14 'text-slate-400' %} <span data-show="countryside">{% if store.delivers_countryside %}Орон нутаг руу хүргэнэ{% else %}Зөвхөн хот дотор{% endif %}</span></li>{% endif %}
+      </ul>
+    </div>
+  </aside>
+</form>
+{% endblock %}

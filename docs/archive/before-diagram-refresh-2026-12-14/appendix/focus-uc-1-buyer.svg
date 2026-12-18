@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1650" width="1760" height="1650" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#475569" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#fff" stroke="#334155" stroke-width="1.6"/></marker></defs>
+<rect width="1760" height="1650" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0f172a">Диаграм 1 · Худалдан авагчийн use case</text><text x="40" y="82" font-size="15" fill="#64748b">Focus дэлгүүр: хайх, сагс, захиалга, төлбөр, хүлээн авалт, баримт · оролцогч: Зочин (зөвхөн үздэг), Худалдан авагч (захиалж, төлдөг)</text>
+<rect x="330" y="135" width="1390" height="1350" rx="22" fill="#fcfdff" stroke="#94a3b8" stroke-width="2"/>
+<text x="354" y="169" font-size="17" font-weight="700" fill="#475569">Focus — худалдан авагчийн дэлгүүр</text>
+<ellipse cx="600" cy="235" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="323" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="534.2" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="727.8" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="1027" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="1203" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="1379" rx="200" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1090" cy="235" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1090" cy="622.2" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1090" cy="815.8" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1090" cy="1027" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1090" cy="1203" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1500" cy="851" rx="150" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1500" cy="763" rx="150" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1500" cy="939" rx="150" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<line x1="160.0" y1="353.0" x2="400.0" y2="235.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="353.0" x2="400.0" y2="323.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="1101.0" x2="400.0" y2="534.2" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="1101.0" x2="400.0" y2="727.8" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="1101.0" x2="400.0" y2="1027.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="1101.0" x2="400.0" y2="1203.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="1101.0" x2="400.0" y2="1379.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="130.0" y1="1053.0" x2="130.0" y2="445.0" stroke="#334155" stroke-width="1.8"/><polygon points="130.0,429.0 138.0,445.0 122.0,445.0" fill="#fff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="915.0" y1="235.0" x2="800.0" y2="235.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="811.0,229.0 800.0,235.0 811.0,241.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="716.8" y1="702.6" x2="978.9" y2="646.1" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="969.4,654.3 978.9,646.1 966.9,642.6" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="730.7" y1="751.3" x2="967.1" y2="793.7" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="955.2,797.7 967.1,793.7 957.3,785.9" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="600.0" y1="696.8" x2="600.0" y2="565.2" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="606.0,576.2 600.0,565.2 594.0,576.2" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="915.0" y1="1027.0" x2="800.0" y2="1027.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="811.0,1021.0 800.0,1027.0 811.0,1033.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="915.0" y1="1203.0" x2="800.0" y2="1203.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="811.0,1197.0 800.0,1203.0 811.0,1209.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1500.0" y1="908.0" x2="1500.0" y2="882.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="1506.0,893.0 1500.0,882.0 1494.0,893.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1361.5" y1="839.1" x2="1263.4" y2="830.7" stroke="#334155" stroke-width="1.8"/><polygon points="1247.5,829.3 1264.1,822.7 1262.7,838.7" fill="#fff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="1372.7" y1="779.4" x2="1247.4" y2="795.5" stroke="#334155" stroke-width="1.8"/><polygon points="1231.5,797.6 1246.4,787.6 1248.4,803.5" fill="#fff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
+<rect x="330" y="1515" width="1100" height="102" rx="14" fill="#fff" stroke="#e2e8f0"/>
+<text x="600" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B1. Бараа хайх, шүүх, үзэх</text>
+<text x="600" y="328" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B2. Бүртгүүлэх, нэвтрэх</text>
+<text x="600" y="539" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B3. Сагсанд бараа нэмэх, хасах</text>
+<text x="600" y="732" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B4. Сагсан дахь барааг захиалах</text>
+<text x="600" y="1032" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B5. Захиалгаа харах, цуцлах</text>
+<text x="600" y="1208" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B6. Хүлээн авсныг баталгаажуулах</text>
+<text x="600" y="1376" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B7. Дуртай бараа хадгалах, профайл</text>
+<text x="600" y="1392" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">засах</text>
+<text x="1090" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B8. Дэлгүүрийн итгэлцлийн оноо</text>
+<text x="1090" y="248" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">харах</text>
+<text x="1090" y="627" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B9. Хаяг, хүргэлтийн бүс сонгох</text>
+<text x="1090" y="820" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B10. Төлбөр хийх</text>
+<text x="1090" y="1032" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B11. Баримт харах, хэвлэх</text>
+<text x="1090" y="1200" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B12. Бараа үнэлэх, сэтгэгдэл</text>
+<text x="1090" y="1216" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">бичих</text>
+<text x="1500" y="856" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B13. Дансаар шилжүүлэх</text>
+<text x="1500" y="760" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B14. Хүргэлтээр бэлнээр</text>
+<text x="1500" y="776" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">төлөх</text>
+<text x="1500" y="944" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">B15. Шилжүүлснээ мэдэгдэх</text>
+<circle cx="130" cy="321.0" r="14" fill="#fff" stroke="#1d4ed8" stroke-width="2.2"/>
+<path d="M130 335.0 V381.0 M100 353.0 H160 M130 381.0 L106 419.0 M130 381.0 L154 419.0" stroke="#1d4ed8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="130" y="287.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">Зочин</text>
+<text x="130" y="302.0" text-anchor="middle" font-size="12" fill="#64748b">нэвтрээгүй, зөвхөн үзнэ</text>
+<circle cx="130" cy="1069" r="14" fill="#fff" stroke="#1d4ed8" stroke-width="2.2"/>
+<path d="M130 1083 V1129 M100 1101 H160 M130 1129 L106 1167 M130 1129 L154 1167" stroke="#1d4ed8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="130" y="1191" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">Худалдан авагч</text>
+<text x="130" y="1209" text-anchor="middle" font-size="12" fill="#64748b">захиалж, төлдөг</text>
+<text x="142" y="719.0" font-size="11.5" fill="#475569">Худалдан авагч нь</text><text x="142" y="733.0" font-size="11.5" fill="#475569">зочны бүх боломжтой</text>
+<rect x="824" y="216" width="68" height="16" fill="#fcfdff"/><text x="858" y="228" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<rect x="814" y="655" width="68" height="16" fill="#fcfdff"/><text x="848" y="667" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«include»</text>
+<rect x="815" y="753" width="68" height="16" fill="#fcfdff"/><text x="849" y="765" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«include»</text>
+<text x="610" y="635" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<rect x="824" y="1008" width="68" height="16" fill="#fcfdff"/><text x="858" y="1020" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<rect x="824" y="1184" width="68" height="16" fill="#fcfdff"/><text x="858" y="1196" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<text x="1510" y="899" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<text x="350" y="1543" font-size="14" font-weight="700" fill="#0f172a">Тэмдэглэгээ</text>
+<ellipse cx="376" cy="1573" rx="26" ry="13" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/><text x="412" y="1578" font-size="13" fill="#334155">Use case</text>
+<line x1="540.0" y1="1573.0" x2="590.0" y2="1573.0" stroke="#475569" stroke-width="1.7"/><text x="600" y="1578" font-size="13" fill="#334155">Холбоо</text>
+<line x1="700.0" y1="1573.0" x2="750.0" y2="1573.0" stroke="#475569" stroke-width="1.7" stroke-dasharray="7 5"/><polyline points="739.0,1579.0 750.0,1573.0 739.0,1567.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="760" y="1578" font-size="13" fill="#334155">«include» заавал · «extend» нэмэлт</text>
+<line x1="1030.0" y1="1573.0" x2="1064.0" y2="1573.0" stroke="#334155" stroke-width="1.7"/><polygon points="1080.0,1573.0 1064.0,1581.0 1064.0,1565.0" fill="#fff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="1090" y="1578" font-size="13" fill="#334155">Төрөлжилт (өвлөх)</text>
+<text x="350" y="1611" font-size="12" fill="#64748b">«Төлбөр хийх» нь «Дансаар шилжүүлэх», «Хүргэлтээр бэлнээр төлөх» гэсэн хоёр аргын нэгдсэн ойлголт. Шилжүүлсэн мөнгө хүлээн авсны дараа борлуулагчид очно (escrow-lite).</text>
+</svg>

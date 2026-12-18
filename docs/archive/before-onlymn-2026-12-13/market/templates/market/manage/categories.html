@@ -1,0 +1,57 @@
+{% extends extras|yesno:'market/manage/base_extras.html,market/manage/base_core.html' %}
+{% load market_extras %}
+{% block title %}Ангилал{% endblock %}
+{% block heading %}Ангилал{% endblock %}
+{% block sub %}<p class="mt-0.5 text-xs text-slate-400">Нийт {{ total }} ангилал</p>{% endblock %}
+{% block page %}
+      <div class="grid gap-4 lg:grid-cols-[1fr_320px]">
+        <section class="card-soft rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+          {# one control per row (the name opens it for editing); the bin only where removing is allowed #}
+          <ul class="divide-y divide-slate-100 dark:divide-slate-800">
+            {% for r in roots %}
+            <li class="py-3">
+              <div class="flex items-center gap-3 rounded-xl {% if edit.pk == r.pk %}-mx-2 bg-mk-soft px-2 py-1 dark:bg-violet-500/10{% endif %}">
+                <span class="cat-bubble {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-d' 'cat-e' 'cat-f' %} h-9 w-9 shrink-0 !rounded-xl" aria-hidden="true">{% icon r|cat_icon 17 %}</span>
+                <a href="?edit={{ r.pk }}" class="group min-w-0 flex-1" aria-label="Засах: {{ r.name }}"><span class="flex items-center gap-1.5 truncate text-sm font-semibold group-hover:text-mk">{{ r.name }}<span class="text-slate-300 opacity-0 transition-opacity group-hover:opacity-100">{% icon 'pencil' 13 %}</span></span><span class="block text-[11px] text-slate-400">{% if r.kids %}{{ r.kids|length }} дэд ангилал · {% endif %}{{ r.goods }} бараа</span></a>
+                {% if extras and r.removable %}<form method="post" action="{% url 'market:manage_category_delete' r.pk %}" data-confirm="«{{ r.name }}» ангиллыг устгах уу?">{% csrf_token %}<button aria-label="Устгах: {{ r.name }}" class="press rounded-lg p-1.5 text-slate-300 hover:bg-red-50 hover:text-red-500">{% icon 'trash-2' 15 %}</button></form>{% endif %}
+              </div>
+              {% if r.kids %}
+              <ul class="mt-1 ml-[1.125rem] border-l border-slate-100 pl-6 dark:border-slate-800">
+                {% for k in r.kids %}
+                <li class="flex items-center gap-3 rounded-lg py-1 {% if edit.pk == k.pk %}-ml-2 bg-mk-soft pl-2 dark:bg-violet-500/10{% endif %}">
+                  <a href="?edit={{ k.pk }}" class="group min-w-0 flex-1 truncate text-sm" aria-label="Засах: {{ k.name }}"><span class="group-hover:text-mk">{{ k.name }}</span> <span class="text-[11px] {% if k.goods %}text-slate-400{% else %}text-slate-300 dark:text-slate-600{% endif %}">· {{ k.goods }} бараа</span><span class="ml-1 inline-block text-slate-300 opacity-0 transition-opacity group-hover:opacity-100">{% icon 'pencil' 12 %}</span></a>
+                  {% if extras and k.removable %}<form method="post" action="{% url 'market:manage_category_delete' k.pk %}" data-confirm="«{{ k.name }}» ангиллыг устгах уу?">{% csrf_token %}<button aria-label="Устгах: {{ k.name }}" class="press rounded-lg p-1.5 text-slate-300 hover:bg-red-50 hover:text-red-500">{% icon 'trash-2' 14 %}</button></form>{% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </li>
+            {% empty %}<li class="py-6 text-center text-sm text-slate-400">Ангилал алга. Баруун талаас нэмнэ үү.</li>{% endfor %}
+          </ul>
+        </section>
+
+        <section class="card-soft h-fit rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+          <h2 class="text-base font-semibold tracking-tight">{% if edit %}Ангилал засах{% else %}Ангилал нэмэх{% endif %}</h2>
+          <form method="post" action="{% url 'market:manage_category_save' %}" class="mt-3 space-y-3" data-validate novalidate>{% csrf_token %}
+            {% if edit %}<input type="hidden" name="pk" value="{{ edit.pk }}">{% endif %}
+            <div class="flex flex-col gap-1" data-field><label for="cat-name" class="text-xs font-medium text-slate-600 dark:text-slate-300">Нэр</label>
+              <input id="cat-name" name="name" required maxlength="80" value="{{ edit.name|default:'' }}" placeholder="Спорт хувцас" class="fld">
+              <span role="alert" data-error hidden class="text-[11px] font-medium text-red-500"></span></div>
+            <input type="hidden" name="emoji" value="{{ edit.emoji|default:'📦' }}">
+            <div class="flex flex-col gap-1" data-field><label for="cat-sort" class="text-xs font-medium text-slate-600 dark:text-slate-300">Эрэмбэ</label>
+              <input id="cat-sort" type="number" name="sort" min="0" max="9999" value="{{ edit.sort|default:0 }}" data-msg="0 ба түүнээс их тоо оруулна уу." class="fld">
+              <span role="alert" data-error hidden class="text-[11px] font-medium text-red-500"></span></div>
+            <label class="flex flex-col gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">Эцэг ангилал
+              <select name="parent" class="fld">
+                <option value="">— Үндсэн ангилал —</option>
+                {% for r in roots %}{% if r.pk != edit.pk %}<option value="{{ r.pk }}" {% if edit.parent_id == r.pk %}selected{% endif %}>{{ r.name }}</option>{% endif %}{% endfor %}
+              </select></label>
+            <div class="flex gap-2">
+              <button class="press flex-1 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white">Хадгалах</button>
+              {% if edit %}<a href="{% url 'market:manage_categories' %}" class="press rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:border-slate-700 dark:text-slate-300">Болих</a>{% endif %}
+            </div>
+            {% if extras %}<p class="text-[11px] leading-snug text-slate-400">Устгах товч зөвхөн хоосон ангилалд гарна.</p>{% endif %}
+          </form>
+        </section>
+      </div>
+{% endblock %}

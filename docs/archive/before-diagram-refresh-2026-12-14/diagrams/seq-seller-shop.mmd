@@ -1,0 +1,41 @@
+---
+title: "UC7 · Дэлгүүр нээх, UC8 · Бараа, UC11 · Баталгаажуулах — Sequence диаграм (Борлуулагч, Admin)"
+---
+sequenceDiagram
+    autonumber
+    actor L as Борлуулагч
+    participant B as Хөтөч
+    participant V as Controller (views_account, views_seller, views_manage)
+    participant S as Service
+    participant D as ER: SELLER, STORE, PRODUCT
+    actor A as Admin
+
+    Note over L,D: UC7 · Дэлгүүр нээж тохируулах<br/>Class: Seller.openStore() · ER: SELLER, STORE
+    L->>B: Нэр, утас, дэлгүүрийн нэр оруулах
+    B->>V: POST /seller/register/
+    V->>S: register_seller(phone, full_name, password, store_name)
+    S->>D: SELLER үүсгэх
+    S->>D: STORE үүсгэх (status = pending)
+    V-->>B: Борлуулагчийн самбар
+    L->>B: Тайлбар, утас, хүргэлтийн үнэ засах
+    B->>V: POST /seller/shop/
+    V->>D: STORE шинэчлэх
+
+    Note over L,D: UC8 · Бараа нэмж, хасах, засах<br/>Class: Seller.addProduct(), editProduct(), removeProduct() · ER: PRODUCT
+    L->>B: Бараа нэмэх маягт бөглөх
+    B->>V: POST /seller/products/new/
+    V->>D: PRODUCT үүсгэх (дэлгүүрт холбох)
+    L->>B: Бараа хасах
+    B->>V: POST /seller/products/id/delete/
+    alt Захиалгад орсон
+        V->>D: PRODUCT.status = hidden
+    else Ороогүй
+        V->>D: PRODUCT устгах
+    end
+
+    Note over A,D: UC11 · Дэлгүүр баталгаажуулж, хаах<br/>Class: Admin.approveStore(), closeStore() · ER: STORE
+    A->>B: Баталгаажуулах эсвэл Хаах
+    B->>V: POST /manage/stores/id/status/
+    V->>D: STORE.status = active эсвэл blocked
+    V-->>B: Самбар руу мэдэгдэлтэй буцаана
+    Note over L,D: Идэвхтэй дэлгүүрийн бараа л нийтэд харагдана

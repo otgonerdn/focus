@@ -1,0 +1,22 @@
+{% load static market_extras %}
+{% if menu_categories %}
+<div class="group relative">
+  <a href="{% url 'market:categories' %}" class="my-1.5 mr-3 flex items-center gap-2 rounded-full bg-black/15 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-black/25">{% icon 'layers' 16 %} Ангилал</a>
+  <div class="invisible absolute top-full left-0 z-40 w-[40rem] max-w-[calc(100vw-2rem)] pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+    <div class="grid gap-6 rounded-2xl border border-mk-line bg-white p-5 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+      <div class="grid grid-cols-3 content-start gap-x-6 gap-y-5">
+        {% for c in menu_categories %}
+        <div>
+          <a href="{% url 'market:catalog' %}?category={{ c.slug }}" class="flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-mk dark:text-slate-100"><span class="cat-bubble {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-d' 'cat-e' 'cat-f' %} h-7 w-7 !rounded-lg " aria-hidden="true">{% icon c|cat_icon 15 %}</span>{{ c.name }}</a>
+          {% if c.shown %}
+          <ul class="mt-1.5 space-y-0.5 pl-9">
+            {% for s in c.shown %}<li><a href="{% url 'market:catalog' %}?category={{ s.slug }}" class="block py-0.5 text-xs text-slate-600 hover:text-mk dark:text-slate-300">{{ s.name }}</a></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}

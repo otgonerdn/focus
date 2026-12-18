@@ -1,0 +1,12 @@
+{% load market_extras %}
+{# the four stages of one shop's parcel; sub.status decides which are done #}
+<ol class="flex items-start gap-1">
+  {% for key, label in flow %}
+  <li class="flex flex-1 flex-col items-center gap-1.5 text-center">
+    <span class="flex h-6 w-6 items-center justify-center rounded-full text-white {% if forloop.counter0 < sub.stage_index or sub.status == 'completed' %}bg-emerald-500{% elif forloop.counter0 == sub.stage_index %}bg-mk{% else %}bg-slate-200 dark:bg-slate-700{% endif %}">
+      {% if forloop.counter0 < sub.stage_index or sub.status == 'completed' %}{% icon 'check' 13 %}{% elif forloop.counter0 == sub.stage_index %}<span class="h-2 w-2 rounded-full bg-white"></span>{% endif %}
+    </span>
+    <span class="text-[10px] leading-tight font-medium {% if forloop.counter0 > sub.stage_index and sub.status != 'completed' %}text-slate-400{% endif %}">{{ label }}</span>
+  </li>
+  {% endfor %}
+</ol>

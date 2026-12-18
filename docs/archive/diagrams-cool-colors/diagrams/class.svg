@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1856 1130" width="1856" height="1130" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1856" height="1130" fill="#fff"/>
+<text x="36" y="34" font-size="18" font-weight="700" fill="#0F172A">Focus · Class диаграм (use case ⇄ класс ⇄ ER entity)</text>
+<polyline points="1399,348 1399,239" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1399,225 1406.0,239.0 1392.0,239.0" fill="#fff" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="250,486.5 350,486.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="340.0,492.0 350,486.5 340.0,481.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="143,568 143,708" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="137.5,698.0 143,708 148.5,698.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="457,284 457,411" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="451.5,401.0 457,411 462.5,401.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="457,562 457,689" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="451.5,679.0 457,689 462.5,679.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="250,764.5 350,764.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="340.0,770.0 350,764.5 340.0,759.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="564,486.5 664,486.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="654.0,492.0 664,486.5 654.0,481.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="978,486.5 878,486.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="888.0,481.0 878,486.5 888.0,492.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="771,430 771,240" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="776.5,250.0 771,240 765.5,250.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="771,543 771,717.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="765.5,707.5 771,717.5 776.5,707.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="664,764.5 564,764.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="574.0,759.0 564,764.5 574.0,770.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1292,486.5 1192,486.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="1202.0,481.0 1192,486.5 1202.0,492.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1085,571.5 1085,698.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="1079.5,688.5 1085,698.5 1090.5,688.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1399,625 1399,727" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="1393.5,717.0 1399,727 1404.5,717.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1399,802 1399,932.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="1393.5,922.5 1399,932.5 1404.5,922.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1506,486.5 1606,486.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="1596.0,492.0 1606,486.5 1596.0,481.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="407,840 407,970 250,970" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="260.0,964.5 250,970 260.0,975.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="350,526.5 300,526.5 300,1010 250,1010" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="260.0,1004.5 250,1010 260.0,1015.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1292,970 603,970 603,798.5 564,798.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="574.0,793.0 564,798.5 574.0,804.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1713,543 1713,1074 507,1074 507,840" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="512.5,850.0 507,840 501.5,850.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="38" y="408" width="214" height="163" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="36" y="405" width="214" height="163" rx="9" fill="#fff" stroke="#7C3AED" stroke-width="1.6"/>
+<path d="M36 449 V414 a9 9 0 0 1 9 -9 H241 a9 9 0 0 1 9 9 V449 z" fill="#7C3AED"/>
+<text x="143" y="425" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Admin</text>
+<text x="143" y="441" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · ADMIN</text>
+<text x="50" y="469" fill="#0F172A">username</text>
+<line x1="36" x2="250" y1="480" y2="480" stroke="#7C3AED" stroke-opacity=".6"/>
+<text x="50" y="500" fill="#0F172A">+ approveStore()</text><text x="238" y="500" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">UC11</text>
+<text x="50" y="519" fill="#0F172A">+ closeStore()</text><text x="238" y="519" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">UC11</text>
+<text x="50" y="538" fill="#0F172A">+ saveCategory()</text><text x="238" y="538" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">UC12</text>
+<text x="50" y="557" fill="#0F172A">+ viewSalesStats()</text><text x="238" y="557" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">UC13</text>
+<rect x="352" y="67" width="214" height="220" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="350" y="64" width="214" height="220" rx="9" fill="#fff" stroke="#0E7490" stroke-width="1.6"/>
+<path d="M350 108 V73 a9 9 0 0 1 9 -9 H555 a9 9 0 0 1 9 9 V108 z" fill="#0E7490"/>
+<text x="457" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Seller</text>
+<text x="457" y="100" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · SELLER</text>
+<text x="364" y="128" fill="#0F172A">full_name</text>
+<text x="364" y="147" fill="#0F172A">phone</text>
+<line x1="350" x2="564" y1="158" y2="158" stroke="#0E7490" stroke-opacity=".6"/>
+<text x="364" y="178" fill="#0F172A">+ openStore()</text><text x="552" y="178" text-anchor="end" font-size="11" font-weight="700" fill="#155E75">UC7</text>
+<text x="364" y="197" fill="#0F172A">+ addProduct()</text><text x="552" y="197" text-anchor="end" font-size="11" font-weight="700" fill="#155E75">UC8</text>
+<text x="364" y="216" fill="#0F172A">+ editProduct()</text><text x="552" y="216" text-anchor="end" font-size="11" font-weight="700" fill="#155E75">UC8</text>
+<text x="364" y="235" fill="#0F172A">+ removeProduct()</text><text x="552" y="235" text-anchor="end" font-size="11" font-weight="700" fill="#155E75">UC8</text>
+<text x="364" y="254" fill="#0F172A">+ setPrice()</text><text x="552" y="254" text-anchor="end" font-size="11" font-weight="700" fill="#155E75">UC9</text>
+<text x="364" y="273" fill="#0F172A">+ receiveStock()</text><text x="552" y="273" text-anchor="end" font-size="11" font-weight="700" fill="#155E75">UC10</text>
+<rect x="666" y="111" width="214" height="132" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="664" y="108" width="214" height="132" rx="9" fill="#fff" stroke="#4F46E5" stroke-width="1.6"/>
+<path d="M664 152 V117 a9 9 0 0 1 9 -9 H869 a9 9 0 0 1 9 9 V152 z" fill="#4F46E5"/>
+<text x="771" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Delivery</text>
+<text x="771" y="144" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · DELIVERY</text>
+<text x="678" y="172" fill="#0F172A">phone</text>
+<text x="678" y="191" fill="#0F172A">address</text>
+<text x="678" y="210" fill="#0F172A">shipped_at</text>
+<text x="678" y="229" fill="#0F172A">delivered_at</text>
+<rect x="1294" y="126" width="214" height="102" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="1292" y="123" width="214" height="102" rx="9" fill="#fff" stroke="#64748B" stroke-width="1.6"/>
+<path d="M1292 167 V132 a9 9 0 0 1 9 -9 H1497 a9 9 0 0 1 9 9 V167 z" fill="#64748B"/>
+<text x="1399" y="143" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Guest</text>
+<text x="1399" y="159" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">Зочин · хадгалагдахгүй</text>
+<line x1="1292" x2="1506" y1="175" y2="175" stroke="#64748B" stroke-opacity=".6"/>
+<text x="1306" y="195" fill="#0F172A">+ browseProducts()</text><text x="1494" y="195" text-anchor="end" font-size="11" font-weight="700" fill="#334155">UC1</text>
+<text x="1306" y="214" fill="#0F172A">+ register()</text><text x="1494" y="214" text-anchor="end" font-size="11" font-weight="700" fill="#334155">UC2</text>
+<rect x="352" y="414" width="214" height="151" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="350" y="411" width="214" height="151" rx="9" fill="#fff" stroke="#047857" stroke-width="1.6"/>
+<path d="M350 455 V420 a9 9 0 0 1 9 -9 H555 a9 9 0 0 1 9 9 V455 z" fill="#047857"/>
+<text x="457" y="431" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Store</text>
+<text x="457" y="447" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · STORE</text>
+<text x="364" y="475" fill="#0F172A">name</text>
+<text x="364" y="494" fill="#0F172A">description</text>
+<text x="364" y="513" fill="#0F172A">phone</text>
+<text x="364" y="532" fill="#0F172A">delivery_fee</text>
+<text x="364" y="551" fill="#0F172A">status</text>
+<rect x="666" y="433" width="214" height="113" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="664" y="430" width="214" height="113" rx="9" fill="#fff" stroke="#4F46E5" stroke-width="1.6"/>
+<path d="M664 474 V439 a9 9 0 0 1 9 -9 H869 a9 9 0 0 1 9 9 V474 z" fill="#4F46E5"/>
+<text x="771" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">SubOrder</text>
+<text x="771" y="466" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · SUB_ORDER</text>
+<text x="678" y="494" fill="#0F172A">sub_total</text>
+<text x="678" y="513" fill="#0F172A">delivery_fee</text>
+<text x="678" y="532" fill="#0F172A">status</text>
+<rect x="980" y="404.5" width="214" height="170" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="978" y="401.5" width="214" height="170" rx="9" fill="#fff" stroke="#4F46E5" stroke-width="1.6"/>
+<path d="M978 445.5 V410.5 a9 9 0 0 1 9 -9 H1183 a9 9 0 0 1 9 9 V445.5 z" fill="#4F46E5"/>
+<text x="1085" y="421.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Order</text>
+<text x="1085" y="437.5" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · ORDER</text>
+<text x="992" y="465.5" fill="#0F172A">order_number</text>
+<text x="992" y="484.5" fill="#0F172A">phone</text>
+<text x="992" y="503.5" fill="#0F172A">address</text>
+<text x="992" y="522.5" fill="#0F172A">total_amount</text>
+<text x="992" y="541.5" fill="#0F172A">payment_method</text>
+<text x="992" y="560.5" fill="#0F172A">payment_status</text>
+<rect x="1294" y="351" width="214" height="277" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="1292" y="348" width="214" height="277" rx="9" fill="#fff" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M1292 392 V357 a9 9 0 0 1 9 -9 H1497 a9 9 0 0 1 9 9 V392 z" fill="#2563EB"/>
+<text x="1399" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Customer</text>
+<text x="1399" y="384" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · CUSTOMER</text>
+<text x="1306" y="412" fill="#0F172A">full_name</text>
+<text x="1306" y="431" fill="#0F172A">phone</text>
+<text x="1306" y="450" fill="#0F172A">city, district, khoroo</text>
+<line x1="1292" x2="1506" y1="461" y2="461" stroke="#2563EB" stroke-opacity=".6"/>
+<text x="1306" y="481" fill="#0F172A">+ addToCart()</text><text x="1494" y="481" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC3</text>
+<text x="1306" y="500" fill="#0F172A">+ removeFromCart()</text><text x="1494" y="500" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC3</text>
+<text x="1306" y="519" fill="#0F172A">+ placeOrder()</text><text x="1494" y="519" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC4</text>
+<text x="1306" y="538" fill="#0F172A">+ enterAddress()</text><text x="1494" y="538" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC4a</text>
+<text x="1306" y="557" fill="#0F172A">+ choosePayment()</text><text x="1494" y="557" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC4b</text>
+<text x="1306" y="576" fill="#0F172A">+ cancelOrder()</text><text x="1494" y="576" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC5</text>
+<text x="1306" y="595" fill="#0F172A">+ confirmReceived()</text><text x="1494" y="595" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC6</text>
+<text x="1306" y="614" fill="#0F172A">+ rateProduct()</text><text x="1494" y="614" text-anchor="end" font-size="11" font-weight="700" fill="#1D4ED8">UC6a</text>
+<rect x="1608" y="433" width="214" height="113" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="1606" y="430" width="214" height="113" rx="9" fill="#fff" stroke="#1E3A8A" stroke-width="1.6"/>
+<path d="M1606 474 V439 a9 9 0 0 1 9 -9 H1811 a9 9 0 0 1 9 9 V474 z" fill="#1E3A8A"/>
+<text x="1713" y="450" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Review</text>
+<text x="1713" y="466" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · REVIEW</text>
+<text x="1620" y="494" fill="#0F172A">rating</text>
+<text x="1620" y="513" fill="#0F172A">comment</text>
+<text x="1620" y="532" fill="#0F172A">created_at</text>
+<rect x="38" y="711" width="214" height="113" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="36" y="708" width="214" height="113" rx="9" fill="#fff" stroke="#047857" stroke-width="1.6"/>
+<path d="M36 752 V717 a9 9 0 0 1 9 -9 H241 a9 9 0 0 1 9 9 V752 z" fill="#047857"/>
+<text x="143" y="728" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Category</text>
+<text x="143" y="744" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · CATEGORY</text>
+<text x="50" y="772" fill="#0F172A">name</text>
+<text x="50" y="791" fill="#0F172A">sort</text>
+<text x="50" y="810" fill="#0F172A">parent_id</text>
+<rect x="352" y="692" width="214" height="151" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="350" y="689" width="214" height="151" rx="9" fill="#fff" stroke="#047857" stroke-width="1.6"/>
+<path d="M350 733 V698 a9 9 0 0 1 9 -9 H555 a9 9 0 0 1 9 9 V733 z" fill="#047857"/>
+<text x="457" y="709" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Product</text>
+<text x="457" y="725" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · PRODUCT</text>
+<text x="364" y="753" fill="#0F172A">name</text>
+<text x="364" y="772" fill="#0F172A">description</text>
+<text x="364" y="791" fill="#0F172A">price</text>
+<text x="364" y="810" fill="#0F172A">stock</text>
+<text x="364" y="829" fill="#0F172A">status</text>
+<rect x="666" y="720.5" width="214" height="94" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="664" y="717.5" width="214" height="94" rx="9" fill="#fff" stroke="#4F46E5" stroke-width="1.6"/>
+<path d="M664 761.5 V726.5 a9 9 0 0 1 9 -9 H869 a9 9 0 0 1 9 9 V761.5 z" fill="#4F46E5"/>
+<text x="771" y="737.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">OrderItem</text>
+<text x="771" y="753.5" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · ORDER_ITEM</text>
+<text x="678" y="781.5" fill="#0F172A">quantity</text>
+<text x="678" y="800.5" fill="#0F172A">unit_price</text>
+<rect x="980" y="701.5" width="214" height="132" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="978" y="698.5" width="214" height="132" rx="9" fill="#fff" stroke="#4F46E5" stroke-width="1.6"/>
+<path d="M978 742.5 V707.5 a9 9 0 0 1 9 -9 H1183 a9 9 0 0 1 9 9 V742.5 z" fill="#4F46E5"/>
+<text x="1085" y="718.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Payment</text>
+<text x="1085" y="734.5" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · PAYMENT</text>
+<text x="992" y="762.5" fill="#0F172A">method</text>
+<text x="992" y="781.5" fill="#0F172A">amount</text>
+<text x="992" y="800.5" fill="#0F172A">status</text>
+<text x="992" y="819.5" fill="#0F172A">paid_at</text>
+<rect x="1294" y="730" width="214" height="75" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="1292" y="727" width="214" height="75" rx="9" fill="#fff" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M1292 771 V736 a9 9 0 0 1 9 -9 H1497 a9 9 0 0 1 9 9 V771 z" fill="#2563EB"/>
+<text x="1399" y="747" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Cart</text>
+<text x="1399" y="763" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · CART</text>
+<text x="1306" y="791" fill="#0F172A">created_at</text>
+<rect x="38" y="907" width="214" height="132" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="36" y="904" width="214" height="132" rx="9" fill="#fff" stroke="#047857" stroke-width="1.6"/>
+<path d="M36 948 V913 a9 9 0 0 1 9 -9 H241 a9 9 0 0 1 9 9 V948 z" fill="#047857"/>
+<text x="143" y="924" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">StockReceipt</text>
+<text x="143" y="940" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · STOCK_RECEIPT</text>
+<text x="50" y="968" fill="#0F172A">quantity</text>
+<text x="50" y="987" fill="#0F172A">note</text>
+<text x="50" y="1006" fill="#0F172A">stock_after</text>
+<text x="50" y="1025" fill="#0F172A">created_at</text>
+<rect x="1294" y="935.5" width="214" height="75" rx="9" fill="#0F172A" opacity=".06"/>
+<rect x="1292" y="932.5" width="214" height="75" rx="9" fill="#fff" stroke="#2563EB" stroke-width="1.6"/>
+<path d="M1292 976.5 V941.5 a9 9 0 0 1 9 -9 H1497 a9 9 0 0 1 9 9 V976.5 z" fill="#2563EB"/>
+<text x="1399" y="952.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">CartItem</text>
+<text x="1399" y="968.5" text-anchor="middle" font-size="10.5" fill="#fff" fill-opacity=".92">ER · CART_ITEM</text>
+<text x="1306" y="996.5" fill="#0F172A">quantity</text>
+<rect x="1410" y="279.5" width="132.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1414" y="290.5" text-anchor="start" font-size="12" font-style="italic" fill="#475569">Хэрэглэгч нь Зочин</text>
+<rect x="247.7" y="468.5" width="104.60000000000001" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="300" y="479.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">баталгаажуулна</text>
+<rect x="148" y="631" width="63.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="152" y="642" text-anchor="start" font-size="12" font-style="italic" fill="#475569">хариуцна</text>
+<rect x="460.7" y="287" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="468" y="298" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="461.7" y="382" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="469" y="393" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="462" y="340.5" width="63.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="466" y="351.5" text-anchor="start" font-size="12" font-style="italic" fill="#475569">эзэмшинэ</text>
+<rect x="460.7" y="565" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="468" y="576" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="461.7" y="660" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="469" y="671" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="462" y="618.5" width="77" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="466" y="629.5" text-anchor="start" font-size="12" font-style="italic" fill="#475569">байршуулна</text>
+<rect x="254.7" y="745.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="262" y="756.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="327.7" y="745.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="335" y="756.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="268.4" y="746.5" width="63.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="300" y="757.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">хамаарна</text>
+<rect x="568.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="576" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="641.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="649" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="575.5" y="468.5" width="77" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="614" y="479.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">гүйцэтгэнэ</text>
+<rect x="958.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="966" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="875.8" y="467.5" width="34.4" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="893" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1..*</text>
+<rect x="889.5" y="468.5" width="77" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="928" y="479.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">хуваагдана</text>
+<rect x="774.7" y="405" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="782" y="416" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="765.8" y="247" width="34.4" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="783" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">0..1</text>
+<rect x="776" y="328" width="77" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="780" y="339" text-anchor="start" font-size="12" font-style="italic" fill="#475569">хүргэгдэнэ</text>
+<rect x="774.7" y="546" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="782" y="557" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="765.8" y="688.5" width="34.4" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="783" y="699.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1..*</text>
+<rect x="776" y="623.25" width="56.300000000000004" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="780" y="634.25" text-anchor="start" font-size="12" font-style="italic" fill="#475569">агуулна</text>
+<rect x="644.7" y="745.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="652" y="756.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="571.7" y="745.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="579" y="756.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="596.2" y="746.5" width="35.6" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="614" y="757.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">орно</text>
+<rect x="1272.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1280" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1199.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1207" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="1210.4" y="468.5" width="63.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1242" y="479.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">захиална</text>
+<rect x="1088.7" y="574.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1096" y="585.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1079.8" y="669.5" width="34.4" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1097" y="680.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">0..1</text>
+<rect x="1090" y="628" width="70.1" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1094" y="639" text-anchor="start" font-size="12" font-style="italic" fill="#475569">төлөгдөнө</text>
+<rect x="1402.7" y="628" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1410" y="639" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1403.7" y="698" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1411" y="709" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1404" y="669" width="63.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1408" y="680" text-anchor="start" font-size="12" font-style="italic" fill="#475569">эзэмшинэ</text>
+<rect x="1402.7" y="805" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1410" y="816" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1403.7" y="903.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1411" y="914.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="1404" y="860.25" width="56.300000000000004" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1408" y="871.25" text-anchor="start" font-size="12" font-style="italic" fill="#475569">агуулна</text>
+<rect x="1510.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1518" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1583.7" y="467.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1591" y="478.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="1534.75" y="468.5" width="42.5" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1556" y="479.5" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">бичнэ</text>
+<rect x="410.7" y="843" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="418" y="854" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="257.7" y="951" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="265" y="962" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="293.45" y="952" width="70.1" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="328.5" y="963" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">орлогодно</text>
+<rect x="330.7" y="507.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="338" y="518.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="257.7" y="991" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="265" y="1002" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="235" y="869.25" width="63.2" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="239" y="880.25" text-anchor="start" font-size="12" font-style="italic" fill="#475569">бүртгэнэ</text>
+<rect x="1272.7" y="951" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1280" y="962" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="571.7" y="779.5" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="579" y="790.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="919.35" y="952" width="56.300000000000004" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="947.5" y="963" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">багтана</text>
+<rect x="1716.7" y="546" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="1724" y="557" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">*</text>
+<rect x="511.7" y="847" width="14.6" height="15" rx="3" fill="#fff" fill-opacity="0.85"/><text x="519" y="858" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F172A">1</text>
+<rect x="1085.3" y="1056" width="49.400000000000006" height="15" rx="3" fill="#fff" fill-opacity="0.95"/><text x="1110" y="1067" text-anchor="middle" font-size="12" font-style="italic" fill="#475569">үнэлнэ</text>
+<text x="1820" y="1106" text-anchor="end" font-size="11.5" fill="#64748B">UC — use case · ER — ER диаграмын entity · хоосон гурвалжин — удамшил · тасархай сум — хандана</text>
+</svg>

@@ -1,0 +1,7 @@
+{# one shop's parcel: pending -> packed -> shipped -> completed #}
+<ol class="stages" aria-label="Хүргэлтийн явц">
+  <li class="done">Шинэ</li>
+  <li class="{% if sub.status == 'packed' or sub.status == 'shipped' or sub.status == 'completed' %}done{% endif %}">Баглаж байна</li>
+  <li class="{% if sub.status == 'shipped' or sub.status == 'completed' %}done{% endif %}">Хүргэлтэнд</li>
+  <li class="{% if sub.status == 'completed' %}done{% endif %}">Хүлээн авсан</li>
+</ol>

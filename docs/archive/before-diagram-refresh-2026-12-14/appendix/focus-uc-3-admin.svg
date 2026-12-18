@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 1210" width="1620" height="1210" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#475569" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#fff" stroke="#334155" stroke-width="1.6"/></marker></defs>
+<rect width="1620" height="1210" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0f172a">Диаграм 3 · Платформын админы use case</text><text x="40" y="82" font-size="15" fill="#64748b">Админ, банк, хугацаа (автомат ажил) · оролцогч: Админ; гадаад: Банк; хугацаа (Цаг)</text>
+<rect x="330" y="135" width="940" height="930" rx="22" fill="#fcfdff" stroke="#94a3b8" stroke-width="2"/>
+<text x="354" y="169" font-size="17" font-weight="700" fill="#475569">Focus — платформын админ</text>
+<ellipse cx="800" cy="235" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="323" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="411" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="499" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="587" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="675" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="763" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="851" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="939" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="800" cy="1027" rx="225" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="235.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="323.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="411.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="499.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="587.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="675.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="763.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="573.0" x2="575.0" y2="851.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="1420.0" y1="529.0" x2="1012.3" y2="509.3" stroke="#475569" stroke-width="1.7"/>
+<line x1="1420.0" y1="529.0" x2="986.1" y2="569.6" stroke="#475569" stroke-width="1.7"/>
+<line x1="1420.0" y1="969.0" x2="1012.3" y2="949.3" stroke="#475569" stroke-width="1.7"/>
+<line x1="1420.0" y1="969.0" x2="986.1" y2="1009.6" stroke="#475569" stroke-width="1.7"/>
+<rect x="330" y="1090" width="960" height="102" rx="14" fill="#fff" stroke="#e2e8f0"/>
+<text x="800" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A1. Дэлгүүрийн хүсэлтийг баталгаажуулах,</text>
+<text x="800" y="248" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">хаах</text>
+<text x="800" y="328" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A2. Платформын шимтгэл тохируулах</text>
+<text x="800" y="416" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A3. Платформын данс тохируулах</text>
+<text x="800" y="496" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A4. Шилжүүлгийг банкны хуулгаар</text>
+<text x="800" y="512" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">баталгаажуулах эсвэл захиалгыг цуцлах</text>
+<text x="800" y="584" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A5. Борлуулагчтай тооцоо хийх (шилжүүлэх,</text>
+<text x="800" y="600" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">суутгах)</text>
+<text x="800" y="680" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A6. Борлуулалт, шимтгэлийн статистик харах</text>
+<text x="800" y="760" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A7. «Анхаарах дэлгүүр» жагсаалт, итгэлцлийн</text>
+<text x="800" y="776" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">оноо харах</text>
+<text x="800" y="856" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A8. Django admin-аар өгөгдөл засах</text>
+<text x="800" y="944" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A9. Төлөөгүй захиалгыг цуцалж нөөц буцаах</text>
+<text x="800" y="1032" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">A10. Өгөгдлийн санг өдөр бүр нөөцлөх</text>
+<circle cx="130" cy="541" r="14" fill="#fff" stroke="#334155" stroke-width="2.2"/>
+<path d="M130 555 V601 M100 573 H160 M130 601 L106 639 M130 601 L154 639" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="130" y="663" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">Платформын админ</text>
+<circle cx="1450" cy="497.0" r="14" fill="#fff" stroke="#15803d" stroke-width="2.2"/>
+<path d="M1450 511.0 V557.0 M1420 529.0 H1480 M1450 557.0 L1426 595.0 M1450 557.0 L1474 595.0" stroke="#15803d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="1450" y="619.0" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Банк</text>
+<text x="1450" y="637.0" text-anchor="middle" font-size="12" fill="#64748b">гадаад систем (хуулга, шилжүүлэг)</text>
+<circle cx="1450" cy="937.0" r="14" fill="#fff" stroke="#15803d" stroke-width="2.2"/>
+<path d="M1450 951.0 V997.0 M1420 969.0 H1480 M1450 997.0 L1426 1035.0 M1450 997.0 L1474 1035.0" stroke="#15803d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="1450" y="1059.0" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Цаг</text>
+<text x="1450" y="1077.0" text-anchor="middle" font-size="12" fill="#64748b">хугацаагаар ажиллуулна</text>
+<text x="350" y="1118" font-size="14" font-weight="700" fill="#0f172a">Тэмдэглэгээ</text>
+<ellipse cx="376" cy="1148" rx="26" ry="13" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/><text x="412" y="1153" font-size="13" fill="#334155">Use case</text>
+<line x1="540.0" y1="1148.0" x2="590.0" y2="1148.0" stroke="#475569" stroke-width="1.7"/><text x="600" y="1153" font-size="13" fill="#334155">Холбоо</text>
+<line x1="700.0" y1="1148.0" x2="750.0" y2="1148.0" stroke="#475569" stroke-width="1.7" stroke-dasharray="7 5"/><polyline points="739.0,1154.0 750.0,1148.0 739.0,1142.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="760" y="1153" font-size="13" fill="#334155">«include» заавал · «extend» нэмэлт</text>
+<line x1="1030.0" y1="1148.0" x2="1064.0" y2="1148.0" stroke="#334155" stroke-width="1.7"/><polygon points="1080.0,1148.0 1064.0,1156.0 1064.0,1140.0" fill="#fff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="1090" y="1153" font-size="13" fill="#334155">Төрөлжилт (өвлөх)</text>
+<text x="350" y="1186" font-size="12" fill="#64748b">Банкны хуулгыг админ харж гараар тулгана (банкны API холбоогүй). Цаг нь 10 минут тутам төлөөгүй захиалгыг цуцалж, өдөр бүр өгөгдлийн сангийн нөөц хийнэ.</text>
+</svg>

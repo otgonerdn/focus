@@ -1,0 +1,40 @@
+---
+title: "UC9 · Үнэ шинэчлэх, UC10 · Бараа орлого авах — Sequence диаграм (Борлуулагч)"
+---
+sequenceDiagram
+    autonumber
+    actor L as Борлуулагч
+    participant B as Хөтөч
+    participant V as Controller (views_seller)
+    participant S as Service
+    participant D as ER: PRODUCT, STOCK_RECEIPT
+
+    Note over L,D: UC9 · Үнэ шинэчлэх<br/>Class: Seller.setPrice() · ER: PRODUCT
+    L->>B: Жагсаалт дээр үнийг дарж шинэ үнэ бичих
+    B->>V: POST /seller/products/id/price/
+    V->>D: Өөрийн дэлгүүрийн бараа эсэхийг шалгах
+    V->>S: set_price(product, price)
+    alt Үнэ 1 ₮-өөс бага эсвэл хэт өндөр
+        S-->>V: ServiceError
+        V-->>B: Алдааны мэдэгдэл
+    else Зөв
+        S->>D: PRODUCT.price шинэчлэх (шинэ захиалгад л үйлчилнэ)
+        V-->>B: Шинэ үнэтэй жагсаалт
+    end
+
+    Note over L,D: UC10 · Бараа орлого авах<br/>Class: Seller.receiveStock() · ER: PRODUCT, STOCK_RECEIPT
+    L->>B: Орлогын тоо, тэмдэглэл оруулах
+    B->>V: POST /seller/products/id/restock/
+    V->>S: receive_stock(product, quantity, note)
+    alt Тоо 1-ээс бага эсвэл хэт их
+        S-->>V: ServiceError
+        V-->>B: Алдааны мэдэгдэл
+    else Зөв
+        S->>D: PRODUCT.stock нэмэх
+        S->>D: STOCK_RECEIPT үүсгэх (stock_after)
+        V-->>B: «+N орлого бүртгэгдлээ»
+    end
+    L->>B: Орлогын түүх харах
+    B->>V: GET /seller/stock/
+    V->>D: STOCK_RECEIPT унших
+    V-->>B: Түүх

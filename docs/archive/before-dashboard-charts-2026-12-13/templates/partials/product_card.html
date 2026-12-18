@@ -1,0 +1,36 @@
+{% load market_extras %}
+{# One product card of the market grid. Needs: p. Optional: best, newest (bool), cls (extra classes). #}
+<li class="group relative flex flex-col gap-2 {% if p.stock <= 0 %}opacity-70{% endif %} {{ cls }}">
+  {# the picture is not a link of its own: the name's link covers the whole card (one choice, one Tab stop per good) #}
+  <div class="relative block aspect-[4/5] overflow-hidden rounded-[22px] bg-white ring-1 ring-mk-line dark:bg-slate-800 dark:ring-slate-700">
+    <span class="block h-full w-full transition-transform duration-300 group-hover:scale-105">{% include 'market/partials/product_image.html' %}</span>
+    {% if p.stock <= 0 %}<span class="absolute top-2.5 left-2.5 rounded-full bg-slate-700 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">Дууссан</span>
+    {% elif not extras %}{# core: only "sold out" is shown #}
+    {% elif p.stock <= 3 %}<span class="absolute top-2.5 left-2.5 max-w-[calc(100%-3.5rem)] truncate rounded-full bg-slate-500 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">{{ p.stock }} ш үлдсэн</span>
+    {% elif best %}<span class="absolute top-2.5 left-2.5 rounded-full bg-mk px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">Эрэлттэй</span>
+    {% elif newest %}<span class="absolute top-2.5 left-2.5 rounded-full bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">Шинэ</span>{% endif %}
+    <span class="pointer-events-none absolute bottom-2 left-2 max-w-[calc(100%-3.75rem)] truncate rounded-full bg-white/95 px-2.5 py-1 shadow-sm dark:bg-slate-900/90">{% include 'market/partials/price.html' with value=p.price small=1 %}</span>
+    <form method="post" action="{% url 'market:cart_add' p.pk %}" class="absolute right-2 bottom-2 z-10">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit" {% if p.stock <= 0 %}disabled{% endif %} title="Сагсанд нэмэх" aria-label="Сагсанд нэмэх: {{ p.name }}" class="press flex h-9 w-9 items-center justify-center rounded-full bg-mk text-white shadow-md shadow-mk/30 transition-colors hover:bg-mk-hover disabled:cursor-not-allowed disabled:opacity-40">{% icon 'plus' 18 %}</button>
+    </form>
+  </div>
+  {% if extras %}
+  {% if me_customer %}
+  <form method="post" action="{% url 'market:fav_toggle' p.pk %}" class="absolute top-2 right-2 z-10">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" aria-pressed="{% if p.pk in fav_ids %}true{% else %}false{% endif %}" aria-label="{% if p.pk in fav_ids %}Дуртайгаас хасах{% else %}Дуртайд нэмэх{% endif %}" class="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm backdrop-blur transition-colors hover:text-mk dark:bg-slate-900/80 {% if p.pk in fav_ids %}text-mk{% endif %}">{% icon 'heart' 14 %}</button>
+  </form>
+  {% else %}
+  <a href="{% url 'market:login' %}?next={{ request.get_full_path|urlencode }}" aria-label="Дуртайд нэмэх" class="absolute top-2 right-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm backdrop-blur transition-colors hover:text-mk dark:bg-slate-900/80">{% icon 'heart' 14 %}</a>
+  {% endif %}
+  {% endif %}
+
+  <div class="flex flex-col gap-0.5 px-1">
+    <a href="{{ p.get_absolute_url }}" class="line-clamp-2 min-h-[2.5rem] text-sm leading-snug font-bold text-slate-900 group-hover:text-mk after:absolute after:inset-0 after:rounded-[22px] after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-mk dark:text-slate-100">{{ p.name }}</a>
+    {% if extras and p.store.free_delivery_over > 0 %}<p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Хүргэлт үнэгүй</p>{% endif %}
+    {# who sells it (approved by the admin, so it carries the check) and the stars of those who received it #}
+    <p class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <a href="{{ p.store.get_absolute_url }}" class="relative z-10 flex min-w-0 items-center gap-1 hover:text-mk"><span class="truncate">{{ p.store.name }}</span><span class="shrink-0 text-mk" title="Админаар баталгаажсан">{% icon 'badge-check' 12 %}</span></a>
+      {% if p.n_reviews %}<span class="flex shrink-0 items-center gap-0.5">{% icon 'star' 12 'fill-amber-400 text-amber-400' %}<b class="font-semibold text-slate-700 dark:text-slate-200">{{ p.avg_rating|floatformat:1 }}</b></span>{% elif extras %}<span class="shrink-0">{{ p.sold }} авсан</span>{% endif %}
+    </p>
+  </div>
+</li>

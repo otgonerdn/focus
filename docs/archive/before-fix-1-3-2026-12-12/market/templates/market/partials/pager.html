@@ -1,0 +1,15 @@
+{% load market_extras %}
+{% if page.paginator.num_pages > 1 %}{% pager_links page as pg %}
+{# centred pager: ‹ Өмнөх | 1 2 3 … 9 | Дараах › ; the current page is filled, the ends are dimmed when there is nothing to go to #}
+<nav class="mt-8 flex flex-wrap items-center justify-center gap-1.5 text-sm" aria-label="Хуудаслалт">
+  {% if pg.prev %}<a href="{{ pg.prev }}" rel="prev" class="pg-btn px-3.5">{% icon 'chevron-left' 16 %}<span class="hidden sm:inline">Өмнөх</span></a>
+  {% else %}<span class="pg-btn px-3.5 opacity-40" aria-disabled="true">{% icon 'chevron-left' 16 %}<span class="hidden sm:inline">Өмнөх</span></span>{% endif %}
+  {% for l in pg.links %}
+    {% if l.gap %}<span class="px-1 text-slate-400" aria-hidden="true">…</span>
+    {% elif l.on %}<span class="pg-btn pg-on" aria-current="page">{{ l.n }}</span>
+    {% else %}<a href="{{ l.url }}" class="pg-btn" aria-label="{{ l.n }}-р хуудас">{{ l.n }}</a>{% endif %}
+  {% endfor %}
+  {% if pg.next %}<a href="{{ pg.next }}" rel="next" class="pg-btn px-3.5"><span class="hidden sm:inline">Дараах</span>{% icon 'chevron-right' 16 %}</a>
+  {% else %}<span class="pg-btn px-3.5 opacity-40" aria-disabled="true"><span class="hidden sm:inline">Дараах</span>{% icon 'chevron-right' 16 %}</span>{% endif %}
+</nav>
+{% endif %}

@@ -1,0 +1,36 @@
+---
+title: "Control ба Entity · Зочин (UC1, UC2)"
+config:
+  layout: elk
+---
+classDiagram
+    direction TB
+    class CatalogController["MOCK01–03 · UC1 · CatalogController"] {
+        <<Control>>
+        -categories : Category[*]
+        -products : Product[*]
+        -searchText : String
+        +showHome()
+        +listCategories() Category[*]
+        +browseProducts(category, sort) Product[*]
+        +searchProducts(text) Product[*]
+        +showProduct(id) Product
+    }
+    class RegisterController["MOCK04 · UC2 · RegisterController"] {
+        <<Control>>
+        -newCustomer : Customer
+        +showForm()
+        +register(fullName, phone, password) Customer
+    }
+    class Category { <<Entity>> }
+    class Product { <<Entity>> }
+    class Review { <<Entity>> }
+    class Customer { <<Entity>> }
+    CatalogController o-- "0..*" Category : lists
+    CatalogController o-- "0..*" Product : shows
+    CatalogController o-- "0..*" Review : reads
+    RegisterController o-- "0..1" Customer : creates
+    classDef ctrl fill:#CCFBF1,stroke:#14B8A6,color:#0F172A
+    classDef ent fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    cssClass "CatalogController,RegisterController" ctrl
+    cssClass "Category,Product,Review,Customer" ent

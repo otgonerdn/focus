@@ -1,0 +1,42 @@
+{% extends 'market/base.html' %}
+{% load static market_extras %}
+{% block title %}Дэлгүүрүүд{% endblock %}
+{% block content %}
+<div class="space-y-5">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Дэлгүүрүүд</h1>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Админ шалгаж баталгаажуулсан {{ shops|length }} дэлгүүр</p>
+    </div>
+    <a href="{% url 'market:seller_register' %}" class="press inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">{% icon 'store' 14 %} Дэлгүүр нээх</a>
+  </div>
+
+  {% if shops %}
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {% for s in shops %}
+      <li>
+        <a href="{{ s.get_absolute_url }}" class="mk-card mk-card-hover flex h-full gap-3 !rounded-2xl p-4">
+          {% if s.logo %}{% include 'market/partials/store_logo.html' with store=s cls='h-14 w-14 rounded-xl' %}{% else %}<span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mk to-sky-400 text-2xl font-bold text-white">{{ s.name|initial }}</span>{% endif %}
+          <span class="flex min-w-0 flex-1 flex-col">
+            <span class="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100"><span class="truncate">{{ s.name }}</span></span>
+            {% if s.trust %}<span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">{% include 'market/partials/trust.html' with t=s.trust full=1 %}</span>{% endif %}
+            {% if s.description %}<span class="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{{ s.description }}</span>{% endif %}
+            <span class="mt-auto flex flex-wrap gap-x-3 gap-y-0.5 pt-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <span>{{ s.n }} бараа</span>
+              <span>{{ s.sold_total|default:0|num }} зарагдсан</span>
+              {% if s.stars.count %}<span class="text-amber-600 dark:text-amber-400">{{ s.stars.avg }} ★ ({{ s.stars.count }})</span>{% endif %}
+            </span>
+          </span>
+          {% icon 'chevron-right' 16 'shrink-0 self-center text-slate-400' %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="mk-card py-12 text-center">
+      {% icon 'store' 28 'mx-auto mb-2 text-slate-300' %}
+      <p class="text-sm font-bold">Одоогоор дэлгүүр алга</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus · Mock</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f1f3f7; color:#0f172a; font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 60px; display:grid; gap:24px; }
+  .page { background:#fff; border-radius:20px; padding:34px 40px 26px; display:flex; flex-direction:column; justify-content:center; gap:16px; min-height:760px; }
+  .win { border-radius:14px; overflow:hidden; border:1px solid #e5e7eb; box-shadow:0 24px 60px -28px rgba(15,23,42,.35); }
+  .bar { display:flex; align-items:center; gap:6px; padding:9px 12px; background:#f8fafc; border-bottom:1px solid #eef0f3; }
+  .bar i { width:9px; height:9px; border-radius:50%; background:#e2e8f0; }
+  .bar span { margin:0 auto; background:#fff; border:1px solid #eef0f3; border-radius:7px; padding:1px 14px; font:11px ui-monospace,Menlo,monospace; color:#64748b; }
+  .view { aspect-ratio:16/9.4; overflow:hidden; background:#f3f6fb; position:relative; }
+  .view img { display:block; width:100%; height:auto; }
+  .view.bottom img { position:absolute; bottom:0; left:0; }
+  .cap { margin:0; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .cap .n { font-weight:800; color:#2b7fff; font-variant-numeric:tabular-nums; }
+  .cap b { font-size:17px; } .cap .uc { color:#475569; } .cap .who { margin-left:auto; font-size:12px; font-weight:600; color:#2b7fff; background:#eef4ff; border-radius:99px; padding:2px 10px; }
+  .phones .row { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; align-items:start; padding:0 10px; }
+  .phone { margin:0; text-align:center; }
+  .phone .screen { border:9px solid #0f172a; border-radius:34px; overflow:hidden; aspect-ratio:375/812; background:#f3f6fb; box-shadow:0 22px 50px -26px rgba(15,23,42,.45); }
+  .phone img { display:block; width:100%; height:auto; }
+  .phone figcaption { margin-top:10px; font-size:13px; font-weight:600; color:#334155; }
+  .cover { align-items:flex-start; padding:70px; background:linear-gradient(135deg,#2b7fff,#38bdf8); color:#fff; }
+  .cover .logo { font:800 22px/1 Inter,sans-serif; letter-spacing:.35em; background:#0f172a; padding:12px 18px; border-radius:8px; } .cover .logo span { color:#60a5fa; }
+  .cover h1 { font-size:40px; line-height:1.15; max-width:16ch; margin:34px 0 8px; letter-spacing:-.02em; }
+  .cover p { font-size:17px; opacity:.9; margin:0 0 34px; }
+  .cover ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; }
+  .cover li { background:rgba(255,255,255,.14); border-radius:14px; padding:12px 16px; font-size:13.5px; } .cover li b { display:block; font-size:15px; margin-bottom:2px; }
+  @media print {
+    @page { size:A4 landscape; margin:0; }
+    body { background:#fff; } main { max-width:none; padding:0; gap:0; }
+    .page { border-radius:0; height:210mm; min-height:0; padding:12mm 18mm 10mm; break-after:page; }
+    .view { aspect-ratio:auto; height:150mm; }
+    .cover { padding:24mm; }
+  }
+</style></head><body><main>
+<section class="page cover">
+  <div class="logo">F<span>O</span>CUS</div>
+  <h1>Олон дэлгүүрийн нэгдсэн цахим худалдааны систем</h1>
+  <p>Хэрэглэгчийн интерфейсийн mock · use case диаграмын дагуу</p>
+  <ul><li><b>Зочин</b>Бараа хайж үзэх · Бүртгүүлэх</li><li><b>Хэрэглэгч</b>Сагс · Захиалах · Цуцлах · Хүлээн авах · Үнэлэх</li>
+      <li><b>Борлуулагч</b>Дэлгүүр нээх · Бараа · Үнэ · Орлого</li><li><b>Admin</b>Дэлгүүр баталгаажуулах · Ангилал · Статистик</li></ul>
+</section>
+<section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/</span></div>
+    <div class="view top"><img src="mockups/00-guest-home.png" alt="Нүүр хуудас"></div></div>
+  <p class="cap"><span class="n">01</span><b>Нүүр хуудас</b><span class="uc">Бараа хайж үзэх</span><span class="who">Зочин</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/categories/</span></div>
+    <div class="view top"><img src="mockups/00b-guest-categories.png" alt="Ангилал"></div></div>
+  <p class="cap"><span class="n">02</span><b>Ангилал</b><span class="uc">Бараа хайж үзэх</span><span class="who">Зочин</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/products/</span></div>
+    <div class="view top"><img src="mockups/01-guest-browse.png" alt="Барааны жагсаалт"></div></div>
+  <p class="cap"><span class="n">03</span><b>Барааны жагсаалт</b><span class="uc">Бараа хайж үзэх</span><span class="who">Зочин</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/p/1/</span></div>
+    <div class="view top"><img src="mockups/03-guest-product.png" alt="Барааны дэлгэрэнгүй"></div></div>
+  <p class="cap"><span class="n">04</span><b>Барааны дэлгэрэнгүй</b><span class="uc">Бараа хайж үзэх · Сагсанд бараа нэмэх</span><span class="who">Зочин, Хэрэглэгч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/register/</span></div>
+    <div class="view top"><img src="mockups/04-guest-register.png" alt="Бүртгүүлэх"></div></div>
+  <p class="cap"><span class="n">05</span><b>Бүртгүүлэх</b><span class="uc">Бүртгүүлэх</span><span class="who">Зочин</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/cart/</span></div>
+    <div class="view top"><img src="mockups/05-customer-cart.png" alt="Сагс"></div></div>
+  <p class="cap"><span class="n">06</span><b>Сагс</b><span class="uc">Сагсанд бараа нэмж, хасах</span><span class="who">Хэрэглэгч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/checkout/</span></div>
+    <div class="view top"><img src="mockups/06-customer-checkout-address.png" alt="Бараа захиалах"></div></div>
+  <p class="cap"><span class="n">07</span><b>Бараа захиалах</b><span class="uc">Бараа захиалах · «include» Хаяг оруулах, Төлбөр сонгох</span><span class="who">Хэрэглэгч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/pay/FC-261130-9E7K/</span></div>
+    <div class="view top"><img src="mockups/07-customer-payment.png" alt="Төлбөр"></div></div>
+  <p class="cap"><span class="n">08</span><b>Төлбөр</b><span class="uc">«include» Төлбөр сонгох</span><span class="who">Хэрэглэгч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/orders/FC-261130-9E7K/</span></div>
+    <div class="view top"><img src="mockups/08-customer-order-cancel.png" alt="Захиалгын дэлгэрэнгүй"></div></div>
+  <p class="cap"><span class="n">09</span><b>Захиалгын дэлгэрэнгүй</b><span class="uc">Захиалга цуцлах</span><span class="who">Хэрэглэгч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/orders/FC-261130-0EPQ/#review</span></div>
+    <div class="view bottom"><img src="mockups/10-customer-rate-goods.png" alt="Бараа үнэлэх"></div></div>
+  <p class="cap"><span class="n">10</span><b>Бараа үнэлэх</b><span class="uc">Хүлээн авсныг баталгаажуулах · «include» Бараа үнэлэх</span><span class="who">Хэрэглэгч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/seller/register/</span></div>
+    <div class="view top"><img src="mockups/12-seller-register.png" alt="Дэлгүүр нээх"></div></div>
+  <p class="cap"><span class="n">11</span><b>Дэлгүүр нээх</b><span class="uc">Дэлгүүр нээж тохируулах</span><span class="who">Борлуулагч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/seller/</span></div>
+    <div class="view top"><img src="mockups/11a-seller-dashboard.png" alt="Борлуулагчийн самбар"></div></div>
+  <p class="cap"><span class="n">12</span><b>Борлуулагчийн самбар</b><span class="uc">Борлуулагчийн 4 use case</span><span class="who">Борлуулагч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/seller/products/</span></div>
+    <div class="view top"><img src="mockups/13-seller-products.png" alt="Бараа"></div></div>
+  <p class="cap"><span class="n">13</span><b>Бараа</b><span class="uc">Бараа нэмж, хасах, засах · Үнэ шинэчлэх · Бараа орлого авах</span><span class="who">Борлуулагч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/seller/products/new/</span></div>
+    <div class="view top"><img src="mockups/14-seller-product-form.png" alt="Бараа нэмэх"></div></div>
+  <p class="cap"><span class="n">14</span><b>Бараа нэмэх</b><span class="uc">Бараа нэмж, хасах, засах</span><span class="who">Борлуулагч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/seller/shop/</span></div>
+    <div class="view top"><img src="mockups/11-seller-shop-settings.png" alt="Дэлгүүрийн тохиргоо"></div></div>
+  <p class="cap"><span class="n">15</span><b>Дэлгүүрийн тохиргоо</b><span class="uc">Дэлгүүр нээж тохируулах</span><span class="who">Борлуулагч</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/manage/</span></div>
+    <div class="view top"><img src="mockups/16a-admin-dashboard.png" alt="Платформын самбар"></div></div>
+  <p class="cap"><span class="n">16</span><b>Платформын самбар</b><span class="uc">Дэлгүүр баталгаажуулж, хаах · Борлуулалтын статистик харах</span><span class="who">Admin</span></p>
+</section><section class="page">
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>focus.mn/manage/categories/</span></div>
+    <div class="view top"><img src="mockups/17-admin-categories.png" alt="Ангилал"></div></div>
+  <p class="cap"><span class="n">17</span><b>Ангилал</b><span class="uc">Ангилал нэмж, засах</span><span class="who">Admin</span></p>
+</section><section class="page phones"><div class="row"><figure class="phone"><div class="screen"><img src="mockups/mobile/m1-browse.png" alt="Барааны жагсаалт"></div><figcaption>Барааны жагсаалт</figcaption></figure><figure class="phone"><div class="screen"><img src="mockups/mobile/m2-product.png" alt="Барааны дэлгэрэнгүй"></div><figcaption>Барааны дэлгэрэнгүй</figcaption></figure><figure class="phone"><div class="screen"><img src="mockups/mobile/m3-cart.png" alt="Сагс"></div><figcaption>Сагс</figcaption></figure><figure class="phone"><div class="screen"><img src="mockups/mobile/m7-checkout.png" alt="Бараа захиалах"></div><figcaption>Бараа захиалах</figcaption></figure></div><p class="cap"><b>Утсан дээр</b><span class="uc">Ижил use case, 375 px өргөн</span></p></section><section class="page phones"><div class="row"><figure class="phone"><div class="screen"><img src="mockups/mobile/m5-categories.png" alt="Ангилал"></div><figcaption>Ангилал</figcaption></figure><figure class="phone"><div class="screen"><img src="mockups/mobile/m6-filters.png" alt="Шүүлтүүр"></div><figcaption>Шүүлтүүр</figcaption></figure><figure class="phone"><div class="screen"><img src="mockups/mobile/m4-orders.png" alt="Миний захиалга"></div><figcaption>Миний захиалга</figcaption></figure><figure class="phone"><div class="screen"><img src="mockups/mobile/m8-order.png" alt="Захиалгын дэлгэрэнгүй"></div><figcaption>Захиалгын дэлгэрэнгүй</figcaption></figure></div><p class="cap"><b>Утсан дээр</b><span class="uc">Ижил use case, 375 px өргөн</span></p></section>
+</main></body></html>

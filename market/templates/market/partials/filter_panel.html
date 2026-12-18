@@ -1,0 +1,71 @@
+{% load market_extras %}
+{# The filter of the goods list in the manner of Shoppy.mn: bold section titles that fold (− / +), rows with a count on #}
+{# the right, square boxes for yes/no choices. What is applied shows as chips above the goods. #}
+<form method="get" action="{% url 'market:catalog' %}" class="text-sm" data-filters{% if sheet %} data-sheet{% endif %}>
+  {% if applied.q %}<input type="hidden" name="q" value="{{ applied.q }}">{% endif %}
+  {% if applied.category %}<input type="hidden" name="category" value="{{ applied.category }}">{% endif %}
+  {% if applied.store %}<input type="hidden" name="store" value="{{ applied.store }}">{% endif %}
+  {% if applied.sort and applied.sort != 'popular' %}<input type="hidden" name="sort" value="{{ applied.sort }}">{% endif %}
+
+  <div class="divide-y divide-mk-line dark:divide-slate-800">
+    <details open class="group/f pb-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between py-1 font-bold text-slate-900 dark:text-slate-100 [&::-webkit-details-marker]:hidden">Ангилал<span class="text-slate-400 group-open/f:hidden">{% icon 'plus' 16 %}</span><span class="hidden text-slate-400 group-open/f:inline">{% icon 'minus' 16 %}</span></summary>
+      <ul class="mt-2 space-y-0.5">
+        <li><a href="{% url 'market:catalog' %}{{ keep_q_only }}" class="flex items-center gap-1.5 rounded-lg py-1.5 pr-1 transition-colors {% if not applied.category %}font-bold text-mk dark:text-violet-300{% else %}text-slate-700 hover:text-mk dark:text-slate-300{% endif %}">{% icon 'chevron-right' 14 'shrink-0 text-slate-400' %}<span class="min-w-0 flex-1 truncate">Бүх ангилал</span><span class="text-xs text-slate-400 tabular-nums">{{ scope_total }}</span></a></li>
+        {% for c in filter_cats %}
+        <li>
+          <a href="?category={{ c.slug }}{{ keep_q }}" class="flex items-center gap-1.5 rounded-lg py-1.5 pr-1 transition-colors {% if c.on %}font-bold text-mk dark:text-violet-300{% else %}text-slate-700 hover:text-mk dark:text-slate-300{% endif %}">{% if c.on %}{% icon 'chevron-down' 14 'shrink-0' %}{% else %}{% icon 'chevron-right' 14 'shrink-0 text-slate-400' %}{% endif %}<span class="min-w-0 flex-1 truncate">{{ c.name }}</span><span class="text-xs font-normal text-slate-400 tabular-nums">{{ c.count }}</span></a>
+          {% if c.on and sub_nodes %}
+          <ul class="mb-1 ml-5 space-y-0.5">
+            {% for s in sub_nodes %}<li><a href="?category={{ s.slug }}{{ keep_q }}" class="flex items-center justify-between gap-3 py-1 pr-1 transition-colors {% if sub_node and sub_node.pk == s.pk %}font-bold text-mk dark:text-violet-300{% else %}text-slate-500 hover:text-mk dark:text-slate-400{% endif %}"><span class="truncate">{{ s.name }}</span><span class="text-xs font-normal text-slate-400 tabular-nums">{{ s.count }}</span></a></li>{% endfor %}
+          </ul>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+
+    {# the shops fold away until one is chosen: the goods come first, the shop is a second-level choice #}
+    {% if show_stores %}<details {% if applied.store %}open{% endif %} class="group/f py-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between py-1 font-bold text-slate-900 dark:text-slate-100 [&::-webkit-details-marker]:hidden"><span>Дэлгүүр <span class="text-xs font-normal text-slate-400">{{ store_options|length }}</span></span><span class="text-slate-400 group-open/f:hidden">{% icon 'plus' 16 %}</span><span class="hidden text-slate-400 group-open/f:inline">{% icon 'minus' 16 %}</span></summary>
+      <ul class="mt-2 space-y-0.5">
+        <li><a href="{{ all_stores_url }}" class="flex items-center gap-2.5 py-1.5 pr-1 {% if not applied.store %}font-bold text-mk dark:text-violet-300{% else %}text-slate-700 hover:text-mk dark:text-slate-300{% endif %}"><span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border {% if not applied.store %}border-mk bg-mk text-white{% else %}border-slate-300 dark:border-slate-600{% endif %}">{% if not applied.store %}{% icon 'check' 12 %}{% endif %}</span><span class="flex-1">Бүх дэлгүүр</span></a></li>
+        {% for s in store_options %}{% if s.count or s.on %}
+        <li><a href="{{ s.url }}" class="flex items-center gap-2.5 py-1.5 pr-1 {% if s.on %}font-bold text-mk dark:text-violet-300{% elif not s.count %}text-slate-400 dark:text-slate-500{% else %}text-slate-700 hover:text-mk dark:text-slate-300{% endif %}"><span class="flex h-4 w-4 shrink-0 items-center justify-center rounded border {% if s.on %}border-mk bg-mk text-white{% else %}border-slate-300 dark:border-slate-600{% endif %}">{% if s.on %}{% icon 'check' 12 %}{% endif %}</span><span class="min-w-0 flex-1 truncate">{{ s.name }}</span><span class="text-xs font-normal text-slate-400 tabular-nums">{{ s.count }}</span></a></li>
+        {% endif %}{% endfor %}
+      </ul>
+    </details>{% endif %}
+
+    {% if total > 1 or applied.min != '' or applied.max != '' %}<details open class="group/f py-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between py-1 font-bold text-slate-900 dark:text-slate-100 [&::-webkit-details-marker]:hidden">Үнэ (₮)<span class="text-slate-400 group-open/f:hidden">{% icon 'plus' 16 %}</span><span class="hidden text-slate-400 group-open/f:inline">{% icon 'minus' 16 %}</span></summary>
+      <div class="mt-2 flex items-center gap-1.5">
+        <input name="min" value="{{ applied.min }}" inputmode="numeric" placeholder="Доод" aria-label="Доод үнэ" class="fld min-w-0 flex-1 !rounded-lg !px-3 !py-2 !text-xs">
+        <span class="text-slate-400" aria-hidden="true">–</span>
+        <input name="max" value="{{ applied.max }}" inputmode="numeric" placeholder="Дээд" aria-label="Дээд үнэ" class="fld min-w-0 flex-1 !rounded-lg !px-3 !py-2 !text-xs">
+        <button type="submit" aria-label="Үнээр шүүх" class="press flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mk text-white hover:bg-mk-hover">{% icon 'arrow-right' 15 %}</button>
+      </div>
+    </details>{% endif %}
+
+    {% if show_in_stock or extras %}<details open class="group/f pt-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between py-1 font-bold text-slate-900 dark:text-slate-100 [&::-webkit-details-marker]:hidden">Төлөв<span class="text-slate-400 group-open/f:hidden">{% icon 'plus' 16 %}</span><span class="hidden text-slate-400 group-open/f:inline">{% icon 'minus' 16 %}</span></summary>
+      <div class="mt-2 space-y-0.5">
+        {% if show_in_stock %}<label class="flex cursor-pointer items-center gap-2.5 py-1.5 pr-1 text-slate-700 hover:text-mk dark:text-slate-300">
+          <input type="checkbox" name="in_stock" value="1" {% if applied.in_stock %}checked{% endif %} data-apply class="peer sr-only">
+          <span aria-hidden="true" class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 text-transparent peer-checked:border-mk peer-checked:bg-mk peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-mk/40 dark:border-slate-600">{% icon 'check' 12 %}</span>
+          <span class="flex-1 peer-checked:font-bold peer-checked:text-mk">Зөвхөн нөөцтэй</span><span class="text-xs text-slate-400 tabular-nums">{{ in_stock_count }}</span>
+        </label>{% endif %}
+        {% if extras %}<label class="flex cursor-pointer items-center gap-2.5 py-1.5 pr-1 text-slate-700 hover:text-mk dark:text-slate-300">
+          <input type="checkbox" name="free" value="1" {% if applied.free %}checked{% endif %} data-apply class="peer sr-only">
+          <span aria-hidden="true" class="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-slate-300 text-transparent peer-checked:border-mk peer-checked:bg-mk peer-checked:text-white dark:border-slate-600">{% icon 'check' 12 %}</span>
+          <span class="flex-1">Хүргэлт үнэгүй</span>
+        </label>{% endif %}
+      </div>
+    </details>{% endif %}
+  </div>
+
+  {% if sheet %}
+  <div class="flex gap-2 pt-4">
+    <button type="submit" class="press flex-1 rounded-full bg-mk py-2.5 text-sm font-bold text-white hover:bg-mk-hover">Үр дүнг харах</button>
+    {% if searching %}<a href="{% url 'market:catalog' %}" class="press rounded-full border border-mk-line px-4 py-2.5 text-sm font-semibold text-red-600 dark:border-slate-700">Цэвэрлэх</a>{% endif %}
+  </div>
+  {% endif %}
+</form>

@@ -1,0 +1,47 @@
+{% extends 'market/base.html' %}
+{% load static market_extras %}
+{% block title %}Эрэлттэй бараа{% endblock %}
+{% block content %}
+<div class="space-y-5">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Эрэлттэй бараа</h1>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Бүх дэлгүүрээс хамгийн их зарагдсан бараа</p>
+    </div>
+    <a href="{% url 'market:catalog' %}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-mk dark:text-slate-300 dark:hover:text-violet-300">Бүх бараа {% icon 'chevron-right' 15 %}</a>
+  </div>
+
+  {% if page.object_list %}
+    <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {% for p in page %}
+      <li class="mk-card mk-card-hover flex gap-3 !rounded-2xl p-3">
+        <a href="{{ p.get_absolute_url }}" class="relative block h-24 w-24 shrink-0 sm:h-28 sm:w-28 overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800">
+          {% include 'market/partials/product_image.html' %}
+          <span class="absolute top-1.5 left-1.5 flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-[11px] font-bold shadow-sm {% if rank_from|add:forloop.counter0 <= 3 %}bg-mk text-white{% else %}bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200{% endif %}">{{ rank_from|add:forloop.counter0 }}</span>
+        </a>
+        <div class="flex min-w-0 flex-1 flex-col">
+          <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ p.store.name }}</p>
+          <a href="{{ p.get_absolute_url }}" title="{{ p.name }}" class="block truncate text-sm leading-snug font-semibold text-slate-900 hover:text-mk dark:text-slate-100">{{ p.name }}</a>
+          <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{{ p.sold|num }} зарагдсан</p>
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-2">
+            {% include 'market/partials/price.html' with value=p.price %}
+            {% if p.stock > 0 %}
+            <form method="post" action="{% url 'market:cart_add' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="press rounded-full bg-slate-900 px-3.5 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-slate-700 dark:bg-white dark:text-slate-900">Сагсанд нэмэх</button></form>
+            {% else %}
+            <span class="text-[11px] font-semibold text-slate-400">Дууссан</span>
+            {% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% include 'market/partials/pager.html' %}
+  {% else %}
+    <div class="mk-card py-12 text-center">
+      {% icon 'package-search' 28 'mx-auto mb-2 text-slate-300' %}
+      <p class="text-sm font-bold">Одоогоор зарагдсан бараа алга</p>
+      <a href="{% url 'market:catalog' %}" class="press mt-3 inline-block rounded-full bg-mk px-4 py-2 text-xs font-bold text-white">Бүх бараа үзэх</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

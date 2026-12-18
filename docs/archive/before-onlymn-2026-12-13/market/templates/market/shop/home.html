@@ -1,0 +1,110 @@
+{% extends 'market/base.html' %}
+{% load static market_extras %}
+{% block title %}Нүүр{% endblock %}
+{% block content %}
+<div class="space-y-7">
+  {# one full-width banner (the sign-in and the cart live in the header, so they are not repeated here) #}
+  <section class="space-y-3">
+    <div class="relative flex min-h-48 flex-col justify-center overflow-hidden rounded-[28px] bg-mk px-6 py-7 text-white sm:min-h-72 sm:px-10">
+      {% with first=hero_goods|first %}{% if first %}<div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-[46%] sm:w-1/2">
+        <span class="block h-full w-full">{% include 'market/partials/product_image.html' with p=first %}</span>
+        <span class="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-mk to-transparent"></span>
+      </div>{% endif %}{% endwith %}
+      <div class="relative max-w-[64%] space-y-3 md:max-w-[50%]">
+        <p class="text-[11px] font-semibold text-blue-100 sm:text-xs">Баталгаажсан дэлгүүрүүд · Нэгдсэн захиалга</p>
+        <h1 class="text-2xl leading-tight font-bold tracking-tight sm:text-4xl">Хүссэн бараагаа нэг дороос</h1>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="{% url 'market:catalog' %}" class="press inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-mk shadow-lg hover:bg-mk-tint">Бараа үзэх {% icon 'arrow-right' 15 %}</a>
+          {% if not user.is_authenticated %}<a href="{% url 'market:register' %}" class="press hidden items-center rounded-full bg-white/15 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/30 hover:bg-white/25 sm:inline-flex">Бүртгүүлэх</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% if cats %}
+  <section id="categories" class="scroll-mt-28 space-y-4">
+    <div class="flex items-end justify-between gap-3">
+      <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Ангиллаар үзэх</h2>
+      <a href="{% url 'market:categories' %}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-mk dark:text-slate-300">Бүх ангилал {% icon 'chevron-right' 16 %}</a>
+    </div>
+    <ul class="flex gap-5 overflow-x-auto pb-2 [scrollbar-width:none] sm:grid sm:grid-cols-[repeat(auto-fit,minmax(6.5rem,1fr))] sm:overflow-visible [&::-webkit-scrollbar]:hidden">
+      {% for c in cats %}
+      <li class="shrink-0"><a href="{% url 'market:catalog' %}?category={{ c.slug }}" class="cat-tile {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-d' 'cat-e' 'cat-f' %} group flex w-24 flex-col items-center gap-2 text-center sm:w-auto">
+        {# a real photo of the category's best seller; the small tone badge keeps the category's icon. No photo: the icon alone. #}
+        {% if c.sample and c.sample.picture %}
+        <span class="relative block h-20 w-20" aria-hidden="true">
+          <span class="block h-full w-full overflow-hidden rounded-full bg-slate-100 shadow-md ring-4 ring-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:shadow-lg dark:bg-slate-800 dark:ring-slate-900">{% include 'market/partials/product_image.html' with p=c.sample %}</span>
+          <span class="cat-bubble absolute -right-0.5 -bottom-0.5 h-7 w-7 !rounded-full ring-2 ring-white dark:ring-slate-900">{% icon c|cat_icon 14 %}</span>
+        </span>
+        {% else %}
+        <span class="cat-bubble h-20 w-20 !rounded-full ring-4 ring-white shadow-md dark:ring-slate-900" aria-hidden="true">{% icon c|cat_icon 32 %}</span>
+        {% endif %}
+        <span class="text-xs font-bold text-slate-800 group-hover:text-mk dark:text-slate-200">{{ c.name }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if shops %}
+  {# the shops of the market: each one approved by the admin ("Дэлгүүр баталгаажуулж, хаах"), so it carries the check #}
+  <section id="shops" class="scroll-mt-28 space-y-4">
+    <div class="flex items-end justify-between gap-3">
+      <div><h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Онцлох дэлгүүрүүд</h2><p class="text-xs text-slate-500">Админаар баталгаажсан борлуулагчид</p></div>
+    </div>
+    {# compact shop cards: who, how many goods, a glimpse of three; one link ("Зочлох") covers the card #}
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {% for s in shops %}
+      <li class="group relative flex flex-col gap-3 rounded-3xl border border-[#E5E7EB] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-[0_10px_28px_-14px_rgba(15,23,42,0.22)] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600">
+        <div class="flex items-center gap-3">
+          <span class="cat-bubble {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-e' %} h-12 w-12 shrink-0 !rounded-2xl text-lg font-bold" aria-hidden="true">{{ s.name|initial }}</span>
+          <div class="min-w-0 flex-1">
+            <p class="flex items-center gap-1 font-bold text-slate-900 dark:text-slate-100"><span class="truncate">{{ s.name }}</span><span class="shrink-0 text-mk" title="Админаар баталгаажсан">{% icon 'badge-check' 16 %}</span></p>
+            <p class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">{% if s.stars.count %}{% icon 'star' 12 'fill-amber-400 text-amber-400' %}<b class="font-semibold text-slate-700 dark:text-slate-200">{{ s.stars.avg }}</b> · {% endif %}{{ s.n }} бараа</p>
+          </div>
+          <a href="{{ s.get_absolute_url }}" aria-label="Дэлгүүрээр зочлох: {{ s.name }}" class="flex shrink-0 items-center gap-0.5 text-sm font-semibold text-mk after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-mk group-hover:underline dark:text-violet-300">Зочлох {% icon 'arrow-right' 14 %}</a>
+        </div>
+        <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ s.description|default:"Олон төрлийн бараа" }}</p>
+        {% if s.thumbs %}
+        <div class="grid grid-cols-3 gap-2" aria-hidden="true">
+          {% for p in s.thumbs %}
+          <span class="relative block aspect-square overflow-hidden rounded-xl bg-[#F8F9FA] dark:bg-slate-800">{% include 'market/partials/product_image.html' %}
+            {% if forloop.last and s.more %}<span class="absolute inset-0 flex items-center justify-center bg-slate-900/45 text-sm font-bold text-white">+{{ s.more }}</span>{% endif %}
+          </span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section id="new" class="scroll-mt-28 space-y-4">
+    <div class="flex items-end justify-between gap-3">
+      <div><h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Шинэ бараа</h2><p class="text-xs text-slate-500">Сүүлд нэмэгдсэн</p></div>
+      <a href="{% url 'market:catalog' %}?sort=new" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 hover:text-mk dark:text-slate-300">Бүгдийг үзэх {% icon 'chevron-right' 16 %}</a>
+    </div>
+    {% if arrivals %}
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      {% for p in arrivals %}{% include 'market/partials/product_card.html' %}{% endfor %}
+    </ul>
+    {% else %}<p class="rounded-2xl border border-mk-line bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">Одоогоор бараа алга.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
+
+{% block footer_top %}
+{# the way through the shop, as the big shops show it in their footer: four columns, no frames, one short line each #}
+<div class="border-b border-mk-line dark:border-slate-800">
+  <ol class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-5 px-4 py-7 sm:px-6 lg:grid-cols-4 lg:px-8" aria-label="Худалдан авалтын дараалал">
+    {% for n, icon_name, title, text in steps %}
+    <li class="flex items-start gap-3">
+      <span class="cat-bubble {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-e' %} h-10 w-10 shrink-0 !rounded-full" aria-hidden="true">{% icon icon_name 18 %}</span>
+      <div class="min-w-0 flex-1"><p class="font-bold text-slate-900 dark:text-slate-100">{{ title }}</p><p class="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ text }}</p></div>
+      {% if not forloop.last %}<span class="mt-2.5 hidden shrink-0 text-slate-300 lg:block dark:text-slate-600" aria-hidden="true">{% icon 'arrow-right' 20 %}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

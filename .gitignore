@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+db.sqlite3*
+demo.sqlite3*
+backups/
+media/
+staticfiles/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+focus_app/build/
+focus_app/.dart_tool/

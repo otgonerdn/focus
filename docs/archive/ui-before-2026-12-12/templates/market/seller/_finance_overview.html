@@ -1,0 +1,106 @@
+{% load market_extras %}
+<div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+  {% include 'market/partials/stat.html' with label='Орлого' icon='trending-up' tone='emerald' value=summary.income|compact full=summary.income|money pct=trends.income sub='өмнөх сартай харьцуулахад' fallback=period %}
+  {% include 'market/partials/stat.html' with label='Зарлага' icon='trending-down' tone='pink' value=summary.expense|compact full=summary.expense|money pct=trends.expense good_down=1 sub='өмнөх сартай харьцуулахад' fallback=period %}
+  {% include 'market/partials/stat.html' with label='Цэвэр ашиг' icon='banknote' tone='sky' value=summary.net_profit|compact full=summary.net_profit|money pct=trends.net sub='өмнөх сартай харьцуулахад' fallback=period %}
+  {% include 'market/partials/stat.html' with label='Ашгийн хувь' icon='percent' tone='violet' value=margin_text full=margin_text pct=trends.margin sub='өмнөх сартай харьцуулахад' fallback=period %}
+</div>
+<p class="text-xs text-slate-400">Цэвэр ашиг = нийт орлого − платформын шимтгэл ({{ summary.commission|money }}) − нийт зарлага. Борлуулалтын орлого төлбөр төлөгдмөгц автоматаар бүртгэгдэнэ.</p>
+
+<div class="grid grid-cols-1 gap-5 xl:grid-cols-3">
+  <div class="card-soft flex flex-col rounded-3xl bg-white p-5 md:p-6 xl:col-span-2 dark:bg-slate-900">
+    <div class="mb-4 flex min-h-11 items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
+      <div><h2 class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">Мөнгөн гүйлгээ</h2><p class="text-[11px] text-slate-400 dark:text-slate-500">Сүүлийн 6 сар · {{ period }} хүртэл</p></div>
+      {% if trends.net is not None %}<span class="flex items-center gap-0.5 rounded-full px-2 py-1 text-[11px] font-semibold {% if trends.net >= 0 %}bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400{% else %}bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400{% endif %}">{% if trends.net >= 0 %}{% icon 'arrow-up-right' 12 %}{% else %}{% icon 'arrow-down-right' 12 %}{% endif %}{{ trends.net|abs_value }}%</span>{% endif %}
+    </div>
+    {% if chart.has_data %}
+      <div class="mb-2 flex items-center gap-4 text-[11px] text-slate-500 dark:text-slate-400">
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#1a66f0]"></span> Орлого</span>
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#94a3b8]"></span> Зарлага</span>
+      </div>
+      {% include 'market/partials/area_chart.html' %}
+    {% else %}
+      <div class="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center"><p class="text-sm text-slate-500 dark:text-slate-400">Гүйлгээ алга</p><p class="text-xs text-slate-400 dark:text-slate-500">{{ period }} хүртэлх 6 сард орлого, зарлага бүртгэгдээгүй байна.</p></div>
+    {% endif %}
+  </div>
+
+  <div class="card-soft flex flex-col rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+    <div class="mb-4 flex min-h-11 items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800"><h2 class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">Гол ангилал</h2><span class="text-[11px] text-slate-400 dark:text-slate-500">{{ period }}</span></div>
+    {% if not top_income and not top_expense %}
+      <p class="flex flex-1 items-center justify-center py-6 text-center text-xs text-slate-400 dark:text-slate-500">Энэ сард гүйлгээ алга</p>
+    {% else %}
+    <div class="flex flex-1 flex-col justify-center gap-5">
+      {% if top_income %}
+      <div><span class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Орлого</span>
+        <div class="flex flex-col gap-3">{% for r in top_income %}
+          <div><div class="mb-1 flex items-center justify-between text-xs"><span class="truncate text-slate-700 dark:text-slate-300">{{ r.label }}</span><span class="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-slate-100">{{ r.amount|money }}</span></div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="grow-w h-full rounded-full" style="width: {{ r.bar }}%;background:linear-gradient(90deg,#5aa2ff,#2b7fff)"></div></div></div>{% endfor %}</div></div>
+      {% endif %}
+      {% if top_expense %}
+      <div><span class="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-red-500 dark:text-red-400"><span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Зарлага</span>
+        <div class="flex flex-col gap-3">{% for r in top_expense %}
+          <div><div class="mb-1 flex items-center justify-between text-xs"><span class="truncate text-slate-700 dark:text-slate-300">{{ r.label }}</span>
+            <span class="shrink-0 font-semibold tabular-nums {% if r.over %}text-red-500 dark:text-red-400{% else %}text-slate-900 dark:text-slate-100{% endif %}">{% if r.limit %}{{ r.amount|money }} / {{ r.limit|money }}{% else %}{{ r.amount|money }}{% endif %}</span></div>
+            <div class="h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="grow-w h-full rounded-full {% if r.over %}bg-red-500{% endif %}" style="width: {{ r.bar }}%;{% if not r.over %}background:linear-gradient(90deg,#94a3b8,#64748b){% endif %}"></div></div>
+            {% if r.over %}<p class="mt-0.5 text-[10px] font-medium text-red-500 dark:text-red-400">Төсвөөс хэтэрсэн</p>{% endif %}</div>{% endfor %}</div></div>
+      {% endif %}
+    </div>{% endif %}
+  </div>
+</div>
+
+<div class="flex flex-wrap items-center gap-2 print:hidden">
+  <form method="post" action="{% url 'market:seller_report_save' %}">{% csrf_token %}<input type="hidden" name="period" value="{{ period }}"><button class="press flex h-9 items-center gap-1.5 rounded-xl bg-[#2b7fff] px-4 text-xs font-semibold text-white shadow-md shadow-[#2b7fff]/25 transition-opacity hover:opacity-90">{{ period }} сарын тайлан хадгалах</button></form>
+  <a href="{% url 'market:seller_finance_csv' %}?period={{ period }}" class="press flex h-9 items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300">{% icon 'download' 13 %} CSV</a>
+  <button type="button" onclick="window.print()" class="press flex h-9 items-center gap-1.5 rounded-xl bg-white px-4 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300">{% icon 'file-down' 13 %} PDF</button>
+  {% if saved %}<span class="text-xs text-slate-400">Хадгалсан: {{ saved.generated_at|date:"Y.m.d H:i" }} · ашиг {{ saved.net_profit|money }}</span>{% endif %}
+</div>
+
+<div class="grid gap-5 lg:grid-cols-2">
+  <section class="card-soft space-y-3 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+    <div class="flex items-center justify-between"><h2 class="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Орлого <span class="font-normal opacity-80">· {{ summary.income|money }}</span></h2></div>
+    <ul class="divide-y divide-slate-100 text-sm dark:divide-slate-800">
+      {% for i in incomes %}
+      <li class="flex items-center gap-3 py-2.5"><span class="w-12 shrink-0 text-xs text-slate-400">{{ i.date|date:"m.d" }}</span>
+        <span class="min-w-0 flex-1 truncate">{{ i.note|default:i.get_source_display }}</span>
+        <span class="text-right tabular-nums">{{ i.amount|money }}{% if i.commission %}<span class="block text-[11px] text-slate-400">шимтгэл −{{ i.commission|money }}</span>{% endif %}</span>
+        {% if i.source == 'manual' %}<form method="post" action="{% url 'market:seller_finance_delete' 'income' i.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'market:seller_finance' %}?period={{ period }}"><button aria-label="Устгах" class="press rounded-full p-1.5 text-slate-300 hover:text-red-500">{% icon 'trash-2' 14 %}</button></form>{% endif %}
+      </li>
+      {% empty %}<li class="py-5 text-center text-xs text-slate-400">Энэ сард орлого алга</li>{% endfor %}
+    </ul>
+    <form method="post" class="space-y-2 border-t border-slate-100 pt-4 dark:border-slate-800 print:hidden">{% csrf_token %}<input type="hidden" name="kind" value="income">
+      <p class="text-xs font-semibold text-slate-500">Бусад орлого нэмэх</p>
+      <div class="grid grid-cols-2 gap-2">{{ income_form.date }}{{ income_form.amount }}</div>{{ income_form.note }}{{ income_form.errors }}
+      <button class="press flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-violet-700">{% icon 'plus' 13 %} Орлого нэмэх</button>
+    </form>
+  </section>
+
+  <section class="card-soft space-y-3 rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+    <div class="flex items-center justify-between"><h2 class="flex items-center gap-1.5 text-xs font-semibold text-red-500 dark:text-red-400"><span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Зарлага <span class="font-normal opacity-80">· {{ summary.expense|money }}</span></h2></div>
+    <ul class="divide-y divide-slate-100 text-sm dark:divide-slate-800">
+      {% for e in expenses %}
+      <li class="flex items-center gap-3 py-2.5"><span class="w-12 shrink-0 text-xs text-slate-400">{{ e.date|date:"m.d" }}</span>
+        <span class="min-w-0 flex-1 truncate">{{ e.get_category_display }}{% if e.note %}<span class="block truncate text-[11px] text-slate-400">{{ e.note }}</span>{% endif %}</span>
+        <span class="tabular-nums">{{ e.amount|money }}</span>
+        <form method="post" action="{% url 'market:seller_finance_delete' 'expense' e.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'market:seller_finance' %}?period={{ period }}"><button aria-label="Устгах" class="press rounded-full p-1.5 text-slate-300 hover:text-red-500">{% icon 'trash-2' 14 %}</button></form>
+      </li>
+      {% empty %}<li class="py-5 text-center text-xs text-slate-400">Энэ сард зарлага алга</li>{% endfor %}
+    </ul>
+    <form method="post" class="space-y-2 border-t border-slate-100 pt-4 dark:border-slate-800 print:hidden">{% csrf_token %}<input type="hidden" name="kind" value="expense">
+      <p class="text-xs font-semibold text-slate-500">Зарлага нэмэх</p>
+      <div class="grid grid-cols-2 gap-2">{{ expense_form.date }}{{ expense_form.category }}</div>
+      <div class="grid grid-cols-2 gap-2">{{ expense_form.amount }}{{ expense_form.note }}</div>{{ expense_form.errors }}
+      <button class="press flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-violet-700">{% icon 'plus' 13 %} Зарлага нэмэх</button>
+    </form>
+  </section>
+</div>
+
+{% if history %}
+<section class="card-soft rounded-3xl bg-white p-5 md:p-6 dark:bg-slate-900">
+  <h2 class="mb-3 text-sm font-semibold tracking-tight">Хадгалсан тайлан</h2>
+  <div class="overflow-x-auto"><table class="w-full text-sm">
+    <thead><tr class="text-left text-xs text-slate-400"><th class="pb-2 font-medium">Сар</th><th class="pb-2 text-right font-medium">Орлого</th><th class="pb-2 text-right font-medium">Шимтгэл</th><th class="pb-2 text-right font-medium">Зарлага</th><th class="pb-2 text-right font-medium">Цэвэр ашиг</th></tr></thead>
+    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+    {% for r in history %}<tr><td class="py-2.5"><a href="?period={{ r.period }}" class="font-semibold text-mk dark:text-violet-300">{{ r.period }}</a></td><td class="py-2.5 text-right tabular-nums">{{ r.total_income|money }}</td><td class="py-2.5 text-right tabular-nums">{{ r.total_commission|money }}</td><td class="py-2.5 text-right tabular-nums">{{ r.total_expense|money }}</td><td class="py-2.5 text-right font-semibold tabular-nums {% if r.net_profit < 0 %}text-red-600{% else %}text-emerald-600{% endif %}">{{ r.net_profit|money }}</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endif %}

@@ -1,0 +1,2 @@
+{% load market_extras %}{# Price in a monospaced, dark figure. big=1 for the product page, card=1 for a goods card. #}
+<span class="font-mono font-bold text-slate-900 tabular-nums dark:text-slate-100 {% if big %}text-2xl{% elif card %}text-base{% elif small %}text-[13px]{% else %}text-sm{% endif %}">{{ value|num }}<span class="ml-0.5 font-semibold text-slate-500 {% if big %}text-base{% else %}text-xs{% endif %}">₮</span></span>

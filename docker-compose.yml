@@ -1,0 +1,44 @@
+# One small VPS is enough: app + housekeeping + Caddy (automatic HTTPS). Everything that must survive lives in the "data" volume.
+#   cp .env.example .env   # fill it in
+#   docker compose up -d --build
+#   docker compose exec web python manage.py createsuperuser
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DJANGO_BEHIND_PROXY: "1"
+    volumes:
+      - data:/data
+    expose:
+      - "8000"
+
+  cron:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    entrypoint: ["sh", "deploy/cron.sh"]
+    volumes:
+      - data:/data
+    depends_on:
+      - web
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - data:/data:ro
+      - caddy_data:/caddy_data
+    depends_on:
+      - web
+
+volumes:
+  data:
+  caddy_data:

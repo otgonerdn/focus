@@ -1,0 +1,36 @@
+---
+title: "UC6 · Хүлээн авсныг баталгаажуулах, UC6a · Бараа үнэлэх — Sequence диаграм (Хэрэглэгч)"
+---
+sequenceDiagram
+    autonumber
+    actor C as Хэрэглэгч
+    participant B as Хөтөч
+    participant V as Controller (views_shop)
+    participant S as Service
+    participant D as ER: SUB_ORDER, DELIVERY, REVIEW
+
+    Note over C,D: UC6 · Хүлээн авсныг баталгаажуулах<br/>Class: Customer.confirmReceived() · ER: SUB_ORDER, DELIVERY
+    C->>B: Хүлээн авсан гэж баталгаажуулах
+    B->>V: POST /orders/no/received/sub_id/
+    V->>S: receivable(sub)
+    alt Хүлээн авах боломжгүй
+        V-->>B: Алдааны мэдэгдэл
+    else Боломжтой
+        V->>S: receive_sub_order(sub)
+        S->>D: SUB_ORDER.status = completed
+        S->>D: DELIVERY.shipped_at, delivered_at
+        V-->>B: «Одоо бараагаа үнэлнэ үү» гэж үнэлгээний хэсэг рүү шилжүүлнэ
+    end
+
+    Note over C,D: UC6a · «include» Бараа үнэлэх<br/>Class: Customer.rateProduct() · ER: REVIEW
+    C->>B: Од, сэтгэгдэл бичих
+    B->>V: POST /orders/no/review/
+    V->>S: submit_review(customer, order, product_id, rating, comment)
+    S->>D: Хүлээн авсан, төлсөн, үнэлээгүй эсэхийг шалгах
+    alt Шалгалт тэнцсэнгүй
+        S-->>V: ServiceError
+    else Тэнцсэн
+        S->>D: REVIEW үүсгэх
+        S-->>V: Review
+    end
+    V-->>B: Захиалгын хуудас

@@ -1,0 +1,27 @@
+---
+title: "UC5 · Захиалга цуцлах — Sequence диаграм (Хэрэглэгч)"
+---
+sequenceDiagram
+    autonumber
+    actor C as Хэрэглэгч
+    participant B as Хөтөч
+    participant V as Controller (views_shop.order_cancel)
+    participant S as Service (cancel_unpaid)
+    participant D as ER: ORDER, SUB_ORDER, PAYMENT, PRODUCT
+
+    Note over C,D: UC5 · Захиалга цуцлах<br/>Class: Customer.cancelOrder() · ER: ORDER, SUB_ORDER, PAYMENT, PRODUCT
+    C->>B: Захиалга цуцлах
+    B->>V: POST /orders/no/cancel/
+    V->>D: Өөрийн захиалгыг олох
+    V->>S: cancel_unpaid(order)
+    S->>D: ORDER-ийг түгжиж төлбөрийн төлөв унших
+    alt Төлөгдсөн
+        S-->>V: ServiceError «Төлөгдсөн захиалгыг цуцлах боломжгүй»
+    else Бэлнээр, баглаж эхэлсэн
+        S-->>V: ServiceError «Баглаж эхэлсэн захиалгыг цуцлах боломжгүй»
+    else Цуцлах боломжтой
+        S->>D: PRODUCT үлдэгдлийг буцааж нэмэх
+        S->>D: ORDER, PAYMENT = цуцлагдсан, SUB_ORDER = cancelled
+        S-->>V: Order
+    end
+    V-->>B: Захиалгын хуудас руу мэдэгдэлтэй буцаана

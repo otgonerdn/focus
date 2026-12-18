@@ -1,0 +1,47 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bizflow-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../ifocus",
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "bizflow-django-api",
+      "runtimeExecutable": "/Users/user/Desktop/Start up/bizflow-django/.venv/bin/python",
+      "runtimeArgs": [
+        "/Users/user/Desktop/Start up/bizflow-django/manage.py",
+        "runserver",
+        "127.0.0.1:8100",
+        "--noreload"
+      ],
+      "port": 8100
+    },
+    {
+      "name": "bizflow-django-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../ifocus",
+        "run",
+        "dev:django"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "focus-demo",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd '/Users/user/Desktop/Start up/focus-django' && DJANGO_DB_PATH=/tmp/focus-mock.sqlite3 DJANGO_SERVE_MEDIA=1 DJANGO_DEBUG=1 exec .venv/bin/python manage.py runserver 127.0.0.1:8300"
+      ],
+      "port": 8300
+    }
+  ]
+}

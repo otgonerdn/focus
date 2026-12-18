@@ -1,0 +1,35 @@
+{% load static market_extras %}<!doctype html>
+<html lang="mn" class="h-full antialiased">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Focus{% endblock %} · Focus</title>
+  <meta name="description" content="{% block description %}Олон дэлгүүрийн бараа нэг сагсанд. Нэг удаа төлнө, дэлгүүр бүр өөрийн захиалгыг хүргэнэ.{% endblock %}">
+  <meta name="theme-color" content="#f4f7fc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#05060f" media="(prefers-color-scheme: dark)">
+  <script>
+    try {
+      var t = localStorage.getItem('focus_theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="{% asset 'market/css/focus.css' %}">
+  <script src="{% asset 'market/js/focus.js' %}" defer></script>
+</head>
+<body class="min-h-full flex flex-col bg-mk-bg font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+{% block body %}{% endblock %}
+
+{% if messages %}
+<div class="pointer-events-none fixed inset-x-0 bottom-20 z-[60] flex flex-col items-center gap-2 px-4 md:bottom-6" id="toasts">
+  {% for m in messages %}
+  <div role="{% if m.level_tag == 'error' %}alert{% else %}status{% endif %}" data-toast class="toast-in pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-slate-900 py-2.5 pr-2 pl-4 text-sm text-white shadow-2xl shadow-slate-900/25 dark:bg-slate-100 dark:text-slate-900">
+    {% if m.level_tag == 'error' %}{% icon 'shield-alert' 16 'shrink-0 text-red-400 dark:text-red-500' %}{% else %}{% icon 'circle-check' 16 'shrink-0 text-emerald-400 dark:text-emerald-600' %}{% endif %}
+    <span class="min-w-0 flex-1 break-words">{{ m }}</span>
+    {% if 'cart' in m.tags %}<a href="{% url 'market:cart' %}" class="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white hover:bg-white/25 dark:bg-slate-900/10 dark:text-slate-900">Сагс үзэх</a>{% endif %}
+    <button type="button" data-toast-close aria-label="Хаах" class="shrink-0 rounded-full p-1.5 text-white/60 hover:text-white dark:text-slate-900/50 dark:hover:text-slate-900">{% icon 'x' 14 %}</button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+</body>
+</html>

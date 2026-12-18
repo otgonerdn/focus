@@ -1,0 +1,57 @@
+---
+title: "Control ба Entity · Хэрэглэгч: сагс, захиалга (UC3, UC4, UC4a, UC4b)"
+config:
+  layout: elk
+---
+classDiagram
+    direction TB
+    class CartController["MOCK03 · MOCK05 · UC3 · CartController"] {
+        <<Control>>
+        -currentCustomer : Customer
+        -cart : Cart
+        -items : CartItem[*]
+        +showCart()
+        +addToCart(product, quantity)
+        +updateQuantity(item, quantity)
+        +removeFromCart(item)
+    }
+    class CheckoutController["MOCK06 · UC4 · CheckoutController"] {
+        <<Control>>
+        -currentCustomer : Customer
+        -cart : Cart
+        -phone : String
+        -address : String
+        -paymentMethod : String
+        -order : Order
+        +showCheckout()
+        +enterAddress(phone, address) UC4a
+        +choosePayment(method) UC4b
+        +placeOrder() Order
+        +showPayment(order)
+        +confirmTransfer(order)
+    }
+    class Customer { <<Entity>> }
+    class Cart { <<Entity>> }
+    class CartItem { <<Entity>> }
+    class Product { <<Entity>> }
+    class Order { <<Entity>> }
+    class SubOrder { <<Entity>> }
+    class OrderItem { <<Entity>> }
+    class Payment { <<Entity>> }
+    class Delivery { <<Entity>> }
+    CartController o-- "1" Customer : current user
+    CartController o-- "1" Cart : owns
+    CartController o-- "0..*" CartItem : edits
+    CartController o-- "0..*" Product : adds
+    CheckoutController o-- "1" Customer : current user, address
+    CheckoutController o-- "1" Cart : reads, empties
+    CheckoutController o-- "0..*" Order : creates
+    CheckoutController o-- "1..*" SubOrder : splits by shop
+    CheckoutController o-- "1..*" OrderItem : copies goods
+    CheckoutController o-- "0..1" Payment : records
+    CheckoutController o-- "0..1" Delivery : writes address
+    CheckoutController o-- "0..*" Product : reduces stock
+    classDef ctrl fill:#DBEAFE,stroke:#3B82F6,color:#0F172A
+    classDef ent fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    cssClass "CartController,CheckoutController" ctrl
+    cssClass "Customer,Cart,CartItem,Product,Order,SubOrder,OrderItem,Payment,Delivery" ent

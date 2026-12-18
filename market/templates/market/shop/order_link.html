@@ -1,0 +1,84 @@
+{% extends 'market/base.html' %}
+{% load market_extras %}
+{% block title %}Захиалга {{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-lg space-y-4">
+  <section class="mk-card overflow-hidden rounded-2xl">
+    <div class="flex items-start gap-4 p-5 {% if headline.tone == 'emerald' %}bg-emerald-50 dark:bg-emerald-500/10{% elif headline.tone == 'red' %}bg-red-50 dark:bg-red-500/10{% elif headline.tone == 'amber' %}bg-amber-50 dark:bg-amber-500/10{% else %}bg-mk-soft dark:bg-violet-500/10{% endif %}">
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm dark:bg-slate-900 {% if headline.tone == 'emerald' %}text-emerald-600{% elif headline.tone == 'red' %}text-red-500{% elif headline.tone == 'amber' %}text-amber-600{% else %}text-mk{% endif %}">{% icon headline.icon 24 %}</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-lg font-bold tracking-tight">{{ headline.title }}</p>
+        <p class="mt-0.5 text-sm text-slate-600 dark:text-slate-300">{{ headline.text }}</p>
+      </div>
+    </div>
+    <dl class="grid grid-cols-2 gap-x-4 gap-y-3 p-5 text-xs">
+      <div><dt class="text-slate-400">Захиалгын дугаар</dt><dd class="mt-0.5 font-bold">{{ order.order_number }}</dd></div>
+      <div><dt class="text-slate-400">Нийт дүн</dt><dd class="mt-0.5 font-bold text-mk tabular-nums dark:text-violet-300">{{ order.total_amount|money }}</dd></div>
+      <div><dt class="text-slate-400">Худалдан авагч</dt><dd class="mt-0.5 font-semibold">{{ order.buyer }} · {{ order.phone|phone }}</dd></div>
+      <div><dt class="text-slate-400">Төлбөр</dt><dd class="mt-0.5 font-semibold">{{ order.get_payment_method_display }}</dd></div>
+      <div class="col-span-2"><dt class="flex items-center gap-1 text-slate-400">{% icon 'map-pin' 12 %} Хүргэх хаяг</dt><dd class="mt-0.5 text-slate-700 dark:text-slate-300">{{ order.address }}</dd></div>
+    </dl>
+  </section>
+
+  {% if order.payment_status == 'pending' and order.payment_method == 'transfer' %}
+  <section class="mk-card space-y-3 rounded-2xl p-5">
+    <h2 class="text-base font-semibold tracking-tight">Дансаар шилжүүлэх</h2>
+    <p class="text-xs font-semibold text-slate-500">Доорх дансанд яг энэ дүнгээр шилжүүлнэ</p>
+    <dl class="space-y-2 text-sm">
+      <div class="flex justify-between gap-4"><dt class="text-slate-500">Банк</dt><dd class="font-semibold">{{ platform.bank_name }}</dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500">Дансны дугаар</dt><dd class="font-mono font-semibold select-all">{{ platform.bank_account }}</dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500">Хүлээн авагч</dt><dd class="font-semibold">{{ platform.bank_holder }}</dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-500">Дүн</dt><dd class="font-semibold tabular-nums">{{ order.total_amount|money }}</dd></div>
+      <div class="flex justify-between gap-4 rounded-xl bg-mk-soft px-3 py-2 dark:bg-violet-500/10"><dt class="text-slate-600 dark:text-slate-300">Гүйлгээний утга</dt><dd class="font-mono font-bold text-mk select-all">{{ order.order_number }}</dd></div>
+    </dl>
+    <p class="text-[11px] leading-snug text-slate-400">Гүйлгээний утга дээр захиалгын дугаарыг заавал бичнэ. Мөнгө платформд хадгалагдаж, та бараагаа хүлээн авсан гэж баталгаажуулсны дараа дэлгүүрт очно.</p>
+    {% if order.payment.reported_at %}
+      <div class="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">{% icon 'circle-check' 16 'mt-0.5 shrink-0' %}<span>Шилжүүлснийг мэдэгдсэн ({{ order.payment.reported_at|date:"m.d H:i" }}). Админ шалгаж баталгаажуулна.</span></div>
+    {% else %}
+      <form method="post" action="{% url 'market:link_report' order.pay_token %}" class="space-y-3">{% csrf_token %}
+        <input name="note" maxlength="100" placeholder="Шилжүүлсэн банк, цаг (заавал биш)" aria-label="Тэмдэглэл" class="fld">
+        <button class="press flex w-full items-center justify-center gap-2 rounded-full bg-mk px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-mk/25 hover:bg-mk-hover">{% icon 'check' 16 %} Би шилжүүлсэн</button>
+      </form>
+    {% endif %}
+    <p class="text-[11px] text-slate-400">{{ hours }} цагийн дотор шилжүүлээгүй бол захиалга цуцлагдаж бараа нөөцөд буцна.</p>
+  </section>
+  {% elif order.payment_method == 'cod' and order.payment_status == 'cod' %}
+  <p class="flex items-start gap-2 rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-800 dark:bg-sky-500/10 dark:text-sky-300">{% icon 'banknote' 16 'mt-0.5 shrink-0' %}<span>Бараагаа хүлээн авахдаа хүргэгчид {{ order.total_amount|money }}-ийг бэлнээр төлнө.</span></p>
+  {% endif %}
+
+  {% for sub in subs %}
+  <section class="mk-card space-y-4 rounded-2xl p-5">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-3">
+        {% if sub.store.logo %}{% include 'market/partials/store_logo.html' with store=sub.store cls='h-10 w-10 rounded-xl' %}{% else %}<span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mk to-sky-400 text-base font-bold text-white">{{ sub.store.name|initial }}</span>{% endif %}
+        <div class="min-w-0"><h2 class="truncate text-sm font-bold">{{ sub.store.name }}</h2><p class="text-[11px] text-slate-500 dark:text-slate-400">{{ sub.get_status_display }}</p></div>
+      </div>
+      {% if sub.store.phone %}<a href="tel:{{ sub.store.phone }}" class="press inline-flex items-center gap-1.5 rounded-full border border-mk-line px-3 py-1.5 text-xs font-semibold hover:border-mk/40 hover:text-mk dark:border-slate-700">{% icon 'phone' 13 %} {{ sub.store.phone|phone }}</a>{% endif %}
+    </div>
+    {% if sub.status == 'cancelled' %}
+      <p class="flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-600 dark:bg-red-500/10 dark:text-red-400">{% icon 'circle-x' 15 %} Захиалга цуцлагдсан</p>
+    {% elif live %}
+      {% include 'market/partials/timeline.html' %}
+    {% endif %}
+    <ul class="space-y-1.5 border-t border-mk-line pt-3 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+      {% for i in sub.items.all %}<li class="flex justify-between gap-3"><span class="line-clamp-2 min-w-0">{{ i.name }} <span class="text-slate-400">× {{ i.quantity }}</span></span><span class="shrink-0 tabular-nums">{{ i.line_total|money }}</span></li>{% endfor %}
+      <li class="flex justify-between gap-3 text-slate-400"><span>Хүргэлт</span><span class="tabular-nums">{% if sub.delivery_fee %}{{ sub.delivery_fee|money }}{% else %}Үнэгүй{% endif %}</span></li>
+      <li class="flex justify-between gap-3 pt-1 font-bold"><span>Дүн</span><span class="tabular-nums">{{ sub.amount_due|money }}</span></li>
+    </ul>
+    {% if sub.status == 'shipped' and order.payment_method != 'cod' %}
+    <form method="post" action="{% url 'market:link_received' order.pay_token sub.pk %}">{% csrf_token %}
+      <button class="press w-full rounded-full bg-mk px-4 py-3 text-sm font-semibold text-white hover:bg-mk-hover">Хүлээн авлаа</button>
+      <p class="mt-1.5 text-center text-[11px] text-slate-400">Бараагаа авсны дараа дарна. Энэ үед дэлгүүрт мөнгө олгогдоно.</p></form>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <div class="flex flex-wrap gap-2">
+    {% if extras and live %}<a href="{% url 'market:link_receipt' order.pay_token %}" class="press inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">{% icon 'receipt' 14 %} Баримт харах</a>{% endif %}
+  </div>
+  {% if can_cancel %}
+  <form method="post" action="{% url 'market:link_cancel' order.pay_token %}" data-confirm="Захиалгыг цуцлах уу?">{% csrf_token %}<button class="press w-full rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:border-red-300 hover:text-red-500 dark:border-slate-700 dark:text-slate-300">Захиалгыг цуцлах</button></form>
+  {% endif %}
+  <p class="text-center text-[11px] text-slate-400">Энэ холбоос зөвхөн танд зориулагдсан, бусдад бүү дамжуулаарай.</p>
+</div>
+{% endblock %}

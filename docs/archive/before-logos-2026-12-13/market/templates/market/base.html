@@ -1,0 +1,112 @@
+{% extends 'market/skeleton.html' %}
+{% load static market_extras %}
+{% block body %}
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+  {% block site_header %}
+  {% if extras %}<div class="bg-slate-900 py-2 text-[12px] font-medium text-white dark:bg-black">
+    <div class="mx-auto flex max-w-7xl items-center justify-center gap-x-8 gap-y-1 px-4 sm:justify-between sm:px-6 lg:px-8">
+      <span class="flex items-center gap-1.5">{% icon 'package' 13 'shrink-0' %} Олон дэлгүүрийн бараа нэг сагсанд</span>
+      <span class="hidden items-center gap-1.5 md:flex">{% icon 'shield-check' 13 'shrink-0' %} Хүлээн авсны дараа л борлуулагчид мөнгө очно</span>
+      <span class="hidden items-center gap-1.5 md:flex">{% icon 'truck' 13 'shrink-0' %} Дэлгүүр бүр өөрөө хүргэнэ</span>
+      <a href="{% url 'market:seller' %}" class="hidden font-semibold text-white/90 hover:text-white sm:block">Дэлгүүр нээх</a>
+    </div>
+  </div>{% endif %}
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md dark:bg-slate-950/90">
+    <div class="border-b border-mk-line dark:border-slate-800">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6 lg:gap-8 lg:px-8">
+        <a href="{% url 'market:home' %}" class="brand-link flex shrink-0 items-center"><span class="leading-tight">{% include 'market/partials/brand.html' with size='text-xs' %}</span></a>
+
+        <div id="search-panel" class="absolute inset-x-0 top-full hidden border-b border-mk-line bg-white px-4 py-3 md:static md:block md:max-w-2xl md:flex-1 md:border-0 md:bg-transparent md:p-0 dark:border-slate-800 dark:bg-slate-950">
+          <form action="{% url 'market:catalog' %}" method="get" role="search" class="relative flex min-w-0 items-center rounded-full border border-mk-line bg-white transition-shadow focus-within:border-mk focus-within:ring-4 focus-within:ring-mk/15 dark:border-slate-700 dark:bg-slate-900">
+            <input id="q" name="q" value="{{ request.GET.q }}" aria-label="Бараа эсвэл дэлгүүр хайх" autocomplete="off" placeholder="Бараа эсвэл дэлгүүр хайх" class="no-ring min-w-0 flex-1 bg-transparent px-5 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 dark:text-slate-100">
+            <button type="submit" aria-label="Хайх" class="press m-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mk text-white transition-colors hover:bg-mk-hover">{% icon 'search' 16 %}</button>
+            <ul id="hints" data-url="{% url 'market:suggest' %}" role="listbox" hidden class="absolute top-full right-0 left-0 z-40 mt-1.5 overflow-hidden rounded-2xl border border-mk-line bg-white py-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900"></ul>
+          </form>
+        </div>
+
+        <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          <button type="button" id="search-toggle" aria-expanded="false" aria-label="Хайлт нээх" class="press rounded-full p-2.5 text-slate-700 transition-colors hover:bg-slate-100 hover:text-mk md:hidden dark:text-slate-200 dark:hover:bg-slate-800">{% icon 'search' 20 %}</button>
+          {% if user.is_authenticated %}
+          <details class="relative" data-menu>
+            <summary class="press hdr-act cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="Миний цэс">
+              <span class="flex h-[21px] w-[21px] items-center justify-center rounded-full bg-mk text-[10px] font-bold text-white">{% if me_customer %}{{ me_customer.full_name|initial }}{% elif me_seller %}{{ me_seller.name|initial }}{% else %}{{ user.username|initial }}{% endif %}</span>
+              <span class="hdr-label max-w-20 truncate">{% if me_customer %}{{ me_customer.full_name }}{% elif me_seller %}{{ me_seller.name }}{% else %}Админ{% endif %}</span>
+            </summary>
+            <div class="absolute right-0 z-40 mt-2 w-56 overflow-hidden rounded-2xl border border-mk-line bg-white py-1.5 text-sm shadow-xl dark:border-slate-700 dark:bg-slate-900">
+              <p class="truncate border-b border-mk-line px-4 pt-1.5 pb-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{% if me_customer %}Худалдан авагч{% elif me_seller %}Борлуулагч{% else %}Платформын админ{% endif %}</p>
+              {% if me_customer %}
+              <a href="{% url 'market:orders' %}" class="menu-row">{% icon 'package' 16 %} Миний захиалгууд</a>
+              <a href="{% url 'market:profile' %}" class="menu-row">{% icon 'user' 16 %} Профайл</a>
+              {% if extras %}<a href="{% url 'market:catalog' %}?fav=1" class="menu-row">{% icon 'heart' 16 %} Хадгалсан бараа</a>{% endif %}
+              {% elif me_seller %}
+              <a href="{% url 'market:seller' %}" class="menu-row">{% icon 'store' 16 %} Миний дэлгүүр</a>
+              {% elif user.is_staff %}
+              <a href="{% url 'market:manage' %}" class="menu-row">{% icon 'shield-check' 16 %} Админы самбар</a>
+              {% endif %}
+              <form action="{% url 'market:logout' %}" method="post" class="mt-1 border-t border-mk-line pt-1 dark:border-slate-800">{% csrf_token %}<button type="submit" class="menu-row w-full text-red-600 dark:text-red-400">{% icon 'log-out' 16 %} Гарах</button></form>
+            </div>
+          </details>
+          {% else %}<a href="{% url 'market:login' %}" aria-label="Нэвтрэх" class="press hdr-act">{% icon 'user' 21 %}<span class="hdr-label">Нэвтрэх</span></a>{% endif %}
+          {% if extras %}<a href="{% url 'market:catalog' %}?fav=1" aria-label="Дуртай бараа" class="press hdr-act hidden sm:flex">{% icon 'heart' 21 %}<span class="hdr-label">Дуртай</span></a>{% endif %}
+          <a href="{% url 'market:cart' %}" aria-label="Сагс нээх{% if cart_count %}: {{ cart_count }} бараа{% endif %}" class="press hdr-act">
+            <span class="relative inline-flex">{% icon 'shopping-bag' 21 %}{% if cart_count %}<span data-cart-count class="absolute -top-1.5 -right-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] leading-none font-bold text-white shadow-sm ring-2 ring-white dark:ring-slate-950">{{ cart_count }}</span>{% endif %}</span>
+            <span class="hdr-label">Сагс</span>
+          </a>
+          {% if extras %}<button type="button" id="theme-toggle" aria-label="Харагдац солих" class="ml-1 hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900 xl:block dark:hover:bg-slate-800 dark:hover:text-slate-100"><span class="dark:hidden">{% icon 'moon' 16 %}</span><span class="hidden dark:inline">{% icon 'sun' 16 %}</span></button>{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <nav aria-label="Үндсэн цэс" class="hidden bg-mk text-white lg:block dark:bg-blue-700">
+      <div class="mx-auto flex max-w-7xl items-center gap-1 px-4 sm:px-6 lg:px-8">
+        {% include 'market/partials/category_menu.html' %}
+        <a href="{% url 'market:home' %}" class="band-link {% if nav == 'home' %}band-on{% endif %}">Нүүр</a>
+        <a href="{% url 'market:catalog' %}" class="band-link {% if nav == 'catalog' and request.GET.sort != 'new' %}band-on{% endif %}">Бүх бараа</a>
+        <a href="{% url 'market:catalog' %}?sort=new" class="band-link {% if nav == 'catalog' and request.GET.sort == 'new' %}band-on{% endif %}">Шинэ бараа</a>
+        {% if extras %}<a href="{% url 'market:best' %}" class="band-link {% if nav == 'best' %}band-on{% endif %}">Эрэлттэй</a><a href="{% url 'market:stores' %}" class="band-link {% if nav == 'stores' %}band-on{% endif %}">Дэлгүүрүүд</a>{% endif %}
+        {% if not me_seller %}{# a pill like "Ангилал" on the left, so the right end of the band reads as a button of its own #}<a href="{% url 'market:seller_register' %}" class="my-1.5 ml-auto flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-bold whitespace-nowrap text-white ring-1 ring-white/30 transition-colors hover:bg-white hover:text-mk">{% icon 'store' 16 %} Дэлгүүр нээх</a>{% endif %}
+      </div>
+    </nav>
+  </header>
+  {% endblock %}
+
+  <main class="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 py-5 pb-24 sm:px-6 md:pb-12 lg:px-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block site_footer %}
+  <footer class="border-t border-mk-line bg-white pb-20 text-sm text-slate-600 md:pb-0 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+    {% block footer_top %}{% endblock %}
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-6 sm:px-6 lg:px-8">
+      <a href="{% url 'market:home' %}" class="brand-link inline-block leading-tight">{% include 'market/partials/brand.html' with size='text-base' %}</a>
+      <nav aria-label="Хөлийн цэс" class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a href="{% url 'market:catalog' %}" class="hover:text-mk">Бүх бараа</a>
+        {% if me_customer %}<a href="{% url 'market:orders' %}" class="hover:text-mk">Миний захиалга</a>{% endif %}
+        <a href="{% url 'market:seller_register' %}" class="hover:text-mk">Дэлгүүр нээх</a>
+      </nav>
+    </div>
+  </footer>
+  {% endblock %}
+
+  {% block site_nav %}
+  <nav aria-label="Focus" class="fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center justify-between rounded-full border border-mk-line bg-white/95 p-1.5 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.25)] backdrop-blur-xl md:hidden dark:border-slate-800 dark:bg-slate-900/95">
+    {% if nav == 'home' %}<a href="{% url 'market:home' %}" aria-current="page" class="relative flex h-11 items-center gap-1.5 rounded-full bg-mk px-4 text-xs font-bold text-white">{% icon 'house' 19 %}<span>Нүүр</span></a>
+    {% else %}<a href="{% url 'market:home' %}" title="Нүүр" class="relative flex h-11 w-11 items-center justify-center rounded-full text-slate-500 dark:text-slate-400">{% icon 'house' 21 %}<span class="sr-only">Нүүр</span></a>{% endif %}
+    {% if nav == 'categories' or nav == 'catalog' or nav == 'best' or nav == 'stores' %}<a href="{% url 'market:categories' %}" aria-current="page" class="relative flex h-11 items-center gap-1.5 rounded-full bg-mk px-4 text-xs font-bold text-white">{% icon 'layers' 19 %}<span>Ангилал</span></a>
+    {% else %}<a href="{% url 'market:categories' %}" title="Ангилал" class="relative flex h-11 w-11 items-center justify-center rounded-full text-slate-500 dark:text-slate-400">{% icon 'layers' 21 %}<span class="sr-only">Ангилал</span></a>{% endif %}
+    {% if nav == 'cart' %}<a href="{% url 'market:cart' %}" aria-current="page" class="relative flex h-11 items-center gap-1.5 rounded-full bg-mk px-4 text-xs font-bold text-white">{% icon 'shopping-bag' 19 %}<span>Сагс</span>{% if cart_count %}<span class="absolute -top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white dark:ring-slate-900">{{ cart_count }}</span>{% endif %}</a>
+    {% else %}<a href="{% url 'market:cart' %}" title="Сагс" class="relative flex h-11 w-11 items-center justify-center rounded-full text-slate-500 dark:text-slate-400">{% icon 'shopping-bag' 21 %}<span class="sr-only">Сагс</span>{% if cart_count %}<span class="absolute -top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white dark:ring-slate-900">{{ cart_count }}</span>{% endif %}</a>{% endif %}
+    {% if me_customer %}
+    {% if nav == 'orders' %}<a href="{% url 'market:orders' %}" aria-current="page" class="relative flex h-11 items-center gap-1.5 rounded-full bg-mk px-4 text-xs font-bold text-white">{% icon 'package' 19 %}<span>Захиалга</span></a>
+    {% else %}<a href="{% url 'market:orders' %}" title="Захиалга" class="relative flex h-11 w-11 items-center justify-center rounded-full text-slate-500 dark:text-slate-400">{% icon 'package' 21 %}<span class="sr-only">Захиалга</span></a>{% endif %}
+    {% if nav == 'profile' %}<a href="{% url 'market:profile' %}" aria-current="page" class="relative flex h-11 items-center gap-1.5 rounded-full bg-mk px-4 text-xs font-bold text-white">{% icon 'user' 19 %}<span>Профайл</span></a>
+    {% else %}<a href="{% url 'market:profile' %}" title="Профайл" class="relative flex h-11 w-11 items-center justify-center rounded-full text-slate-500 dark:text-slate-400">{% icon 'user' 21 %}<span class="sr-only">Профайл</span></a>{% endif %}
+    {% else %}
+    {% if nav == 'login' %}<a href="{% url 'market:login' %}" aria-current="page" class="relative flex h-11 items-center gap-1.5 rounded-full bg-mk px-4 text-xs font-bold text-white">{% icon 'user' 19 %}<span>Нэвтрэх</span></a>
+    {% else %}<a href="{% url 'market:login' %}" title="Нэвтрэх" class="relative flex h-11 w-11 items-center justify-center rounded-full text-slate-500 dark:text-slate-400">{% icon 'user' 21 %}<span class="sr-only">Нэвтрэх</span></a>{% endif %}
+    {% endif %}
+  </nav>
+  {% endblock %}
+</div>
+{% endblock %}

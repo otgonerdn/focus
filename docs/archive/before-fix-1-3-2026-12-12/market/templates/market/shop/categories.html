@@ -1,0 +1,47 @@
+{% extends 'market/base.html' %}
+{% load static market_extras %}
+{% block title %}Ангилал{% endblock %}
+{% block content %}
+<div class="space-y-4">
+  <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Ангилал</h1>
+
+  {% if chosen %}
+  {# the layout of the AliExpress category page: narrow tabs on the left, the chosen category's sub-categories as round pictures on the right #}
+  <div class="grid grid-cols-[88px_minmax(0,1fr)] overflow-hidden rounded-3xl border border-mk-line bg-white sm:grid-cols-[230px_minmax(0,1fr)] dark:border-slate-800 dark:bg-slate-900">
+    <nav aria-label="Ангиллын жагсаалт" class="bg-slate-50 py-2 dark:bg-slate-950/60">
+      {% for c in cats %}
+      <a href="?c={{ c.slug }}" {% if c.slug == chosen.slug %}aria-current="page"{% endif %} class="cat-tile {% cycle 'cat-a' 'cat-b' 'cat-c' 'cat-d' 'cat-e' 'cat-f' %} relative flex flex-col items-center gap-1.5 px-2 py-3 text-center text-[11px] leading-tight transition-colors sm:flex-row sm:gap-3 sm:px-4 sm:text-left sm:text-sm {% if c.slug == chosen.slug %}bg-white font-bold text-slate-900 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-mk dark:bg-slate-900 dark:text-slate-100{% else %}font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100{% endif %}">
+        <span class="cat-bubble h-9 w-9 !rounded-xl" aria-hidden="true">{% icon c|cat_icon 17 %}</span>
+        <span class="min-w-0 sm:flex-1 sm:truncate">{{ c.name }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+
+    <section aria-labelledby="chosen" class="min-w-0 p-4 sm:p-7">
+      <header class="flex items-center justify-between gap-3">
+        <div class="min-w-0"><h2 id="chosen" class="truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl dark:text-slate-100">{{ chosen.name }}</h2><p class="text-xs text-slate-500 dark:text-slate-400">{{ chosen.count }} бараа</p></div>
+        <a href="{% url 'market:catalog' %}?category={{ chosen.slug }}" class="hidden shrink-0 items-center gap-0.5 text-sm font-bold text-mk hover:underline sm:inline-flex">Бүгдийг үзэх {% icon 'chevron-right' 15 %}</a>
+      </header>
+
+      <ul class="mt-6 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <li><a href="{% url 'market:catalog' %}?category={{ chosen.slug }}" class="group flex flex-col items-center gap-2 text-center">
+          <span class="cat-bubble cat-a h-16 w-16 !rounded-full transition-transform group-hover:-translate-y-0.5 sm:h-20 sm:w-20" aria-hidden="true">{% icon chosen|cat_icon 28 %}</span>
+          <span class="text-xs font-semibold text-slate-800 group-hover:text-mk sm:text-sm dark:text-slate-200">Бүгд</span>
+        </a></li>
+        {% for s in subs %}
+        <li><a href="{% url 'market:catalog' %}?category={{ s.slug }}" class="group flex flex-col items-center gap-2 text-center">
+          <span class="block h-16 w-16 overflow-hidden rounded-full bg-mk-tint ring-1 ring-mk-line transition-transform group-hover:-translate-y-0.5 sm:h-20 sm:w-20 dark:bg-slate-800 dark:ring-slate-700">{% if s.sample %}{% include 'market/partials/product_image.html' with p=s.sample %}{% else %}<span class="flex h-full w-full items-center justify-center text-mk/50">{% icon chosen|cat_icon 26 'stroke-[1.5]' %}</span>{% endif %}</span>
+          <span class="line-clamp-2 text-xs font-semibold text-slate-800 group-hover:text-mk sm:text-sm dark:text-slate-200">{{ s.name }}</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+  {% else %}
+    <div class="mk-card py-12 text-center">
+      {% icon 'layers' 28 'mx-auto mb-2 text-slate-300' %}
+      <p class="text-sm font-bold">Одоогоор ангилал алга</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

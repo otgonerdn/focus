@@ -1,0 +1,79 @@
+{% extends 'market/skeleton.html' %}
+{% load static market_extras %}
+{% block body %}
+<div class="flex min-h-screen bg-[#f4f7fc] text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  <!-- phone top bar -->
+  <div class="fixed top-0 right-0 left-0 z-40 flex items-center justify-between bg-white/90 px-4 py-3 shadow-sm backdrop-blur-xl md:hidden print:hidden dark:bg-slate-900/90">
+    {% include 'market/seller/_brand.html' with small=1 %}
+    <button type="button" data-menu-toggle aria-label="Цэс" class="rounded-full p-2">{% icon 'menu' 22 %}</button>
+  </div>
+
+  <aside id="seller-menu" class="fixed top-0 bottom-0 left-0 z-30 flex w-72 -translate-x-full flex-col bg-white pt-7 shadow-[0_0_40px_-18px_rgba(91,75,245,0.18)] max-md:transition-transform md:translate-x-0 print:hidden dark:bg-slate-900 dark:shadow-none">
+    <div class="mb-7 hidden px-7 md:block">{% include 'market/seller/_brand.html' %}</div>
+    <div class="mt-14 min-h-0 flex-1 overflow-y-auto px-5 md:mt-0">
+      <nav class="flex flex-col gap-1" aria-label="Борлуулагчийн төв">
+        {% for item in nav %}
+          {% if item.group %}<p class="px-3 pb-1 text-[10px] font-semibold tracking-wider text-slate-300 uppercase dark:text-slate-600 {% if not forloop.first %}mt-3{% endif %}">{{ item.group }}</p>{% endif %}
+          <a href="{{ item.href }}" {% if item.active %}aria-current="page" style="background:#2b7fff"{% endif %} class="group flex h-11 items-center justify-between rounded-2xl px-3 text-[15px] font-medium transition-all duration-150 {% if item.active %}text-white shadow-lg shadow-[#2b7fff]/30{% else %}text-slate-500 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800{% endif %}">
+            <span class="flex items-center gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-[10px] border {% if item.active %}border-white/60{% else %}border-slate-300 text-slate-400 group-hover:border-[#2b7fff] group-hover:text-[#2b7fff] dark:border-slate-600{% endif %}">{% icon item.icon 16 %}</span>
+              {{ item.label }}
+            </span>
+            {% if not item.active %}{% icon 'chevron-right' 16 'text-slate-300 transition-transform group-hover:translate-x-0.5 dark:text-slate-600' %}{% endif %}
+          </a>
+        {% endfor %}
+        <p class="mt-3 px-3 pb-1 text-[10px] font-semibold tracking-wider text-slate-300 uppercase dark:text-slate-600">Сайт</p>
+        <a href="{% url 'market:home' %}" class="group flex h-11 items-center justify-between rounded-2xl px-3 text-[15px] font-medium text-slate-500 transition-all hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800">
+          <span class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-300 text-slate-400 group-hover:border-[#2b7fff] group-hover:text-[#2b7fff] dark:border-slate-600">{% icon 'shopping-bag' 16 %}</span>Сайт руу буцах</span>
+          {% icon 'chevron-right' 16 'text-slate-300 transition-transform group-hover:translate-x-0.5 dark:text-slate-600' %}
+        </a>
+        {% if store.status == 'active' %}
+        <a href="{% url 'market:home' %}?store={{ store.slug }}" class="group flex h-11 items-center justify-between rounded-2xl px-3 text-[15px] font-medium text-slate-500 transition-all hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800">
+          <span class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] border border-slate-300 text-slate-400 group-hover:border-[#2b7fff] group-hover:text-[#2b7fff] dark:border-slate-600">{% icon 'badge-check' 16 %}</span>Дэлгүүрийн хуудас</span>
+          {% icon 'chevron-right' 16 'text-slate-300 dark:text-slate-600' %}
+        </a>{% endif %}
+      </nav>
+    </div>
+    <div class="mt-auto flex flex-col gap-3 p-5">
+      <a href="{% url 'market:seller_shop' %}" class="flex items-center gap-3 rounded-2xl px-1 py-1.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full bg-violet-100 text-lg font-semibold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">{{ store.name|initial }}</span>
+        <span class="min-w-0 flex-1 text-left"><span class="block truncate font-semibold text-slate-900 dark:text-slate-100">{{ store.name }}</span>
+          <span class="block truncate text-xs text-slate-400">{{ store.get_status_display }}</span></span>
+        {% icon 'chevron-down' 16 'text-slate-400' %}
+      </a>
+      <div class="flex items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+        {% if extras %}<button type="button" data-theme-toggle aria-label="Харагдац солих" class="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-slate-100"><span class="dark:hidden">{% icon 'moon' 16 %}</span><span class="hidden dark:inline">{% icon 'sun' 16 %}</span></button>{% endif %}
+        <form action="{% url 'market:logout' %}" method="post" class="ml-auto">{% csrf_token %}<button type="submit" aria-label="Гарах" title="Гарах" class="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-slate-100">{% icon 'log-out' 16 %}</button></form>
+      </div>
+    </div>
+  </aside>
+  <button type="button" id="seller-menu-backdrop" data-menu-toggle aria-label="Цэс хаах" class="fixed inset-0 z-20 hidden bg-black/40 md:hidden"></button>
+
+  <main class="relative min-h-screen min-w-0 flex-1 pt-14 pb-28 md:ml-72 md:pt-0 md:pb-0 print:ml-0 print:pt-0 print:pb-0">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-0 h-72 bg-gradient-to-b from-mk-peach/70 via-mk-tint/70 to-transparent print:hidden dark:hidden"></div>
+    <div class="relative mx-auto max-w-6xl space-y-5 px-4 py-6 md:px-8 md:py-7">
+      {% if store.status == 'pending' %}<div class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-sky-50 px-4 py-3 text-sm text-sky-800 print:hidden dark:bg-sky-500/10 dark:text-sky-300">{% icon 'clock-3' 16 'shrink-0' %}<span class="min-w-0 flex-1">Дэлгүүр админы баталгаа хүлээж байна. Баталгаажтал бараа сайтад харагдахгүй.</span></div>{% endif %}
+      {% if store.status == 'blocked' %}<div class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-800 print:hidden dark:bg-red-500/10 dark:text-red-300">{% icon 'shield-alert' 16 'shrink-0' %}<span class="min-w-0 flex-1">Дэлгүүрийг админ түр хаасан тул бараа сайтад харагдахгүй.</span></div>{% endif %}
+      {% block seller %}{% endblock %}
+    </div>
+  </main>
+
+  <nav aria-label="Цэс" class="fixed inset-x-3 bottom-[calc(0.6rem+env(safe-area-inset-bottom))] z-20 mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[28px] border border-mk-line bg-white/95 p-1.5 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.25)] backdrop-blur-xl md:hidden print:hidden dark:border-slate-800 dark:bg-slate-900/95">
+    {% for item in nav|slice:":4" %}
+    <a href="{{ item.href }}" {% if item.active %}aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-1 rounded-[22px] px-1 py-2 text-center text-[10px] leading-tight font-semibold transition-colors {% if item.active %}bg-mk text-white{% else %}text-slate-500 dark:text-slate-400{% endif %}">{% icon item.icon 21 %}{{ item.label }}</a>
+    {% endfor %}
+    <button type="button" data-menu-toggle class="flex flex-col items-center gap-1 py-2.5 text-[10px] font-semibold text-slate-400">{% icon 'ellipsis' 21 %}Цэс</button>
+  </nav>
+</div>
+<script>
+  (function () {
+    var menu = document.getElementById('seller-menu'), bd = document.getElementById('seller-menu-backdrop');
+    document.querySelectorAll('[data-menu-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = menu.classList.toggle('-translate-x-full') === false;
+        bd.classList.toggle('hidden', !open);
+      });
+    });
+  })();
+</script>
+{% endblock %}

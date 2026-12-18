@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@source "../market/templates";
+@source "../market/static/market/js";
+
+/* Class-based dark mode: toggled via .dark on <html> (same as the Next.js shop). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Same palette as the Next.js shop: the Focus logo's blue family. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-violet-50: #f3f8ff;
+  --color-violet-100: #e8f1ff;
+  --color-violet-200: #cfe2ff;
+  --color-violet-300: #8cc4ff;
+  --color-violet-400: #5aa2ff;
+  --color-violet-500: #3d8bff;
+  --color-violet-600: #2b7fff;
+  --color-violet-700: #1a66f0;
+  --color-violet-800: #0f4fd0;
+  --color-violet-900: #0b3da6;
+  --color-violet-950: #061a4d;
+  --color-mk: #2b7fff;
+  --color-mk-hover: #1a66f0;
+  --color-mk-soft: #e8f1ff;
+  --color-mk-tint: #f3f8ff;
+  --color-mk-bg: #f4f7fc;
+  --color-mk-line: #e2e9f5;
+  --color-mk-peach: #eef5ff;
+  --color-slate-950: #05060f;
+  --color-slate-900: #0b0d19;
+  --color-slate-800: #151a2c;
+}
+
+html { scroll-behavior: smooth; color-scheme: light; accent-color: var(--color-mk); }
+html.dark { color-scheme: dark; }
+/* the longhand: the shorthand "text-wrap" would also reset the wrap mode and undo .truncate / whitespace-nowrap */
+h1, h2, h3 { text-wrap-style: balance; }
+p { text-wrap-style: pretty; }
+/* Keyboard focus only: a mouse or touch click must not leave a frame around links and buttons. */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid #2b7fff; outline-offset: 2px; }
+/* A field inside a rounded bar (the search): the bar shows the focus, the square field itself must not. */
+.no-ring:focus, .no-ring:focus-visible { outline: none; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible), [tabindex]:focus:not(:focus-visible) { outline: none; }
+/* The logo is a picture-like link: it never gets a frame. */
+.brand-link, .brand-link:focus, .brand-link:focus-visible { outline: none !important; box-shadow: none; }
+::selection { background: rgb(24 24 27 / 0.15); }
+.dark ::selection { background: rgb(255 255 255 / 0.25); }
+button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+@layer utilities {
+  .card-hover { transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.08), 0 2px 8px -2px rgb(0 0 0 / 0.04); }
+  .press { transition: transform 120ms ease; }
+  .press:active { transform: scale(0.97); }
+}
+
+.card-soft { border: 1px solid #eef1f6; box-shadow: 0 2px 12px rgba(26, 38, 74, 0.04); }
+.dark .card-soft { box-shadow: none; border: 1px solid rgb(30 41 59); }
+
+/* Marketplace cards: white, hairline border, very soft shadow; lift and tint the border on hover. */
+.mk-card {
+  background: #fff;
+  border: 1px solid var(--color-mk-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.mk-card-hover:hover { border-color: #e0dbfd; transform: translateY(-3px); box-shadow: 0 16px 32px -6px rgba(94, 67, 243, 0.1); }
+.dark .mk-card { background: #0f172a; border-color: #1e293b; box-shadow: none; }
+.dark .mk-card-hover:hover { border-color: rgba(139, 124, 255, 0.5); box-shadow: 0 12px 28px -8px rgba(91, 75, 245, 0.25); }
+@media (prefers-reduced-motion: reduce) { .mk-card, .mk-card-hover:hover { transition: none; transform: none; } }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .toast-in { animation: none; } }
+
+/* Form fields: same look as FormField INPUT in the Next.js shop. */
+.fld { width: 100%; border-radius: 0.5rem; border: 1px solid rgb(226 232 240); background: rgb(248 250 252); padding: 0.5rem 0.75rem; font-size: 0.875rem; color: rgb(15 23 42); outline: none; }
+.fld::placeholder { color: rgb(148 163 184); }
+.fld:focus { border-color: #5aa2ff; background: #fff; box-shadow: 0 0 0 1px #5aa2ff; }
+.dark .fld { border-color: rgb(51 65 85); background: rgb(21 26 44 / 0.6); color: rgb(241 245 249); }
+.dark .fld:focus { border-color: #3d8bff; }
+.fld-err { border-color: rgb(248 113 113) !important; background: rgb(254 242 242 / 0.5) !important; }
+
+/* Django form rendering helpers */
+.errorlist { list-style: none; margin: 0.25rem 0 0; padding: 0; color: rgb(239 68 68); font-size: 11px; font-weight: 500; }
+
+/* The seller center uses the same Focus palette as the shop: one brand, two areas. */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+@keyframes grow-w { from { width: 0; } }
+.grow-w { animation: grow-w 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
+@media (prefers-reduced-motion: reduce) { .grow-w { animation: none; } }
+
+@layer components {
+/* header: icon over a short label, and the coloured category band */
+.hdr-act { display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 0.75rem; padding: 0.4rem 0.6rem; color: #334155; transition: color .15s, background-color .15s; }
+.hdr-act:hover { color: var(--color-mk); background: var(--color-mk-bg); }
+.hdr-label { display: none; font-size: 11px; font-weight: 600; line-height: 1.1; }
+@media (min-width: 1024px) { .hdr-label { display: block; } }
+.dark .hdr-act { color: #e2e8f0; } .dark .hdr-act:hover { background: rgb(30 41 59); }
+.band-link { padding: 0.75rem 0.9rem; font-size: 0.875rem; font-weight: 600; color: rgb(255 255 255 / 0.95); border-bottom: 2px solid transparent; transition: background-color .15s, border-color .15s; white-space: nowrap; }
+.band-link:hover { background: rgb(255 255 255 / 0.12); }
+.band-on { border-bottom-color: #fff; }
+.band-dim { font-weight: 500; color: rgb(255 255 255 / 0.8); }
+.menu-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 1rem; color: var(--color-slate-700); font-weight: 500; text-align: left; transition: background-color .15s, color .15s; }
+.menu-row:hover { background: var(--color-mk-tint, #eef4ff); color: var(--color-mk); }
+.dark .menu-row { color: var(--color-slate-200); }
+.dark .menu-row:hover { background: var(--color-slate-800); }
+.pg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; min-width: 2.5rem; height: 2.5rem; padding: 0 0.75rem; border-radius: 9999px; border: 1px solid var(--color-mk-line, #e2e8f0); background: #fff; color: var(--color-slate-700); font-weight: 600; font-variant-numeric: tabular-nums; transition: border-color .15s, color .15s, background-color .15s; }
+a.pg-btn:hover { border-color: var(--color-mk); color: var(--color-mk); }
+.pg-on { background: var(--color-mk); border-color: var(--color-mk); color: #fff; }
+.dark .pg-btn { background: var(--color-slate-900); border-color: var(--color-slate-700); color: var(--color-slate-200); }
+.dark .pg-on { background: var(--color-mk); border-color: var(--color-mk); color: #fff; }
+.fld-bad, .fld-bad:focus { border-color: var(--color-red-400) !important; box-shadow: 0 0 0 4px rgb(239 68 68 / 0.12) !important; }
+.hint-head { padding: 0.5rem 1rem 0.25rem; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-slate-400); }
+}
+
+/* category tones: a soft background, a strong colour, a ring */
+@layer components {
+  .cat-a { --cat-bg: #e8f1ff; --cat-fg: #1a66f0; --cat-ring: #cfe2ff; }
+  .dark .cat-a { --cat-bg: rgb(43 127 255 / .16); --cat-fg: rgb(43 127 255); --cat-ring: rgb(43 127 255 / .35); }
+  .cat-b { --cat-bg: #e4f7ee; --cat-fg: #0b8a5c; --cat-ring: #bfe9d6; }
+  .dark .cat-b { --cat-bg: rgb(16 185 129 / .16); --cat-fg: rgb(16 185 129); --cat-ring: rgb(16 185 129 / .35); }
+  .cat-c { --cat-bg: #fff3d9; --cat-fg: #b87400; --cat-ring: #fbe0a6; }
+  .dark .cat-c { --cat-bg: rgb(245 158 11 / .16); --cat-fg: rgb(245 158 11); --cat-ring: rgb(245 158 11 / .35); }
+  .cat-d { --cat-bg: #ffe8ee; --cat-fg: #d63a63; --cat-ring: #fbc4d2; }
+  .dark .cat-d { --cat-bg: rgb(244 63 94 / .16); --cat-fg: rgb(244 63 94); --cat-ring: rgb(244 63 94 / .35); }
+  .cat-e { --cat-bg: #eee9ff; --cat-fg: #6340e6; --cat-ring: #d8cdfb; }
+  .dark .cat-e { --cat-bg: rgb(124 92 255 / .16); --cat-fg: rgb(124 92 255); --cat-ring: rgb(124 92 255 / .35); }
+  .cat-f { --cat-bg: #e1f5fa; --cat-fg: #0b819b; --cat-ring: #b6e4ef; }
+  .dark .cat-f { --cat-bg: rgb(6 182 212 / .16); --cat-fg: rgb(6 182 212); --cat-ring: rgb(6 182 212 / .35); }
+  .cat-bubble { display: flex; align-items: center; justify-content: center; flex: none; background: var(--cat-bg); color: var(--cat-fg); border-radius: 1.1rem; line-height: 1; transition: transform .2s ease; }
+  .cat-tile:hover .cat-bubble, .cat-card:hover .cat-bubble { transform: scale(1.08) rotate(-3deg); }
+  .cat-tile, .cat-card { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+  .cat-tile:hover, .cat-card:hover { border-color: var(--cat-ring); box-shadow: 0 14px 30px -14px var(--cat-fg); transform: translateY(-2px); }
+  .cat-chip { border: 1px solid var(--color-mk-line); background: #fff; color: #475569; transition: background-color .15s, color .15s, border-color .15s; }
+  .cat-chip:hover { background: var(--cat-bg); color: var(--cat-fg); border-color: var(--cat-ring); }
+  .dark .cat-chip { background: transparent; border-color: rgb(51 65 85); color: #cbd5e1; }
+}
+
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main { animation: page-in .35s ease both; }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } * { scroll-behavior: auto !important; } }
+
+/* Dark mode: grey captions in slate-500 reach only 3.75:1 on the dark cards (WCAG AA asks 4.5:1 for small text);
+   slate-400 reaches about 6.9:1. Only the text colour is lifted, backgrounds keep their shade. */
+.dark .text-slate-500 { color: var(--color-slate-400); }

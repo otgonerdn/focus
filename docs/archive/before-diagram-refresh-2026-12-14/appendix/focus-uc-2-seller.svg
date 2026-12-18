@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1560" width="1700" height="1560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#475569" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#fff" stroke="#334155" stroke-width="1.6"/></marker></defs>
+<rect width="1700" height="1560" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#0f172a">Диаграм 2 · Борлуулагчийн use case</text><text x="40" y="82" font-size="15" fill="#64748b">Борлуулагчийн төв: дэлгүүр, бараа, захиалга, чат захиалга, тооцоо, санхүү, төлөвлөгөө · оролцогч: Борлуулагч</text>
+<rect x="330" y="135" width="1330" height="1250" rx="22" fill="#fcfdff" stroke="#94a3b8" stroke-width="2"/>
+<text x="354" y="169" font-size="17" font-weight="700" fill="#475569">Focus — борлуулагчийн төв</text>
+<ellipse cx="600" cy="235" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="323" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="411" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="587" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="763" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="851" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="939" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="1115" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="1203" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="600" cy="1291" rx="205" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1130" cy="411" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1130" cy="499" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1130" cy="675" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1130" cy="763" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<ellipse cx="1130" cy="1027" rx="175" ry="31" fill="#fff" stroke="#1d4ed8" stroke-width="1.9"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="235.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="323.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="411.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="587.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="763.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="851.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="939.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="1115.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="1203.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="160.0" y1="749.0" x2="395.0" y2="1291.0" stroke="#475569" stroke-width="1.7"/>
+<line x1="955.0" y1="411.0" x2="805.0" y2="411.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="816.0,405.0 805.0,411.0 816.0,417.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1002.3" y1="520.2" x2="738.0" y2="564.1" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="747.9,556.4 738.0,564.1 749.9,568.2" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1002.3" y1="653.8" x2="738.0" y2="609.9" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="749.9,605.8 738.0,609.9 747.9,617.6" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="805.0" y1="763.0" x2="955.0" y2="763.0" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="944.0,769.0 955.0,763.0 944.0,757.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1002.3" y1="1005.8" x2="738.0" y2="961.9" stroke="#475569" stroke-width="1.6" stroke-dasharray="7 5"/><polyline points="749.9,957.8 738.0,961.9 747.9,969.6" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="330" y="1410" width="1040" height="102" rx="14" fill="#fff" stroke="#e2e8f0"/>
+<text x="600" y="240" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S1. Дэлгүүр нээх, бүртгүүлэх</text>
+<text x="600" y="320" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S2. Дэлгүүр тохируулах (бүс, үнэ,</text>
+<text x="600" y="336" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">ТТД/НӨАТ)</text>
+<text x="600" y="408" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S3. Бараа нэмэх, засах, хасах, нөөц</text>
+<text x="600" y="424" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">нэмэх</text>
+<text x="600" y="584" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S4. Захиалга боловсруулах (баглах →</text>
+<text x="600" y="600" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">хүргэх)</text>
+<text x="600" y="768" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S5. Чатаар ирсэн захиалгыг бүртгэх</text>
+<text x="600" y="856" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S6. Тооцоо харах</text>
+<text x="600" y="944" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S7. Орлого, зарлага бүртгэх</text>
+<text x="600" y="1120" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S8. Цэвэр ашиг, сар/жилийн тайлан харах</text>
+<text x="600" y="1208" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S9. Ажлын төлөвлөгөө хөтлөх, архивлах</text>
+<text x="600" y="1296" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S10. Самбар, итгэлцлийн оноо харах</text>
+<text x="1130" y="416" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S11. Нөөц дуусах таамаг харах</text>
+<text x="1130" y="496" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S12. Бэлнээр авсан мөнгийг</text>
+<text x="1130" y="512" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">баталгаажуулах</text>
+<text x="1130" y="672" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S13. Хүргэлтийн хуудас, баримт</text>
+<text x="1130" y="688" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">хэвлэх</text>
+<text x="1130" y="760" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S14. Төлбөрийн холбоос үүсгэж</text>
+<text x="1130" y="776" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">илгээх</text>
+<text x="1130" y="1032" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">S15. Сарын төсөв тохируулах</text>
+<circle cx="130" cy="717" r="14" fill="#fff" stroke="#4338ca" stroke-width="2.2"/>
+<path d="M130 731 V777 M100 749 H160 M130 777 L106 815 M130 777 L154 815" stroke="#4338ca" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<text x="130" y="839" text-anchor="middle" font-size="15" font-weight="700" fill="#4338ca">Борлуулагч</text>
+<text x="130" y="857" text-anchor="middle" font-size="12" fill="#64748b">дэлгүүрийн эзэн</text>
+<rect x="846" y="392" width="68" height="16" fill="#fcfdff"/><text x="880" y="404" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<rect x="836" y="523" width="68" height="16" fill="#fcfdff"/><text x="870" y="535" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<rect x="836" y="613" width="68" height="16" fill="#fcfdff"/><text x="870" y="625" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<rect x="846" y="744" width="68" height="16" fill="#fcfdff"/><text x="880" y="756" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«include»</text>
+<rect x="836" y="965" width="68" height="16" fill="#fcfdff"/><text x="870" y="977" text-anchor="middle" font-size="11.5" font-style="italic" fill="#475569">«extend»</text>
+<text x="350" y="1438" font-size="14" font-weight="700" fill="#0f172a">Тэмдэглэгээ</text>
+<ellipse cx="376" cy="1468" rx="26" ry="13" fill="#fff" stroke="#1d4ed8" stroke-width="1.8"/><text x="412" y="1473" font-size="13" fill="#334155">Use case</text>
+<line x1="540.0" y1="1468.0" x2="590.0" y2="1468.0" stroke="#475569" stroke-width="1.7"/><text x="600" y="1473" font-size="13" fill="#334155">Холбоо</text>
+<line x1="700.0" y1="1468.0" x2="750.0" y2="1468.0" stroke="#475569" stroke-width="1.7" stroke-dasharray="7 5"/><polyline points="739.0,1474.0 750.0,1468.0 739.0,1462.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><text x="760" y="1473" font-size="13" fill="#334155">«include» заавал · «extend» нэмэлт</text>
+<line x1="1030.0" y1="1468.0" x2="1064.0" y2="1468.0" stroke="#334155" stroke-width="1.7"/><polygon points="1080.0,1468.0 1064.0,1476.0 1064.0,1460.0" fill="#fff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><text x="1090" y="1473" font-size="13" fill="#334155">Төрөлжилт (өвлөх)</text>
+<text x="350" y="1506" font-size="12" fill="#64748b">Дэлгүүр админы баталгаажуулалт хүртэл бараа зах дээр харагдахгүй. Дансаар төлсөн захиалгын мөнгө худалдан авагч хүлээн авсны дараа «Тооцоо»-д бэлэн болно.</text>
+</svg>

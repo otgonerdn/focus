@@ -1,0 +1,29 @@
+{% extends 'market/base.html' %}
+{% load market_extras %}
+{% block title %}Миний профайл{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-2xl space-y-4">
+  <div class="mk-card flex items-center gap-4 p-5">
+    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-mk-soft text-mk dark:bg-violet-500/15 dark:text-violet-300">{% icon 'user' 24 %}</span>
+    <div class="min-w-0 flex-1"><h1 class="truncate text-lg font-bold">{{ me_customer.full_name }}</h1><p class="text-xs text-slate-400">{{ me_customer.phone }}</p></div>
+    <form action="{% url 'market:logout' %}" method="post">{% csrf_token %}<button class="press flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:text-slate-300">{% icon 'log-out' 14 %} Гарах</button></form>
+  </div>
+
+  <div class="grid {% if extras %}grid-cols-2{% else %}grid-cols-1{% endif %} gap-3">
+    <a href="{% url 'market:orders' %}" class="mk-card mk-card-hover flex flex-col items-center gap-2 p-4 text-center text-xs font-semibold"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-mk-soft text-mk dark:bg-violet-500/15 dark:text-violet-300">{% icon 'truck' 18 %}</span>Миний захиалга</a>
+    {% if extras %}<a href="{% url 'market:catalog' %}?fav=1" class="mk-card mk-card-hover flex flex-col items-center gap-2 p-4 text-center text-xs font-semibold"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-mk-soft text-mk dark:bg-violet-500/15 dark:text-violet-300">{% icon 'heart' 18 %}</span>Дуртай бараа</a>{% endif %}
+  </div>
+
+  <form method="post" class="mk-card space-y-4 p-5">{% csrf_token %}
+    <div><h2 class="text-sm font-bold">Миний профайл</h2><p class="text-xs text-slate-400">Нэр, хаяг хадгалбал дараагийн захиалгад автоматаар бөглөгдөнө</p></div>
+    {% include 'market/partials/field.html' with f=form.full_name %}
+    <label class="flex flex-col gap-1"><span class="text-xs font-medium text-slate-600 dark:text-slate-300">Утасны дугаар</span><input class="fld opacity-60" value="{{ me_customer.phone }}" readonly></label>
+    <p class="pt-1 text-xs font-semibold text-slate-500">Хүргэлтийн хаяг</p>
+    <div class="grid grid-cols-2 gap-3">
+      {% include 'market/partials/field.html' with f=form.city %}{% include 'market/partials/field.html' with f=form.district %}
+      {% include 'market/partials/field.html' with f=form.khoroo %}{% include 'market/partials/field.html' with f=form.building %}
+    </div>
+    <button class="press rounded-full bg-mk px-6 py-2.5 text-sm font-bold text-white hover:bg-mk-hover">Хадгалах</button>
+  </form>
+</div>
+{% endblock %}

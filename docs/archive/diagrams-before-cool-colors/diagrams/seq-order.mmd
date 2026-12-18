@@ -1,0 +1,43 @@
+---
+title: "UC3 · Сагс, UC4 · Бараа захиалах (UC4a Хаяг, UC4b Төлбөр) — Sequence диаграм (Хэрэглэгч)"
+---
+sequenceDiagram
+    autonumber
+    actor C as Хэрэглэгч
+    participant B as Хөтөч
+    participant V as Controller (views_shop)
+    participant S as Service
+    participant D as ER: ORDER, SUB_ORDER, ORDER_ITEM, PAYMENT, DELIVERY, PRODUCT
+
+    Note over C,D: UC3 · Сагсанд бараа нэмж, хасах<br/>Class: Customer.addToCart() · ER: CART, CART_ITEM
+    C->>B: Сагсанд нэмэх
+    B->>V: POST /cart/add/id/
+    V->>S: CartService.add
+    S->>D: CART, CART_ITEM шинэчлэх
+    V-->>B: Сагс
+
+    Note over C,D: UC4 · Бараа захиалах<br/>Class: Customer.placeOrder() · ER: ORDER, SUB_ORDER, ORDER_ITEM, PAYMENT, DELIVERY
+    C->>B: Захиалах
+    B->>V: GET /checkout/
+    V->>S: cart.groups(), payment_options()
+    V-->>B: Хаяг, төлбөр сонгох маягт
+
+    C->>B: UC4a Хаяг оруулах, UC4b Төлбөр сонгох
+    B->>V: POST /checkout/
+    V->>S: place_order(customer, wanted, phone, address, payment_method)
+    S->>D: PRODUCT мөрийг түгжиж үлдэгдэл шалгах
+    alt Үлдэгдэл хүрэлцэхгүй
+        S-->>V: ServiceError
+        V-->>B: Алдаа харуулна
+    else Хүрэлцэнэ
+        S->>D: ORDER үүсгэх
+        S->>D: Дэлгүүр бүрт SUB_ORDER, ORDER_ITEM, DELIVERY үүсгэж үлдэгдэл хасах
+        S->>D: PAYMENT үүсгэх
+        S-->>V: Order
+        V->>D: CUSTOMER хаягийг хадгалах, сагсыг цэвэрлэх
+        alt Хүргэлтээр бэлнээр
+            V-->>B: Захиалгын дэлгэрэнгүй рүү шилжүүлнэ
+        else Дансаар шилжүүлэх
+            V-->>B: Төлбөрийн хуудас руу шилжүүлнэ
+        end
+    end

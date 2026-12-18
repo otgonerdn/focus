@@ -1,0 +1,43 @@
+---
+title: "UC1 · Бараа хайж үзэх, UC2 · Бүртгүүлэх — Sequence диаграм (Зочин)"
+---
+sequenceDiagram
+    autonumber
+    actor G as Зочин
+    participant B as Хөтөч
+    participant V as Controller (views_shop, views_account)
+    participant S as Service
+    participant D as ER: PRODUCT, CATEGORY, STORE, CUSTOMER
+
+    rect rgb(235, 245, 255)
+    Note over G,D: UC1 · Бараа хайж үзэх<br/>Class: Guest.browseProducts() · ER: PRODUCT, CATEGORY, STORE, REVIEW
+    G->>B: Нүүр хуудас нээх
+    B->>V: GET /
+    V->>D: Идэвхтэй дэлгүүрийн бараа, ангилал унших
+    D-->>V: Жагсаалт
+    V-->>B: home.html
+    G->>B: Хайх, ангилал, үнэ, дэлгүүрээр шүүх
+    B->>V: GET /products/?q=...
+    V->>D: Шүүж унших
+    V-->>B: Барааны жагсаалт
+    G->>B: Бараа сонгох
+    B->>V: GET /p/id/
+    V->>D: PRODUCT, REVIEW унших
+    V-->>B: Барааны дэлгэрэнгүй
+    end
+
+    rect rgb(240, 255, 240)
+    Note over G,D: UC2 · Бүртгүүлэх<br/>Class: Guest.register() · ER: CUSTOMER, CART
+    G->>B: Нэр, утас, нууц үг оруулах
+    B->>V: POST /register/
+    V->>S: register_customer(phone, full_name, password)
+    S->>D: Утас давхцахгүй эсэхийг шалгах
+    alt Утас бүртгэлтэй эсвэл буруу
+        S-->>V: ServiceError
+        V-->>B: Алдаа харуулна
+    else Зөв
+        S->>D: User, CUSTOMER үүсгэх
+        S-->>V: Customer
+        V-->>B: Нэвтрүүлж нүүр рүү шилжүүлнэ
+    end
+    end

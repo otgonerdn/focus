@@ -1,0 +1,51 @@
+---
+title: "Control ба Entity · Admin (UC11, UC12, UC13)"
+config:
+  layout: elk
+---
+classDiagram
+    direction TB
+    class StoreApprovalController["MOCK14 · UC11 · StoreApprovalController"] {
+        <<Control>>
+        -currentAdmin : Admin
+        -pendingStores : Store[*]
+        +listStores(status) Store[*]
+        +approveStore(store)
+        +closeStore(store)
+    }
+    class CategoryController["MOCK15 · UC12 · CategoryController"] {
+        <<Control>>
+        -currentAdmin : Admin
+        -categories : Category[*]
+        +listCategories() Category[*]
+        +saveCategory(name, parent, sort) Category
+    }
+    class StatisticsController["MOCK14 · UC13 · StatisticsController"] {
+        <<Control>>
+        -currentAdmin : Admin
+        +showDashboard()
+        +platformTotals()
+        +salesByDay()
+        +salesByCategory()
+        +salesByStore()
+    }
+    class Admin { <<Entity>> }
+    class Store { <<Entity>> }
+    class Category { <<Entity>> }
+    class Order { <<Entity>> }
+    class SubOrder { <<Entity>> }
+    class OrderItem { <<Entity>> }
+    StoreApprovalController o-- "1" Admin : current user
+    StoreApprovalController o-- "0..*" Store : approves, closes
+    CategoryController o-- "1" Admin : current user
+    CategoryController o-- "0..*" Category : adds, edits
+    StatisticsController o-- "1" Admin : current user
+    StatisticsController o-- "0..*" Order : reads paid
+    StatisticsController o-- "0..*" SubOrder : reads
+    StatisticsController o-- "0..*" OrderItem : reads
+    StatisticsController o-- "0..*" Store : groups by
+    StatisticsController o-- "0..*" Category : groups by
+    classDef ctrl fill:#EDE9FE,stroke:#8B5CF6,color:#0F172A
+    classDef ent fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    cssClass "StoreApprovalController,CategoryController,StatisticsController" ctrl
+    cssClass "Admin,Store,Category,Order,SubOrder,OrderItem" ent

@@ -1,0 +1,65 @@
+{% extends 'market/base.html' %}
+{% load market_extras %}
+{% block title %}Төлбөр{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  {% include 'market/partials/stepper.html' with at=1 steps=steps %}
+  <div class="mx-auto grid max-w-4xl grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <div class="space-y-4">
+      {% if order.payment_status == 'pending' and order.payment_method == 'transfer' %}
+        <div><h1 class="text-xl font-semibold tracking-tight">Дансаар шилжүүлэх</h1><p class="mt-0.5 text-xs text-slate-400">Захиалгын дугаар {{ order.order_number }}</p></div>
+        <div class="mk-card space-y-3 rounded-2xl bg-white p-5 dark:bg-slate-900">
+          <p class="text-xs font-semibold text-slate-500">Доорх дансанд яг энэ дүнгээр шилжүүлээд «Би шилжүүлсэн» товчийг дарна уу</p>
+          <dl class="space-y-2 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Банк</dt><dd class="font-semibold">{{ platform.bank_name }}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Дансны дугаар</dt><dd class="font-mono font-semibold select-all">{{ platform.bank_account }}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Хүлээн авагч</dt><dd class="font-semibold">{{ platform.bank_holder }}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-slate-500">Дүн</dt><dd class="font-semibold tabular-nums">{{ order.total_amount|money }}</dd></div>
+            <div class="flex justify-between gap-4 rounded-xl bg-mk-soft px-3 py-2 dark:bg-violet-500/10"><dt class="text-slate-600 dark:text-slate-300">Гүйлгээний утга</dt><dd class="font-mono font-bold select-all text-mk">{{ order.order_number }}</dd></div>
+          </dl>
+          <p class="text-[11px] leading-snug text-slate-400">Гүйлгээний утга дээр захиалгын дугаарыг заавал бичнэ.{% if extras %} Мөнгө платформд хадгалагдаж, та бараагаа хүлээн авсан гэж баталгаажуулсны дараа борлуулагчид очно.{% endif %}</p>
+        </div>
+        {% if order.payment.reported_at %}
+          <div class="flex items-start gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300">{% icon 'circle-check' 16 'mt-0.5 shrink-0' %}<span>Шилжүүлснийг мэдэгдсэн ({{ order.payment.reported_at|date:"m.d H:i" }}). Админ шалгаж баталгаажуулна{% if order.payment.payer_note %} · «{{ order.payment.payer_note }}»{% endif %}.</span></div>
+        {% else %}
+        <form method="post" action="{% url 'market:pay_report' order.order_number %}" class="space-y-3">{% csrf_token %}
+          <input name="note" maxlength="100" placeholder="Шилжүүлсэн банк, цаг (заавал биш)" aria-label="Тэмдэглэл" class="fld">
+          <button class="press flex w-full items-center justify-center gap-2 rounded-full bg-mk px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-mk/25 hover:bg-mk-hover">{% icon 'check' 16 %} Би шилжүүлсэн</button>
+        </form>
+        {% endif %}
+        {% if not order.payment.reported_at %}<p class="text-[11px] text-slate-400">{{ hours }} цагийн дотор шилжүүлээгүй бол захиалга цуцлагдаж бараа нөөцөд буцна.</p>{% endif %}
+        <form method="post" action="{% url 'market:pay_confirm' order.order_number %}">{% csrf_token %}<button name="result" value="cancel" class="press w-full text-center text-xs font-semibold text-slate-400 hover:text-red-500">Захиалгыг цуцлах</button></form>
+      {% elif order.payment_status == 'pending' %}
+        <div><h1 class="text-xl font-semibold tracking-tight">QPay төлбөр (демо)</h1><p class="mt-0.5 text-xs text-slate-400">Захиалгын дугаар {{ order.order_number }} · {{ order.total_amount|money }}</p></div>
+        <div class="mk-card flex flex-col items-center gap-3 rounded-2xl bg-white p-6 dark:bg-slate-900">{% qr_svg order.order_number %}<p class="text-[11px] font-medium text-slate-400">QR (загвар)</p></div>
+        <form method="post" action="{% url 'market:pay_confirm' order.order_number %}" class="space-y-4">{% csrf_token %}
+          <p class="rounded-2xl bg-mk-soft px-3.5 py-3 text-xs text-mk dark:bg-violet-500/10 dark:text-violet-300">Туршилтын горим: бодит мөнгө шилжихгүй. Доорх товчийг дарж төлсөн гэж үзүүлнэ.</p>
+          <button name="result" value="paid" class="press flex w-full items-center justify-center gap-2 rounded-full bg-mk px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-mk/25 hover:bg-mk-hover">{% icon 'check' 16 %} Төлбөрийг төлөгдсөнөөр тэмдэглэх (демо)</button>
+          <button name="result" value="cancel" class="press w-full text-center text-xs font-semibold text-slate-400 hover:text-red-500">Захиалгыг цуцлах</button>
+        </form>
+      {% elif order.payment_status == 'paid' %}
+        <div class="flex flex-col items-center gap-2 py-4 text-center">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white">{% icon 'check' 26 %}</span>
+          <h1 class="text-xl font-semibold tracking-tight">Төлбөр баталгаажлаа</h1>
+          <p class="text-xs text-slate-400">Захиалга баталгаажлаа. Дугаараа хадгалаарай.</p>
+          <p class="mt-1 rounded-full bg-mk-soft px-4 py-1.5 text-sm font-semibold text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">Захиалгын дугаар: {{ order.order_number }}</p>
+        </div>
+        <a href="{% url 'market:orders' %}" class="press flex w-full items-center justify-center gap-2 rounded-full bg-mk px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-mk/25 hover:bg-mk-hover">Миний захиалга</a>
+        <a href="{% url 'market:home' %}" class="press flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-violet-300">Дэлгүүр рүү буцах</a>
+      {% else %}
+        <div class="flex flex-col items-center gap-2 py-4 text-center"><h1 class="text-xl font-semibold tracking-tight">Захиалга цуцлагдсан</h1>
+          <a href="{% url 'market:home' %}" class="press mt-2 rounded-full bg-mk px-4 py-2 text-xs font-semibold text-white">Дэлгүүр рүү буцах</a></div>
+      {% endif %}
+    </div>
+    <aside class="mk-card h-fit space-y-4 rounded-2xl bg-white p-5 dark:bg-slate-900">
+      <h2 class="text-sm font-semibold">Захиалгын дүн</h2>
+      <ul class="space-y-2.5 text-sm">
+        {% for s in order.sub_orders.all %}<li class="flex justify-between gap-3"><span class="min-w-0 truncate">{{ s.store.name }}</span><span class="tabular-nums">{{ s.amount_due|money }}</span></li>{% endfor %}
+      </ul>
+      <div class="space-y-1.5 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+        <p class="flex justify-between text-base font-semibold"><span>Төлөх дүн</span><span class="tabular-nums">{{ order.total_amount|money }}</span></p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

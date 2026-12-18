@@ -1,0 +1,56 @@
+---
+title: "Control ба Entity · Борлуулагч (UC7, UC8, UC9, UC10)"
+config:
+  layout: elk
+---
+classDiagram
+    direction TB
+    class ShopController["MOCK10 · MOCK12 · UC7 · ShopController"] {
+        <<Control>>
+        -currentSeller : Seller
+        -store : Store
+        +showRegisterForm()
+        +registerSeller(fullName, phone, password, storeName) Seller
+        +openStore(name) Store
+        +updateSettings(data) Store
+        +showDashboard()
+    }
+    class ProductController["MOCK11 · MOCK13 · UC8 · ProductController"] {
+        <<Control>>
+        -store : Store
+        -products : Product[*]
+        +listProducts()
+        +addProduct(data) Product
+        +editProduct(product, data) Product
+        +removeProduct(product)
+    }
+    class PriceController["MOCK11 · UC9 · PriceController"] {
+        <<Control>>
+        -store : Store
+        +setPrice(product, price) Product
+    }
+    class StockController["MOCK11 · UC10 · StockController"] {
+        <<Control>>
+        -store : Store
+        +receiveStock(product, quantity, note) StockReceipt
+        +listReceipts() StockReceipt[*]
+    }
+    class Seller { <<Entity>> }
+    class Store { <<Entity>> }
+    class Product { <<Entity>> }
+    class Category { <<Entity>> }
+    class StockReceipt { <<Entity>> }
+    ShopController o-- "1" Seller : current user
+    ShopController o-- "0..1" Store : opens, configures
+    ProductController o-- "1" Store : own shop
+    ProductController o-- "0..*" Product : adds, edits, removes
+    ProductController o-- "0..*" Category : picks
+    PriceController o-- "1" Store : own shop
+    PriceController o-- "0..*" Product : updates price
+    StockController o-- "1" Store : own shop
+    StockController o-- "0..*" Product : increases stock
+    StockController o-- "0..*" StockReceipt : writes
+    classDef ctrl fill:#FFEDD5,stroke:#FB923C,color:#0F172A
+    classDef ent fill:#F1F5F9,stroke:#64748B,color:#0F172A
+    cssClass "ShopController,ProductController,PriceController,StockController" ctrl
+    cssClass "Seller,Store,Product,Category,StockReceipt" ent

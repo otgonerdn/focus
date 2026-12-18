@@ -1,0 +1,119 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><title>Focus — ER диаграм</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;background:#fff;color:#111}h1{font-size:20px}.mermaid{margin-top:12px}</style></head>
+<body><h1>Focus — ER диаграм (use case диаграмын дагуу, 15 объект)</h1>
+<pre class="mermaid">
+erDiagram
+    ADMIN ||--o{ STORE : "баталгаажуулна"
+    ADMIN ||--o{ CATEGORY : "хариуцна"
+    SELLER ||--|| STORE : "эзэмшинэ"
+    STORE ||--o{ PRODUCT : "байршуулна"
+    CATEGORY ||--o{ PRODUCT : "хамаарна"
+    CATEGORY ||--o{ CATEGORY : "дэд ангилал"
+    PRODUCT ||--o{ STOCK_RECEIPT : "орлогодно"
+    STORE ||--o{ STOCK_RECEIPT : "бүртгэнэ"
+    CUSTOMER ||--|| CART : "эзэмшинэ"
+    CART ||--o{ CART_ITEM : "агуулна"
+    PRODUCT ||--o{ CART_ITEM : "багтана"
+    CUSTOMER ||--o{ ORDER : "захиална"
+    ORDER ||--|{ SUB_ORDER : "хуваагдана"
+    STORE ||--o{ SUB_ORDER : "гүйцэтгэнэ"
+    SUB_ORDER ||--|{ ORDER_ITEM : "агуулна"
+    PRODUCT |o--o{ ORDER_ITEM : "орно"
+    ORDER ||--o| PAYMENT : "төлөгдөнө"
+    SUB_ORDER ||--o| DELIVERY : "хүргэгдэнэ"
+    PRODUCT ||--o{ REVIEW : "үнэлэгдэнэ"
+    CUSTOMER ||--o{ REVIEW : "бичнэ"
+    ORDER ||--o{ REVIEW : "холбогдоно"
+
+    ADMIN { int id PK
+        string username
+        string password }
+    CUSTOMER { int id PK
+        string full_name
+        string phone
+        string password
+        string city
+        string district
+        string khoroo
+        string building }
+    SELLER { int id PK
+        string full_name
+        string phone
+        string password }
+    STORE { int id PK
+        int seller_id FK
+        string name
+        string description
+        string phone
+        int delivery_fee
+        string status }
+    CATEGORY { int id PK
+        int parent_id FK
+        string name
+        int sort }
+    PRODUCT { int id PK
+        int store_id FK
+        int category_id FK
+        string name
+        string description
+        int price
+        int stock
+        string image
+        string status }
+    STOCK_RECEIPT { int id PK
+        int store_id FK
+        int product_id FK
+        int quantity
+        string note
+        int stock_after
+        datetime created_at }
+    CART { int id PK
+        int customer_id FK
+        datetime created_at }
+    CART_ITEM { int id PK
+        int cart_id FK
+        int product_id FK
+        int quantity }
+    ORDER { int id PK
+        int customer_id FK
+        string order_number
+        string phone
+        string address
+        int total_amount
+        string payment_method
+        string payment_status
+        datetime created_at }
+    SUB_ORDER { int id PK
+        int order_id FK
+        int store_id FK
+        int sub_total
+        int delivery_fee
+        string status }
+    ORDER_ITEM { int id PK
+        int sub_order_id FK
+        int product_id FK
+        string name
+        int quantity
+        int unit_price }
+    PAYMENT { int id PK
+        int order_id FK
+        string method
+        int amount
+        string status
+        datetime paid_at }
+    DELIVERY { int id PK
+        int sub_order_id FK
+        string phone
+        string address
+        datetime shipped_at
+        datetime delivered_at }
+    REVIEW { int id PK
+        int product_id FK
+        int customer_id FK
+        int order_id FK
+        int rating
+        string comment
+        datetime created_at }
+</pre>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'neutral',er:{useMaxWidth:false}});</script></body></html>

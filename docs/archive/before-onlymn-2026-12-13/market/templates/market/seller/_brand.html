@@ -1,0 +1,5 @@
+{% load market_extras %}
+<a href="{% url 'market:seller' %}" class="brand-link flex items-center gap-3 pt-1" aria-label="Focus борлуулагчийн төв">
+  {% include 'market/partials/brand.html' with size=small|yesno:'text-xs,text-sm' %}
+  <span class="text-[11px] font-semibold tracking-wide text-slate-400">Борлуулагч</span>
+</a>

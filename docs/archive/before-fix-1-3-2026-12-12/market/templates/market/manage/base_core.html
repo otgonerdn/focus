@@ -1,0 +1,30 @@
+{% extends 'market/skeleton.html' %}
+{% load market_extras %}
+{# the diagram's admin shell: a left menu (Самбар, Ангилал), the page's own title on top, the page below #}
+{% block body %}
+{% with here=request.resolver_match.url_name %}
+<div class="min-h-screen bg-mk-bg text-slate-900 lg:flex dark:bg-slate-950 dark:text-slate-100">
+  <aside class="border-b border-mk-line bg-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-b-0 lg:px-5 lg:py-6 dark:border-slate-800 dark:bg-slate-900" aria-label="Админ">
+    <div class="flex items-center justify-between gap-3 px-4 py-3 lg:block lg:p-0 lg:pb-6 lg:pl-2">
+      <a href="{% url 'market:home' %}" class="brand-link flex items-center gap-2.5">{% include 'market/partials/brand.html' with size='text-sm' %}</a>
+      <form action="{% url 'market:logout' %}" method="post" class="lg:hidden">{% csrf_token %}<button class="press flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">{% icon 'log-out' 15 %} Гарах</button></form>
+    </div>
+    <nav class="flex gap-1 px-3 pb-3 lg:flex-1 lg:flex-col lg:p-0">
+      <a href="{% url 'market:manage' %}" {% if here == 'manage' %}aria-current="page"{% endif %} class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm {% if here == 'manage' %}bg-mk-soft font-semibold text-mk dark:bg-violet-500/10{% else %}font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:hover:bg-slate-800{% endif %}">{% icon 'layout-dashboard' 18 %} Самбар</a>
+      <a href="{% url 'market:manage_categories' %}" {% if here == 'manage_categories' %}aria-current="page"{% endif %} class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm {% if here == 'manage_categories' %}bg-mk-soft font-semibold text-mk dark:bg-violet-500/10{% else %}font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:hover:bg-slate-800{% endif %}">{% icon 'layers' 18 %} Ангилал</a>
+    </nav>
+    <form action="{% url 'market:logout' %}" method="post" class="hidden lg:block">{% csrf_token %}<button class="press flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:hover:bg-slate-800">{% icon 'log-out' 18 %} Гарах</button></form>
+  </aside>
+  <div class="min-w-0 flex-1">
+    <header class="flex items-center justify-between gap-3 border-b border-mk-line bg-white px-5 py-4 sm:px-8 dark:border-slate-800 dark:bg-slate-900">
+      <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{% block heading %}{% endblock %}</h1>
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-mk text-sm font-bold text-white" title="{{ request.user.username }}">{{ request.user.username|initial }}</span>
+    </header>
+    <main class="space-y-5 px-5 py-6 sm:px-8">
+      {% block sub %}{% endblock %}
+      {% block page %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

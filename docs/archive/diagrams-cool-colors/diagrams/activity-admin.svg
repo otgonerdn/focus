@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1708 654" width="1708" height="654" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13">
+<rect width="1708" height="654" fill="#fff"/>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#0F172A">Admin · UC11 Дэлгүүр, UC12 Ангилал, UC13 Статистик</text>
+<rect x="24" y="56" width="1668" height="340" fill="#EDE9FE" fill-opacity="0.45" stroke="#8B5CF6"/>
+<rect x="24" y="56" width="44" height="340" fill="#EDE9FE" stroke="#8B5CF6"/>
+<text transform="translate(51 226) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#6D28D9">Admin</text>
+<rect x="24" y="396" width="1668" height="234" fill="#D1FAE5" fill-opacity="0.45" stroke="#059669"/>
+<rect x="24" y="396" width="44" height="234" fill="#D1FAE5" stroke="#059669"/>
+<text transform="translate(51 513) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Систем</text>
+<polyline points="210,128 284,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="284,128 275.0,132.6 275.0,123.4" fill="#475569"/>
+<polyline points="452,128 568,128 568,422" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="568,422 563.4,413.0 572.6,413.0" fill="#475569"/>
+<polyline points="568,514 568,554" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="568,554 563.4,545.0 572.6,545.0" fill="#475569"/>
+<polyline points="484,579 462,579 462,387 368,387 368,153" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="368,153 372.6,162.0 363.4,162.0" fill="#475569"/>
+<polyline points="663,468 684,468" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="684,468 675.0,472.6 675.0,463.4" fill="#475569"/>
+<polyline points="852,468 855,468 855,128 873,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="873,128 864.0,132.6 864.0,123.4" fill="#475569"/>
+<polyline points="1063,128 1084,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1084,128 1075.0,132.6 1075.0,123.4" fill="#475569"/>
+<polyline points="968,174 968,239 1084,239" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1084,239 1075.0,243.6 1075.0,234.4" fill="#475569"/>
+<polyline points="968,174 968,337 1084,337" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1084,337 1075.0,341.6 1075.0,332.4" fill="#475569"/>
+<polyline points="1252,128 1266,128 1266,468 1284,468" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1284,468 1275.0,472.6 1275.0,463.4" fill="#475569"/>
+<polyline points="1252,239 1466,239 1466,579 1484,579" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1484,579 1475.0,583.6 1475.0,574.4" fill="#475569"/>
+<polyline points="1368,443 1368,405 768,405 768,435" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="768,435 763.4,426.0 772.6,426.0" fill="#475569"/>
+<polyline points="1568,554 1568,413 768,413 768,435" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="768,435 763.4,426.0 772.6,426.0" fill="#475569"/>
+<polyline points="1252,337 1326,337" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1326,337 1317.0,341.6 1317.0,332.4" fill="#475569"/>
+<rect x="126" y="112" width="84" height="32" rx="16" fill="#1E293B"/><text x="168" y="132.55" text-anchor="middle" fill="#fff" font-weight="600">Эхлэх</text>
+<rect x="284" y="103" width="168" height="50" rx="9" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="368" y="124.55" text-anchor="middle" fill="#0F172A" font-weight="400">Админ хуудсаар</text><text x="368" y="140.55" text-anchor="middle" fill="#0F172A" font-weight="400">нэвтрэх</text>
+<polygon points="568,422 663,468 568,514 473,468" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/><text x="568" y="464.55" text-anchor="middle" fill="#075985" font-weight="600">Админ эрхтэй</text><text x="568" y="480.55" text-anchor="middle" fill="#075985" font-weight="600">юу?</text>
+<rect x="484" y="554" width="168" height="50" rx="9" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="568" y="575.55" text-anchor="middle" fill="#1E3A8A" font-weight="400">Нэвтрэх хуудас руу</text><text x="568" y="591.55" text-anchor="middle" fill="#1E3A8A" font-weight="400">буцаах</text>
+<rect x="684" y="435" width="168" height="66" rx="9" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="768" y="456.55" text-anchor="middle" fill="#0F172A" font-weight="400">Самбар харуулах:</text><text x="768" y="472.55" text-anchor="middle" fill="#0F172A" font-weight="400">дэлгүүр, үзүүлэлт,</text><text x="768" y="488.55" text-anchor="middle" fill="#0F172A" font-weight="400">график</text>
+<polygon points="968,82 1063,128 968,174 873,128" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/><text x="968" y="132.55" text-anchor="middle" fill="#075985" font-weight="600">Юу хийх вэ?</text>
+<rect x="1084" y="95" width="168" height="66" rx="9" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="1168" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9" letter-spacing=".04em">UC11</text>
+<text x="1168" y="132.55" text-anchor="middle" fill="#0F172A" font-weight="600">Дэлгүүр</text><text x="1168" y="148.55" text-anchor="middle" fill="#0F172A" font-weight="600">баталгаажуулж, хаах</text>
+<rect x="1084" y="214" width="168" height="50" rx="9" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="1168" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9" letter-spacing=".04em">UC12</text>
+<text x="1168" y="251.55" text-anchor="middle" fill="#0F172A" font-weight="600">Ангилал нэмж, засах</text>
+<rect x="1084" y="304" width="168" height="66" rx="9" fill="#fff" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="1168" y="319" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9" letter-spacing=".04em">UC13</text>
+<text x="1168" y="341.55" text-anchor="middle" fill="#0F172A" font-weight="600">Борлуулалтын</text><text x="1168" y="357.55" text-anchor="middle" fill="#0F172A" font-weight="600">статистик харах</text>
+<rect x="1284" y="443" width="168" height="50" rx="9" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="1368" y="464.55" text-anchor="middle" fill="#0F172A" font-weight="400">Дэлгүүрийн төлвийг</text><text x="1368" y="480.55" text-anchor="middle" fill="#0F172A" font-weight="400">хадгалах</text>
+<rect x="1484" y="554" width="168" height="50" rx="9" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="1568" y="575.55" text-anchor="middle" fill="#0F172A" font-weight="400">Ангиллыг хадгалж,</text><text x="1568" y="591.55" text-anchor="middle" fill="#0F172A" font-weight="400">жагсаалтыг шинэчлэх</text>
+<rect x="1326" y="321" width="84" height="32" rx="16" fill="#D1FAE5" stroke="#059669" stroke-width="2"/><text x="1368" y="341.55" text-anchor="middle" fill="#064E3B" font-weight="600">Дуусах</text>
+<rect x="572" y="522" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="576" y="534" text-anchor="start" font-size="12" font-weight="600" fill="#334155">Үгүй</text>
+<rect x="655.5" y="447" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="673.5" y="459" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Тийм</text>
+<rect x="1045" y="107" width="57" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1073.5" y="119" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Дэлгүүр</text>
+<rect x="976" y="218" width="57" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1004.5" y="230" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Ангилал</text>
+<rect x="976" y="316" width="71" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1011.5" y="328" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Статистик</text>
+</svg>

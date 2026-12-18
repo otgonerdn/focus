@@ -1,0 +1,17 @@
+{% extends 'market/skeleton.html' %}
+{% load market_extras %}
+{# the extended admin keeps its top bar #}
+{% block body %}
+<div class="min-h-screen bg-mk-bg text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+  {% if request.resolver_match.url_name == 'manage_categories' %}{% include 'market/manage/_header.html' with active='categories' %}{% else %}{% include 'market/manage/_header.html' with active='home' %}{% endif %}
+  <main class="px-4 py-6">
+    <div class="mx-auto max-w-5xl space-y-5">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{% block heading %}{% endblock %}</h1>
+        {% block sub %}{% endblock %}
+      </div>
+      {% block page %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

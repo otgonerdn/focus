@@ -1,0 +1,42 @@
+---
+title: "UC13 · Статистик, UC12 · Ангилал — Sequence диаграм (Admin)"
+---
+sequenceDiagram
+    autonumber
+    actor A as Admin
+    participant B as Хөтөч
+    participant V as Controller (views_manage)
+    participant S as Service
+    participant D as ER: ORDER, SUB_ORDER, ORDER_ITEM, STORE, CATEGORY
+
+    A->>B: Админ хуудсаар нэвтрэх
+    B->>V: POST /manage/login/
+    alt Нэр эсвэл нууц үг буруу, эсвэл админ биш
+        V-->>B: Алдаа харуулна
+    else Админ эрхтэй
+        V-->>B: Самбар руу шилжүүлнэ
+    end
+
+    Note over A,D: UC13 · Борлуулалтын статистик харах<br/>Class: Admin.viewSalesStats() · ER: ORDER, SUB_ORDER, ORDER_ITEM, STORE, CATEGORY
+    A->>B: Самбар нээх
+    B->>V: GET /manage/
+    V->>S: platform_stats()
+    S->>D: Төлөгдсөн захиалга, дэлгүүрийн тоо
+    V->>S: sales_by_day(7)
+    S->>D: Төлөгдсөн SUB_ORDER-ийг өдрөөр нэгтгэх
+    V->>S: sales_by_category()
+    S->>D: ORDER_ITEM-ийг ангиллаар нэгтгэх
+    V->>D: Дэлгүүр бүрийн борлуулалт
+    V-->>B: Үзүүлэлт, график, дэлгүүрийн хүснэгт
+
+    Note over A,D: UC12 · Ангилал нэмж, засах<br/>Class: Admin.saveCategory() · ER: CATEGORY
+    A->>B: Нэр, эрэмбэ, эцэг ангилал оруулах
+    B->>V: POST /manage/categories/save/
+    V->>S: save_category(name, parent, sort, category)
+    alt Нэр хоосон эсвэл эцэг ангилал бараатай
+        S-->>V: ServiceError
+        V-->>B: Алдааны мэдэгдэл
+    else Зөв
+        S->>D: CATEGORY үүсгэх эсвэл шинэчлэх
+        V-->>B: Ангиллын жагсаалт
+    end

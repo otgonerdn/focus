@@ -1,0 +1,76 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}Самбар{% endblock %}
+{% block seller %}
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Сайн уу, {{ request.user.seller.full_name }}</h1>
+    <p class="mt-1 flex items-center gap-2 text-xs text-slate-500">{{ store.name }} <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold {% if store.status == 'active' %}bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300{% elif store.status == 'pending' %}bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300{% else %}bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300{% endif %}">{{ store.get_status_display }}</span></p>
+  </div>
+  <a href="{% url 'market:seller_product_new' %}" class="press flex items-center gap-1.5 rounded-xl bg-mk px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-mk/25 hover:opacity-90">{% icon 'plus' 15 %} Бараа нэмэх</a>
+</div>
+
+{# the seller's use cases of the diagram, named as in the diagram; each card carries its own figure, so no number is shown twice #}
+<ul class="grid grid-cols-2 gap-3 xl:grid-cols-5" aria-label="Борлуулагчийн үйлдэл">
+  {% for href, ic, title, line, warn in actions %}
+  <li {% if forloop.first %}class="col-span-2 xl:col-span-1"{% endif %}><a href="{{ href }}" class="mk-card mk-card-hover group flex h-full flex-col gap-1 !rounded-[22px] p-4 sm:p-5">
+    <span class="flex items-start justify-between"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-mk-soft text-mk dark:bg-violet-500/10">{% icon ic 20 %}</span>{% icon 'arrow-right' 16 'text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-mk' %}</span>
+    <b class="mt-3 text-sm">{{ title }}</b><span class="text-xs {% if warn %}font-semibold text-indigo-600 dark:text-indigo-300{% else %}text-slate-500{% endif %}">{{ line }}</span></a></li>
+  {% endfor %}
+</ul>
+
+<div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+  <div class="space-y-4">
+  {% if setup %}
+  {# a new shop: the first steps (each a use case of the diagram), the next one highlighted #}
+  <section class="mk-card !rounded-3xl p-5" aria-labelledby="setup-title">
+    <div class="flex items-center justify-between gap-3"><h2 id="setup-title" class="text-base font-semibold tracking-tight">Эхлэх алхмууд</h2><span class="text-xs font-semibold text-slate-400 tabular-nums">{{ setup_done }} / {{ setup|length }}</span></div>
+    <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-mk" style="width: {% widthratio setup_done setup|length 100 %}%"></div></div>
+    <ol class="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+      {% for title, line, done, href, cta in setup %}
+      <li class="flex items-center gap-3 py-3">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold {% if done %}bg-emerald-500 text-white{% else %}border-2 border-slate-300 text-slate-400 dark:border-slate-600{% endif %}">{% if done %}{% icon 'check' 14 %}{% else %}{{ forloop.counter }}{% endif %}</span>
+        <span class="min-w-0 flex-1"><b class="block text-sm {% if done %}text-slate-400 line-through decoration-slate-300{% endif %}">{{ title }}</b><span class="text-xs text-slate-500">{{ line }}</span></span>
+        {% if not done and href %}<a href="{{ href }}" class="press shrink-0 rounded-full bg-mk px-3.5 py-1.5 text-xs font-bold text-white hover:bg-mk-hover">{{ cta }}</a>
+        {% elif not done %}<span class="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">Хүлээж байна</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if product_count %}
+  <section class="mk-card !rounded-3xl p-5" aria-labelledby="low-title">
+    <div class="mb-2 flex items-center justify-between"><h2 id="low-title" class="text-base font-semibold tracking-tight">Үлдэгдэл бага бараа</h2><a href="{% url 'market:seller_products' %}?low=1" class="-my-2 inline-block py-2 text-xs font-semibold text-mk hover:underline">Бүгд ›</a></div>
+    {% if low_stock %}
+    <div class="hidden grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 border-b border-slate-100 pb-2 text-[11px] text-slate-400 sm:grid dark:border-slate-800"><span>Бараа</span><span>Үлдэгдэл</span><span class="sr-only">Үйлдэл</span></div>
+    <ul class="divide-y divide-slate-100 dark:divide-slate-800">
+      {% for p in low_stock %}<li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_auto_auto]">
+        <span class="col-span-2 flex min-w-0 items-center gap-3 sm:col-span-1"><span class="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-slate-50 dark:bg-slate-800">{% include 'market/partials/product_image.html' %}</span><span class="line-clamp-2">{{ p.name }}</span></span>
+        <span class="justify-self-start rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums {% if p.stock == 0 %}bg-red-100 text-red-600{% else %}bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300{% endif %}">{% if p.stock == 0 %}Дууссан{% else %}{{ p.stock }} ш{% endif %}</span>
+        {# straight into this product's «Орлого» window: one click, not two #}
+        <a href="{% url 'market:seller_products' %}?q={{ p.name|urlencode }}#restock-{{ p.pk }}" class="press rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-mk hover:text-mk dark:border-slate-700 dark:text-slate-200">Орлого авах</a>
+      </li>{% endfor %}
+    </ul>
+    {% if enough_count %}<p class="pt-3 text-center text-xs text-slate-400">Бусад {{ enough_count }} бараа хангалттай үлдэгдэлтэй.</p>{% endif %}
+    {% else %}<p class="flex items-center justify-center gap-2 py-6 text-sm text-slate-400">{% icon 'circle-check' 16 'text-emerald-500' %} Бүх {{ product_count }} бараа хангалттай үлдэгдэлтэй.</p>{% endif %}
+  </section>
+  {% endif %}
+  </div>
+
+  {# the shop the way buyers see it: «Дэлгүүр нээж тохируулах» at a glance #}
+  <section class="mk-card !rounded-3xl p-5" aria-labelledby="shop-title">
+    <h2 id="shop-title" class="text-sm font-semibold">Миний дэлгүүр</h2>
+    <div class="mt-3 flex items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-lg font-bold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">{{ store.name|initial }}</span>
+      <span class="min-w-0"><b class="flex items-center gap-1 truncate text-sm">{{ store.name }}{% if store.status == 'active' %}{% icon 'badge-check' 14 'text-mk' %}{% endif %}</b><span class="text-xs text-slate-400">{{ store.get_status_display }}</span></span></div>
+    <dl class="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
+      <div class="flex justify-between"><dt class="text-slate-500">Хүргэлт</dt><dd class="font-semibold tabular-nums">{% if store.delivery_fee %}{{ store.delivery_fee|money }}{% else %}Үнэгүй{% endif %}</dd></div>
+      <div class="flex justify-between"><dt class="text-slate-500">Утас</dt><dd class="font-semibold tabular-nums">{% if store.phone %}{{ store.phone|phone }}{% else %}—{% endif %}</dd></div>
+    </dl>
+    <div class="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs font-semibold dark:border-slate-800">
+      {% if store.status == 'active' %}<a href="{% url 'market:home' %}?store={{ store.slug }}" class="-my-2 inline-block py-2 text-slate-600 hover:text-mk dark:text-slate-300">Хуудсыг харах ↗</a>{% else %}<span class="font-normal text-slate-400">Баталгаажсаны дараа нийтэд харагдана</span>{% endif %}
+      <a href="{% url 'market:seller_shop' %}" class="-my-2 inline-block shrink-0 py-2 whitespace-nowrap text-mk hover:underline">Тохиргоо ›</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% load market_extras %}
+{# One KPI tile of Bizflow's bento grid: icon chip, label, big number, trend. tone: emerald|pink|sky|violet #}
+<div class="card-soft flex h-full flex-col gap-3 rounded-2xl bg-white p-4 transition-shadow hover:shadow-[0_12px_28px_-8px_rgba(91,75,245,0.14)] sm:p-5 dark:bg-slate-900">
+  <div class="flex items-center justify-between gap-2">
+    <p class="min-w-0 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{{ label }}</p>
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl {% if tone == 'emerald' %}bg-emerald-50 text-emerald-500 dark:bg-emerald-500/10{% elif tone == 'pink' %}bg-slate-100 text-slate-500 dark:bg-slate-500/15{% elif tone == 'sky' %}bg-sky-50 text-sky-500 dark:bg-sky-500/10{% else %}bg-violet-50 text-violet-500 dark:bg-violet-500/10{% endif %}">{% icon icon 17 %}</div>
+  </div>
+  <div class="min-w-0">
+    <p title="{{ full }}" class="truncate text-2xl font-bold tracking-tight text-slate-900 tabular-nums dark:text-slate-100">{{ value }}</p>
+    {% if pct is None %}<p class="mt-0.5 text-xs text-slate-400">{{ fallback }}</p>
+    {% else %}
+    <p class="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-slate-500 dark:text-slate-400">
+      {% if pct >= 0 %}{% if good_down %}{% icon 'trending-up' 16 'text-rose-500' %}<b class="text-rose-500">{{ pct|abs_value }}%</b>{% else %}{% icon 'trending-up' 16 'text-emerald-500' %}<b class="text-emerald-500">{{ pct|abs_value }}%</b>{% endif %}
+      {% else %}{% if good_down %}{% icon 'trending-down' 16 'text-emerald-500' %}<b class="text-emerald-500">{{ pct|abs_value }}%</b>{% else %}{% icon 'trending-down' 16 'text-rose-500' %}<b class="text-rose-500">{{ pct|abs_value }}%</b>{% endif %}{% endif %}
+      {{ sub }}
+    </p>{% endif %}
+  </div>
+</div>

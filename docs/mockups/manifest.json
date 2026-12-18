@@ -1,0 +1,433 @@
+[
+ {
+  "file": "00-guest-home",
+  "url": "/",
+  "height": 1600,
+  "note": "",
+  "metrics": {
+   "controls": 59,
+   "aboveFold": 22,
+   "inputs": 1,
+   "images": 38,
+   "words": 264,
+   "dom": 891
+  }
+ },
+ {
+  "file": "00b-guest-categories",
+  "url": "/categories/",
+  "height": 682.25,
+  "note": "",
+  "metrics": {
+   "controls": 24,
+   "aboveFold": 24,
+   "inputs": 1,
+   "images": 3,
+   "words": 38,
+   "dom": 271
+  }
+ },
+ {
+  "file": "01-guest-browse",
+  "url": "/products/",
+  "height": 1400,
+  "note": "",
+  "metrics": {
+   "controls": 92,
+   "aboveFold": 55,
+   "inputs": 3,
+   "images": 20,
+   "words": 239,
+   "dom": 1029
+  }
+ },
+ {
+  "file": "02-guest-search",
+  "url": "/products/?q=iphone",
+  "height": 682.25,
+  "note": "",
+  "metrics": {
+   "controls": 24,
+   "aboveFold": 24,
+   "inputs": 1,
+   "images": 1,
+   "words": 63,
+   "dom": 375
+  }
+ },
+ {
+  "file": "03-guest-product",
+  "url": "/p/1/",
+  "height": 938.78125,
+  "note": "",
+  "metrics": {
+   "controls": 22,
+   "aboveFold": 19,
+   "inputs": 1,
+   "images": 1,
+   "words": 90,
+   "dom": 335
+  }
+ },
+ {
+  "file": "04-guest-register",
+  "url": "/register/",
+  "height": 801,
+  "note": "",
+  "metrics": {
+   "controls": 10,
+   "aboveFold": 10,
+   "inputs": 3,
+   "images": 0,
+   "words": 29,
+   "dom": 71
+  }
+ },
+ {
+  "file": "12-seller-register",
+  "url": "/seller/register/",
+  "height": 855,
+  "note": "",
+  "metrics": {
+   "controls": 9,
+   "aboveFold": 9,
+   "inputs": 4,
+   "images": 0,
+   "words": 35,
+   "dom": 72
+  }
+ },
+ {
+  "file": "05-customer-cart",
+  "url": "/cart/",
+  "height": 682.25,
+  "note": "",
+  "metrics": {
+   "controls": 23,
+   "aboveFold": 23,
+   "inputs": 1,
+   "images": 2,
+   "words": 65,
+   "dom": 303
+  }
+ },
+ {
+  "file": "06-customer-checkout-address",
+  "url": "/checkout/",
+  "height": 1006.53125,
+  "note": "",
+  "metrics": {
+   "controls": 22,
+   "aboveFold": 17,
+   "inputs": 6,
+   "images": 2,
+   "words": 153,
+   "dom": 344
+  }
+ },
+ {
+  "file": "07-customer-payment",
+  "url": "/pay/FC-261206-E5O3/",
+  "height": 751.15625,
+  "note": "",
+  "metrics": {
+   "controls": 16,
+   "aboveFold": 16,
+   "inputs": 2,
+   "images": 0,
+   "words": 88,
+   "dom": 267
+  }
+ },
+ {
+  "file": "08-customer-order-cancel",
+  "url": "/orders/FC-261206-E5O3/",
+  "height": 871.4375,
+  "note": "FC-261206-E5O3",
+  "metrics": {
+   "controls": 16,
+   "aboveFold": 13,
+   "inputs": 1,
+   "images": 2,
+   "words": 98,
+   "dom": 295
+  }
+ },
+ {
+  "file": "09-customer-confirm-receipt",
+  "url": "/orders/FC-261206-YH4Y/",
+  "height": 729.734375,
+  "note": "",
+  "metrics": {
+   "controls": 15,
+   "aboveFold": 15,
+   "inputs": 1,
+   "images": 1,
+   "words": 90,
+   "dom": 287
+  }
+ },
+ {
+  "file": "10-customer-rate-goods",
+  "url": "/orders/FC-261206-YH4Y/#review",
+  "height": 1208.234375,
+  "note": "",
+  "metrics": {
+   "controls": 21,
+   "aboveFold": 15,
+   "inputs": 2,
+   "images": 2,
+   "words": 119,
+   "dom": 328
+  }
+ },
+ {
+  "file": "11a-seller-dashboard",
+  "url": "/seller/",
+  "height": 800,
+  "note": "",
+  "metrics": {
+   "controls": 18,
+   "aboveFold": 18,
+   "inputs": 0,
+   "images": 2,
+   "words": 93,
+   "dom": 261
+  }
+ },
+ {
+  "file": "11-seller-shop-settings",
+  "url": "/seller/shop/",
+  "height": 800,
+  "note": "",
+  "metrics": {
+   "controls": 14,
+   "aboveFold": 14,
+   "inputs": 4,
+   "images": 0,
+   "words": 81,
+   "dom": 228
+  }
+ },
+ {
+  "file": "13-seller-products",
+  "url": "/seller/products/",
+  "height": 830,
+  "note": "",
+  "metrics": {
+   "controls": 23,
+   "aboveFold": 23,
+   "inputs": 1,
+   "images": 8,
+   "words": 123,
+   "dom": 1138
+  }
+ },
+ {
+  "file": "13b-seller-update-price",
+  "url": "/seller/products/",
+  "note": "a click on the price opens the field, saved with the tick beside it"
+ },
+ {
+  "file": "13c-seller-receive-goods",
+  "url": "/seller/products/",
+  "note": "the receipt form opened under the product"
+ },
+ {
+  "file": "14-seller-product-form",
+  "url": "/seller/products/new/",
+  "height": 800,
+  "note": "",
+  "metrics": {
+   "controls": 18,
+   "aboveFold": 18,
+   "inputs": 8,
+   "images": 0,
+   "words": 121,
+   "dom": 212
+  }
+ },
+ {
+  "file": "15-seller-receive-history",
+  "url": "/seller/stock/",
+  "height": 800,
+  "note": "",
+  "metrics": {
+   "controls": 11,
+   "aboveFold": 11,
+   "inputs": 1,
+   "images": 0,
+   "words": 38,
+   "dom": 168
+  }
+ },
+ {
+  "file": "16a-admin-dashboard",
+  "url": "/manage/",
+  "height": 1334,
+  "note": "",
+  "metrics": {
+   "controls": 16,
+   "aboveFold": 10,
+   "inputs": 0,
+   "images": 0,
+   "words": 142,
+   "dom": 309
+  }
+ },
+ {
+  "file": "16-admin-approve-and-close-shops",
+  "url": "/manage/",
+  "metrics": {
+   "controls": 16,
+   "aboveFold": 10,
+   "inputs": 0,
+   "images": 0,
+   "words": 142,
+   "dom": 309
+  }
+ },
+ {
+  "file": "16b-admin-statistics-totals",
+  "url": "/manage/",
+  "height": 693,
+  "metrics": {
+   "controls": 16,
+   "aboveFold": 10,
+   "inputs": 0,
+   "images": 0,
+   "words": 142,
+   "dom": 309
+  }
+ },
+ {
+  "file": "16c-admin-statistics-per-shop",
+  "url": "/manage/",
+  "note": "",
+  "metrics": {
+   "controls": 16,
+   "aboveFold": 10,
+   "inputs": 0,
+   "images": 0,
+   "words": 142,
+   "dom": 309
+  }
+ },
+ {
+  "file": "17-admin-categories",
+  "url": "/manage/categories/",
+  "height": 1334,
+  "note": "",
+  "metrics": {
+   "controls": 35,
+   "aboveFold": 28,
+   "inputs": 3,
+   "images": 0,
+   "words": 170,
+   "dom": 357
+  }
+ },
+ {
+  "file": "mobile/m1-browse",
+  "url": "/products/",
+  "height": 1500,
+  "note": "",
+  "metrics": {
+   "controls": 77,
+   "aboveFold": 22,
+   "inputs": 1,
+   "images": 20,
+   "words": 208,
+   "dom": 1029
+  }
+ },
+ {
+  "file": "mobile/m2-product",
+  "url": "/p/1/",
+  "height": 1445.53125,
+  "note": "",
+  "metrics": {
+   "controls": 20,
+   "aboveFold": 17,
+   "inputs": 0,
+   "images": 1,
+   "words": 84,
+   "dom": 335
+  }
+ },
+ {
+  "file": "mobile/m5-categories",
+  "url": "/categories/?c=electronics",
+  "height": 742.78125,
+  "note": "",
+  "metrics": {
+   "controls": 20,
+   "aboveFold": 20,
+   "inputs": 0,
+   "images": 2,
+   "words": 27,
+   "dom": 266
+  }
+ },
+ {
+  "file": "mobile/m6-filters",
+  "url": "/products/?category=electronics",
+  "note": "the filter sheet"
+ },
+ {
+  "file": "mobile/m3-cart",
+  "url": "/cart/",
+  "height": 649.359375,
+  "note": "",
+  "metrics": {
+   "controls": 17,
+   "aboveFold": 17,
+   "inputs": 0,
+   "images": 1,
+   "words": 57,
+   "dom": 277
+  }
+ },
+ {
+  "file": "mobile/m7-checkout",
+  "url": "/checkout/",
+  "height": 1437.53125,
+  "note": "",
+  "metrics": {
+   "controls": 20,
+   "aboveFold": 12,
+   "inputs": 5,
+   "images": 1,
+   "words": 138,
+   "dom": 333
+  }
+ },
+ {
+  "file": "mobile/m4-orders",
+  "url": "/orders/",
+  "height": 1400,
+  "note": "",
+  "metrics": {
+   "controls": 34,
+   "aboveFold": 17,
+   "inputs": 0,
+   "images": 10,
+   "words": 223,
+   "dom": 493
+  }
+ },
+ {
+  "file": "mobile/m8-order",
+  "url": "/orders/FC-261206-YH4Y/",
+  "height": 1425.734375,
+  "note": "",
+  "metrics": {
+   "controls": 19,
+   "aboveFold": 8,
+   "inputs": 1,
+   "images": 2,
+   "words": 117,
+   "dom": 330
+  }
+ }
+]

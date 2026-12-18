@@ -1,0 +1,136 @@
+{% extends 'market/base.html' %}
+{% load static market_extras %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block description %}{{ product.name }} — {{ product.price|money }}, {{ product.store.name }}{% endblock %}
+{% block content %}
+{% with p=product store=product.store %}
+<div class="space-y-6">
+  <nav aria-label="breadcrumb" class="flex flex-wrap max-sm:hidden items-center gap-1 text-xs text-slate-500">
+    <a href="{% url 'market:home' %}" class="inline-block py-1 hover:text-mk">Нүүр</a>
+    {% icon 'chevron-right' 12 %}
+    <a href="{% url 'market:catalog' %}?category={{ crumb_cat.slug }}" class="hover:text-mk">{{ crumb_cat.name }}</a>
+    {% icon 'chevron-right' 12 %}
+    {% if crumb_sub %}<a href="{% url 'market:catalog' %}?category={{ crumb_sub.slug }}" class="hover:text-mk">{{ crumb_sub.name }}</a>{% icon 'chevron-right' 12 %}{% endif %}
+    <span class="truncate font-medium text-slate-700 dark:text-slate-200">{{ p.name }}</span>
+  </nav>
+
+  <div class="mk-card grid grid-cols-[minmax(0,1fr)] gap-6 p-4 sm:p-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div class="mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl border sm:aspect-square border-mk-line dark:border-slate-700">{% include 'market/partials/product_image.html' %}</div>
+
+    <div class="space-y-4">
+      <div class="space-y-2">
+        <h1 class="text-xl leading-snug font-bold tracking-tight">{{ p.name }}</h1>
+        {# the seller by the name: in a market of many shops, who sells it is part of the good #}
+        <a href="{{ store.get_absolute_url }}" class="group inline-flex max-w-full items-center gap-2 text-sm">
+          {% if store.logo %}{% include 'market/partials/store_logo.html' with cls='h-7 w-7 rounded-lg' %}{% else %}<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-mk to-sky-400 text-xs font-bold text-white">{{ store.name|initial }}</span>{% endif %}
+          <span class="truncate font-semibold text-slate-700 group-hover:text-mk dark:text-slate-200">{{ store.name }}</span>
+          <span class="shrink-0 text-mk" title="Админаар баталгаажсан">{% icon 'badge-check' 15 %}</span>
+          <span class="shrink-0 text-xs text-slate-400">· {{ store_goods }} бараа {% icon 'chevron-right' 12 'inline' %}</span>
+        </a>
+      </div>
+
+      {# price and stars on one line, the box only as wide as it needs #}
+      <div class="flex w-fit max-w-full flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-mk-tint px-4 py-3 dark:bg-violet-500/10">
+        {% include 'market/partials/price.html' with value=p.price big=1 %}
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+          {% if rating.count %}<a href="#reviews" class="inline-flex items-center gap-1.5 hover:text-mk">{% include 'market/partials/stars.html' with value=rating.avg %} <b class="text-slate-700 dark:text-slate-200">{{ rating.avg }}</b> ({{ rating.count }} үнэлгээ)</a>{% else %}<span>Үнэлгээ алга</span>{% endif %}
+          {% if extras %}<span>{{ p.sold }} хүн авсан</span>{% endif %}
+        </div>
+      </div>
+
+      <dl class="space-y-2.5 text-sm">
+        <div class="flex gap-4"><dt class="w-20 shrink-0 text-slate-400">Хүргэлт</dt><dd class="text-slate-700 dark:text-slate-200">{% if store.delivery_fee %}{{ store.delivery_fee|money }}{% else %}Үнэгүй{% endif %}{% if store.delivery_time %} · {{ store.get_delivery_time_display }}{% endif %}{% if extras %}{% if store.free_delivery_over %}<span class="ml-2 text-mk dark:text-violet-300">· {{ store.free_delivery_over|money }}-с дээш худалдан авалтад хүргэлт үнэгүй</span>{% endif %}<span class="block text-xs text-slate-400">Хот дотор. {% if store.delivers_countryside %}Орон нутаг: {{ store.countryside_fee|money }}{% else %}Орон нутаг руу хүргэхгүй{% endif %}</span>{% endif %}</dd></div>
+        {% if p.stock <= 0 %}<div class="flex gap-4"><dt class="w-20 shrink-0 text-slate-400">Үлдэгдэл</dt><dd class="font-semibold text-red-500">Дууссан</dd></div>{% endif %}
+      </dl>
+
+      {% if p.stock > 0 %}
+      <form method="post" action="{% url 'market:cart_add' p.pk %}" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <div class="flex items-center gap-4 text-sm">
+          <span class="w-20 shrink-0 text-slate-400">Тоо ширхэг</span>
+          <span data-qty data-max="{{ room|default:1 }}" class="flex items-center rounded-lg border border-mk-line dark:border-slate-700">
+            <button type="button" data-qty-minus aria-label="Тоог хасах" class="press p-2 disabled:opacity-40">{% icon 'minus' 14 %}</button>
+            <input type="hidden" name="quantity" value="1">
+            <span data-qty-value class="w-9 text-center text-sm font-semibold tabular-nums">{% if room > 0 %}1{% else %}0{% endif %}</span>
+            <button type="button" data-qty-plus aria-label="Тоог нэмэх" class="press p-2 disabled:opacity-40">{% icon 'plus' 14 %}</button>
+          </span>
+          <span class="text-xs {% if p.stock <= 3 %}text-amber-600 dark:text-amber-400{% else %}text-emerald-600 dark:text-emerald-400{% endif %}">Үлдэгдэл: {{ p.stock }} ш{% if p.stock <= 3 %} · цөөхөн{% endif %}{% if in_cart %}<span class="text-slate-400"> · сагсанд {{ in_cart }}</span>{% endif %}</span>
+        </div>
+        <div class="flex gap-2 pt-1 max-md:sticky max-md:bottom-[4.75rem] max-md:z-20 max-md:rounded-full max-md:bg-white/90 max-md:dark:bg-slate-900/90 max-md:dark:ring-slate-700 max-md:p-1.5 max-md:shadow-xl max-md:ring-1 max-md:ring-mk-line max-md:backdrop-blur sm:gap-2.5">
+          <button type="submit" {% if room <= 0 %}disabled{% endif %} class="press flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-mk bg-mk-tint px-3 py-3 text-sm font-bold text-mk min-[360px]:whitespace-nowrap disabled:opacity-40 sm:px-6 dark:bg-transparent dark:text-violet-300">{% icon 'shopping-cart' 16 'shrink-0 max-sm:hidden' %} Сагсанд нэмэх</button>
+          <button type="submit" name="buy_now" value="1" {% if room <= 0 %}disabled{% endif %} class="press flex min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-mk px-3 py-3 text-sm font-bold text-white shadow-md shadow-mk/25 hover:bg-mk-hover disabled:opacity-40 sm:px-6">{% icon 'shopping-bag' 16 'shrink-0 max-sm:hidden' %} Шууд авах</button>
+        </div>
+        {% if not user.is_authenticated %}<p class="text-xs text-slate-500 dark:text-slate-400">Сагс бүртгэлтэй хэрэглэгчид ажиллана: товч дарахад <a href="{% url 'market:login' %}?next={{ request.path|urlencode }}" class="font-semibold text-mk hover:underline">нэвтэрч</a> үргэлжлүүлнэ.</p>{% endif %}
+      </form>
+      {% endif %}
+      {% if extras and me_customer %}
+      <form method="post" action="{% url 'market:fav_toggle' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit" aria-pressed="{% if is_fav %}true{% else %}false{% endif %}" class="press inline-flex items-center gap-2 rounded-lg border border-mk-line px-5 py-2.5 text-sm font-semibold dark:border-slate-700 {% if is_fav %}text-mk{% endif %}">{% icon 'heart' 16 %} {% if is_fav %}Дуртайгаас хасах{% else %}Дуртайд нэмэх{% endif %}</button></form>
+      {% endif %}
+      {% if extras %}<ul class="grid gap-2 border-t border-mk-line pt-4 text-xs text-slate-600 sm:grid-cols-3 dark:border-slate-800 dark:text-slate-300">
+        <li class="flex items-center gap-2">{% icon 'truck' 15 'shrink-0 text-mk dark:text-violet-300' %} Дэлгүүр бүр тусдаа хүргэнэ</li>
+        <li class="flex items-center gap-2">{% icon 'shield-check' 15 'shrink-0 text-mk dark:text-violet-300' %} Хүлээн авсны дараа л дэлгүүрт мөнгө очно</li>
+        <li class="flex items-center gap-2">{% icon 'layers' 15 'shrink-0 text-mk dark:text-violet-300' %} Нэг сагс, олон дэлгүүр</li>
+      </ul>{% endif %}
+      {% if p.description %}<div class="border-t border-mk-line pt-4 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300"><p style="white-space:pre-line">{{ p.description }}</p></div>{% endif %}
+    </div>
+  </div>
+
+  {% if extras %}
+  <section class="mk-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <div class="flex min-w-0 flex-1 items-center gap-3">
+      {% if store.logo %}{% include 'market/partials/store_logo.html' with cls='h-12 w-12 rounded-xl' %}{% else %}<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mk to-sky-400 text-lg font-bold text-white">{{ store.name|initial }}</span>{% endif %}
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-bold">{{ store.name }}</p>
+        <p class="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-slate-500 dark:text-slate-400"><span>{{ store_goods }} бараа</span></p>
+        {% if trust %}<p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">{% include 'market/partials/trust.html' with t=trust full=1 %}</p>{% endif %}
+        {% if store.description %}<p class="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{{ store.description }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      {% if extras %}{% if store.phone %}<a href="tel:{{ store.phone }}" class="inline-flex items-center gap-1.5 rounded-full border border-mk-line px-3 py-1.5 font-semibold dark:border-slate-700">{% icon 'phone' 13 %} Дэлгүүртэй холбогдох</a>{% endif %}{% endif %}
+      <a href="{% url 'market:catalog' %}?store={{ store.slug }}" class="rounded-full bg-mk px-3.5 py-1.5 font-bold text-white">Дэлгүүр</a>
+    </div>
+  </section>
+  {% endif %}
+
+  <section id="reviews" class="mk-card scroll-mt-28 p-4 sm:p-6">
+    <h2 class="mb-3 flex items-center gap-2 text-sm font-bold">Үнэлгээ <span class="text-xs font-medium text-slate-400">({{ rating.count }})</span></h2>
+    {% if reviews %}
+    {# a small summary on the left (average and spread), the comments on the right: the bars never stretch across the page #}
+    <div class="grid items-start gap-6 md:grid-cols-[240px_minmax(0,1fr)]">
+      <div class="rounded-2xl bg-mk-bg p-4 dark:bg-slate-800/50">
+        <div class="flex items-center gap-3"><p class="text-3xl font-bold tabular-nums">{{ rating.avg }}</p>
+          <div>{% include 'market/partials/stars.html' with value=rating.avg size=13 %}<p class="text-[11px] text-slate-500">{{ rating.count }} үнэлгээ</p></div></div>
+        <ul class="mt-3 space-y-1" aria-label="Үнэлгээний тархалт">
+          {% for d in dist %}<li class="flex items-center gap-2 text-[11px]"><span class="w-5 shrink-0 text-slate-500 tabular-nums">{{ d.stars }}★</span><span class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span class="block h-full rounded-full bg-mk" style="width: {{ d.pct }}%"></span></span><span class="w-5 shrink-0 text-right text-slate-500 tabular-nums">{{ d.n }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      <ul class="divide-y divide-mk-line dark:divide-slate-800 md:-mt-3">
+        {% for r in reviews %}
+        <li class="py-3">
+          <div class="flex items-center justify-between gap-3">
+            <span class="flex items-center gap-2 text-sm font-semibold"><span class="flex h-6 w-6 items-center justify-center rounded-full bg-mk-soft text-xs text-mk dark:bg-violet-500/15">{{ r.customer.full_name|initial }}</span><span class="font-medium">{{ r.customer.full_name }}</span><span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{% icon 'check' 10 %} Хүлээн авсан</span></span>
+            <span class="text-[11px] text-slate-400">{{ r.created_at|date:"Y-m-d" }}</span>
+          </div>
+          <div class="mt-1">{% include 'market/partials/stars.html' with value=r.rating size=13 %}</div>
+          {% if r.comment %}<p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ r.comment }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% else %}<p class="text-sm text-slate-400">Одоогоор үнэлгээ алга. Бараагаа хүлээн авсан хэрэглэгч үнэлгээ бичнэ.</p>{% endif %}
+  </section>
+
+  {% if extras and more %}
+  <section class="space-y-2"><h2 class="text-sm font-bold">Энэ дэлгүүрийн бусад бараа</h2>
+    <ul class="grid grid-cols-3 gap-2 md:grid-cols-6">{% for p in more %}{% include 'market/partials/product_card.html' %}{% endfor %}</ul></section>
+  {% endif %}
+  {% if similar %}
+  <section class="space-y-2"><h2 class="text-sm font-bold">Төстэй бараа</h2>
+    <ul class="grid {% if extras %}grid-cols-3 gap-2 md:grid-cols-6{% else %}grid-cols-2 gap-3 md:grid-cols-4{% endif %}">{% for p in similar %}{% include 'market/partials/product_card.html' %}{% endfor %}</ul></section>
+  {% endif %}
+</div>
+{% endwith %}
+{% endblock %}

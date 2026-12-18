@@ -1,0 +1,114 @@
+{% extends 'market/seller/base.html' %}
+{% load market_extras %}
+{% block title %}Бараа{% endblock %}
+{% block seller %}
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <h1 class="flex items-baseline gap-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">Бараа <span class="text-base font-semibold text-slate-400 tabular-nums">{{ total }}</span></h1>
+  <div class="flex flex-wrap items-center gap-2">
+  <a href="{% url 'market:seller_stock' %}" class="press flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-600 shadow-sm hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-300">{% icon 'package-open' 15 %} Орлогын түүх</a>
+  <a href="{% url 'market:seller_product_new' %}" class="press flex items-center gap-1.5 rounded-xl bg-mk px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-mk/25 transition-opacity hover:opacity-90">{% icon 'plus' 15 %} Бараа нэмэх</a>
+  </div>
+</div>
+
+{% if total %}
+{# tabs with counts, the way the big shop admins do it; the search and the category sit in the list's own toolbar #}
+<nav aria-label="Барааны төлөв" class="flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+  {% for key, label, n in tabs %}<a href="?show={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if cat %}&cat={{ cat }}{% endif %}" {% if show == key %}aria-current="page"{% endif %} class="-mb-px shrink-0 border-b-2 px-3 py-2.5 text-sm font-semibold whitespace-nowrap {% if show == key %}border-mk text-slate-900 dark:text-slate-100{% else %}border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200{% endif %}">{{ label }} <span class="ml-0.5 text-xs tabular-nums {% if key == 'low' and n %}text-amber-600{% else %}text-slate-400{% endif %}">{{ n }}</span></a>{% endfor %}
+</nav>
+<form method="get" class="flex flex-wrap items-center gap-2">
+  <input type="hidden" name="show" value="{{ show }}">
+  <label class="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm sm:max-w-xs dark:border-slate-700 dark:bg-slate-900">{% icon 'search' 14 'text-slate-400' %}<input name="q" value="{{ q }}" placeholder="Барааны нэрээр хайх" aria-label="Бараа хайх" class="w-full bg-transparent outline-none placeholder:text-slate-400"></label>
+  {% if categories|length > 1 %}<select name="cat" aria-label="Ангилал" onchange="this.form.submit()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+    <option value="">Бүх ангилал</option>
+    {% for c in categories %}<option value="{{ c.slug }}" {% if cat == c.slug %}selected{% endif %}>{{ c.name }} ({{ c.count }})</option>{% endfor %}
+  </select>{% endif %}
+  <noscript><button class="rounded-xl border px-3 py-2 text-xs">Шүүх</button></noscript>
+</form>
+{% endif %}
+
+{% if not total %}
+  <div class="card-soft flex flex-col items-center gap-3 rounded-3xl bg-white py-14 text-center dark:bg-slate-900">{% icon 'package' 32 'text-slate-300' %}<p class="text-sm text-slate-400">Бараа алга. Эхний барааг нэмээрэй.</p>
+    <a href="{% url 'market:seller_product_new' %}" class="press flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-700">{% icon 'plus' 15 %} Бараа нэмэх</a></div>
+{% elif not page.object_list %}
+  <p class="py-10 text-center text-sm text-slate-400">Тохирох бараа олдсонгүй</p>
+{% else %}
+  <ul class="space-y-3 sm:hidden">
+    {% for p in page %}
+    <li class="card-soft rounded-3xl bg-white !p-4 dark:bg-slate-900 {% if p.status == 'hidden' %}opacity-70{% endif %}">
+      <div class="flex items-start gap-3">
+        <span class="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800">{% include 'market/partials/product_image.html' %}</span>
+        <div class="min-w-0 flex-1"><p class="font-semibold break-words text-slate-900 dark:text-slate-100">{{ p.name }}</p>
+          <span class="mt-0.5 inline-block rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">{{ p.category.name }}</span>
+          <p class="mt-1 text-base font-semibold tabular-nums">{{ p.price|money }}</p>
+          {% if p.forecast %}<p class="mt-0.5 text-[11px] font-medium {% if p.forecast.warn %}text-amber-600 dark:text-amber-400{% else %}text-slate-400{% endif %}">{{ p.forecast.text }}</p>{% endif %}</div>
+        <span class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums {% if p.stock == 0 %}bg-red-100 text-red-600{% elif p.stock <= low_level %}bg-amber-100 text-amber-700{% else %}bg-emerald-50 text-emerald-700{% endif %}">{% if p.stock == 0 %}Дууссан{% else %}{{ p.stock }}{% endif %}</span>
+      </div>
+      <div class="mt-3 flex items-center gap-2">
+        <a href="{% url 'market:seller_product_edit' p.pk %}" class="press flex-1 rounded-xl bg-violet-600 px-3 py-2.5 text-center text-sm font-semibold text-white">Засах</a>
+        <form method="post" action="{% url 'market:seller_product_toggle' p.pk %}" class="flex-1">{% csrf_token %}<button class="press w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">{% if p.status == 'active' %}Нуух{% else %}Гаргах{% endif %}</button></form>
+        <form method="post" action="{% url 'market:seller_product_delete' p.pk %}" data-confirm="«{{ p.name }}» барааг устгах уу?">{% csrf_token %}<button aria-label="Устгах: {{ p.name }}" class="press rounded-xl border border-slate-200 p-2.5 text-slate-400 hover:text-red-500 dark:border-slate-700">{% icon 'trash-2' 16 %}</button></form>
+      </div>
+      <details class="group mt-3 rounded-xl bg-slate-50 px-3 py-2 dark:bg-slate-800/50" data-open="restock-{{ p.pk }}">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 [&::-webkit-details-marker]:hidden">Үнэ шинэчлэх, бараа орлого авах {% icon 'chevron-down' 14 'transition-transform group-open:rotate-180' %}</summary>
+        <div class="mt-3 space-y-3 pb-1">
+          <form method="post" action="{% url 'market:seller_product_price' p.pk %}" class="flex items-end gap-2">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label class="flex-1 text-[11px] text-slate-500">Шинэ үнэ (₮)<input type="number" name="price" min="1" value="{{ p.price }}" class="fld mt-1 !py-2 tabular-nums"></label>
+            <button class="press rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-semibold text-white">Хадгалах</button>
+          </form>
+          <form method="post" action="{% url 'market:seller_product_restock' p.pk %}" class="space-y-2">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <div class="flex gap-2"><label class="w-24 text-[11px] text-slate-500">Орсон тоо<input type="number" name="add" min="1" placeholder="+" class="fld mt-1 !py-2"></label>
+              <label class="flex-1 text-[11px] text-slate-500">Тэмдэглэл<input name="note" maxlength="120" placeholder="жишээ: нийлүүлэгч А" class="fld mt-1 !py-2"></label></div>
+            <button class="press w-full rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200">Бараа орлого авах</button>
+          </form>
+        </div>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="card-soft hidden overflow-hidden rounded-3xl bg-white !p-0 sm:block lg:overflow-visible dark:bg-slate-900">
+    <div class="overflow-x-auto lg:overflow-visible"><table class="w-full text-left text-sm">
+      <thead><tr class="border-b border-slate-100 text-xs text-slate-400 dark:border-slate-800">
+        <th class="px-5 py-3 font-normal">Бараа</th><th class="px-3 py-3 font-normal">Үлдэгдэл</th><th class="px-3 py-3 font-normal">Үнэ</th>{% if extras %}<th class="hidden px-3 py-3 font-normal xl:table-cell">Зарагдсан</th>{% endif %}<th class="px-4 py-3 text-right font-normal"></th></tr></thead>
+      <tbody class="divide-y divide-slate-50 dark:divide-slate-800/60">
+        {% for p in page %}
+        <tr class="transition-colors hover:bg-slate-50/60 dark:hover:bg-slate-800/30 {% if p.status == 'hidden' %}opacity-70{% endif %}">
+          <td class="min-w-[200px] px-5 py-3"><div class="flex items-center gap-3">
+            <span class="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800">{% include 'market/partials/product_image.html' %}</span>
+            <div class="min-w-0"><a href="{% url 'market:seller_product_edit' p.pk %}" class="font-semibold break-words text-slate-900 hover:text-violet-600 dark:text-slate-100">{{ p.name }}</a>
+              <span class="mt-0.5 flex flex-wrap gap-1"><span class="inline-block rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">{{ p.category.name }}</span>{% if p.status == 'hidden' %}<span class="inline-block rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500 dark:bg-slate-800">Нуусан</span>{% endif %}</span></div></div></td>
+          <td class="px-3 py-3"><span class="inline-block rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap tabular-nums {% if p.stock == 0 %}bg-red-100 text-red-600{% elif p.stock <= low_level %}bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300{% else %}bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300{% endif %}">{% if p.stock == 0 %}Дууссан{% else %}{{ p.stock }} ш{% endif %}</span>{% if p.forecast %}<span class="mt-1 block text-[11px] font-medium whitespace-nowrap {% if p.forecast.warn %}text-amber-600 dark:text-amber-400{% else %}text-slate-400{% endif %}">{{ p.forecast.text }}</span>{% endif %}</td>
+          <td class="min-w-[9.5rem] px-3 py-3">
+            <details class="relative" data-price>
+              <summary title="Үнэ шинэчлэх" class="press inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 py-1 font-semibold tabular-nums text-slate-900 hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800 [&::-webkit-details-marker]:hidden">{{ p.price|money }}{% icon 'pencil' 12 'text-slate-400' %}</summary>
+              <form method="post" action="{% url 'market:seller_product_price' p.pk %}" class="absolute left-0 z-20 mt-1 flex w-56 items-center gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <input type="number" name="price" min="1" value="{{ p.price }}" aria-label="Үнэ: {{ p.name }}" class="fld !px-3 !py-1.5 !text-sm font-semibold tabular-nums">
+              <button title="Үнэ шинэчлэх" aria-label="Үнэ шинэчлэх: {{ p.name }}" class="press rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50 dark:border-slate-700">{% icon 'check' 13 %}</button>
+            </form>
+            </details></td>
+          {% if extras %}<td class="hidden px-3 py-3 tabular-nums text-slate-500 xl:table-cell">{{ p.sold }}</td>{% endif %}
+          <td class="px-4 py-3"><div class="flex items-center justify-end gap-0.5 whitespace-nowrap">
+            <details class="relative" data-receipt data-open="restock-{{ p.pk }}">
+              <summary title="Бараа орлого авах" class="press flex cursor-pointer list-none items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 [&::-webkit-details-marker]:hidden">{% icon 'package-open' 13 %} Орлого</summary>
+              <form method="post" action="{% url 'market:seller_product_restock' p.pk %}" class="absolute right-0 z-20 mt-1 w-60 space-y-2 rounded-2xl whitespace-normal border border-slate-200 bg-white p-3 text-left shadow-xl dark:border-slate-700 dark:bg-slate-900">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <label class="block text-[11px] text-slate-500">Орсон тоо<input type="number" name="add" min="1" placeholder="+" class="fld mt-1 !py-1.5"></label>
+                <label class="block text-[11px] text-slate-500">Тэмдэглэл<input name="note" maxlength="120" placeholder="жишээ: нийлүүлэгч А" class="fld mt-1 !py-1.5"></label>
+                <button class="press w-full rounded-lg bg-violet-600 px-3 py-2 text-xs font-semibold text-white">Бараа орлого авах</button>
+              </form>
+            </details>
+            <details class="relative" data-menu>
+              <summary aria-label="Засах, нуух, устгах: {{ p.name }}" title="Засах, нуух, устгах" class="press flex cursor-pointer list-none rounded-md p-1.5 text-slate-400 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-800 [&::-webkit-details-marker]:hidden">{% icon 'ellipsis' 16 %}</summary>
+              <div class="absolute right-0 z-20 mt-1 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-left text-sm shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                <a href="{% url 'market:seller_product_edit' p.pk %}" class="menu-row">{% icon 'pencil' 15 %} Засах</a>
+                <form method="post" action="{% url 'market:seller_product_toggle' p.pk %}">{% csrf_token %}<button class="menu-row w-full">{% if p.status == 'active' %}{% icon 'archive' 15 %} Нуух{% else %}{% icon 'package-open' 15 %} Худалдаанд гаргах{% endif %}</button></form>
+                <form method="post" action="{% url 'market:seller_product_delete' p.pk %}" data-confirm="«{{ p.name }}» барааг устгах уу?" class="border-t border-slate-100 dark:border-slate-800">{% csrf_token %}<button class="menu-row w-full text-red-600 dark:text-red-400">{% icon 'trash-2' 15 %} Устгах</button></form>
+              </div>
+            </details>
+          </div></td>
+        </tr>
+        {% endfor %}
+      </tbody></table></div>
+  </div>
+  {% include 'market/partials/pager.html' %}
+{% endif %}
+{% endblock %}

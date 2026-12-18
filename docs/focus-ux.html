@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus · Хэрэглэхэд хялбар байдлын шинжилгээ ба mock</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#2b7fff; --bg:#f6f8fd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1200px; margin:0 auto; padding:36px 24px 80px; }
+  h1 { font-size:30px; letter-spacing:-.02em; margin:0 0 6px; } h2 { font-size:21px; margin:34px 0 10px; } h3 { font-size:18px; margin:0; } h4 { margin:0 0 6px; font-size:13px; }
+  .sub { color:var(--muted); max-width:85ch; margin:0 0 18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; }
+  .kpi b { display:block; font-size:26px; color:var(--brand); } .kpi span { color:var(--muted); font-size:12.5px; }
+  .cmps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .bar { display:grid; grid-template-columns:78px 1fr 58px; align-items:center; gap:8px; font-size:12px; margin:4px 0; }
+  .track { height:10px; background:#eef2f7; border-radius:99px; overflow:hidden; } .fill { display:block; height:100%; background:#94a3b8; border-radius:99px; } .fill.me { background:var(--brand); }
+  .bar b { text-align:right; font-variant-numeric:tabular-nums; }
+  table.data, table.sum { width:100%; border-collapse:collapse; background:#fff; font-size:12.5px; }
+  .data th, .data td, .sum th, .sum td { border-bottom:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  .data th, .sum th { background:#f1f5f9; } tr.me td { background:#f3f8ff; font-weight:600; }
+  .rules li { margin:4px 0; }
+  .uc { background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:22px; }
+  .uc > header { display:flex; gap:12px; align-items:center; margin-bottom:10px; }
+  .no { flex:none; min-width:38px; height:38px; padding:0 8px; border-radius:99px; background:var(--brand); color:#fff; font-weight:800; display:grid; place-items:center; }
+  .who { margin:4px 0 0; display:flex; gap:6px; } .actor, .chip { font-size:11.5px; font-weight:600; border-radius:99px; padding:2px 9px; }
+  .actor { background:#e8f1ff; color:#1d4ed8; } .chip { border:1px dashed #94a3b8; color:#475569; }
+  .grid2 { display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:start; }
+  .ctx { border:1px solid var(--line); border-radius:14px; padding:6px; background:#fbfcff; margin-bottom:10px; } .ctx svg { width:100%; height:auto; display:block; }
+  .spec { width:100%; border-collapse:collapse; font-size:12.5px; } .spec th { width:132px; text-align:left; color:var(--muted); font-weight:600; padding:4px 8px 4px 0; vertical-align:top; } .spec td { padding:4px 0; }
+  .spec tr + tr th, .spec tr + tr td { border-top:1px solid var(--line); }
+  .good { color:#0b8a5c; } .bad { color:#d63a63; }
+  code { background:#eef2f7; border-radius:5px; padding:1px 5px; font-size:11.5px; }
+  .win { margin:0; border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; background:#fff; }
+  .bar3 { display:flex; gap:5px; align-items:center; padding:6px 9px; background:#eef2f7; border-bottom:1px solid #d9e0ea; } .bar3 i { width:8px; height:8px; border-radius:50%; background:#cbd5e1; }
+  .bar3 span { margin-left:6px; background:#fff; border-radius:6px; padding:0 8px; font:11px ui-monospace,Menlo,monospace; color:#475569; }
+  .view img { display:block; width:100%; height:auto; }
+  .note { color:var(--muted); font-size:12px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media print {
+    @page { size:A4 landscape; margin:9mm; }
+    body { background:#fff; font-size:11.5px; } main { max-width:none; padding:0; }
+    .page { break-after:page; } .uc { break-inside:avoid; break-after:page; border:none; padding:0; margin:0; }
+    .view { max-height:118mm; overflow:hidden; }
+    h2 { margin-top:0; }
+  }
+  @media (max-width:860px) { .grid2, .two, .cmps, .kpis { grid-template-columns:1fr; } }
+</style></head><body><main>
+
+<section class="page">
+<h1>Focus · Хэрэглэхэд хялбар байдлын шинжилгээ ба mock</h1>
+<p class="sub">Use case диаграмын 13 use case, 3 «include» дэлгэц бүрийг хэмжиж, Shoppy.mn ба AliExpress-тэй ижил аргаар харьцуулав. Зорилго нь хэрэглэгчийн санах ойд (ажлын санах ой) бага ачаалал өгөх, нэг дэлгэцэнд хэт олон зүйл оруулахгүй байх юм.</p>
+<div class="kpis">
+  <div class="card kpi"><b>80%</b><span>Барааны хуудас: Shoppy.mn-ээс цөөн control (22 / 108)</span></div>
+  <div class="card kpi"><b>84%</b><span>Барааны хуудас: AliExpress-ээс цөөн үг (90 / 571)</span></div>
+  <div class="card kpi"><b>79%</b><span>Барааны жагсаалт: Shoppy.mn-ээс цөөн control (92 / 436)</span></div>
+  <div class="card kpi"><b>16</b><span>Control class: use case бүрд нэг (13 + 3 «include»)</span></div>
+</div>
+
+<h2>1. Арга зүй</h2>
+<div class="two">
+<div class="card"><ul class="rules">
+  <li><b>Control</b>: харагдаж буй холбоос, товч, бөглөх талбар бүр нэг сонголт. Сонголт олон байх тусам шийдвэр гаргахад удна.</li>
+  <li><b>Хикийн хууль</b>: сонгох хугацаа ≈ b · log₂(n + 1). Эндээс «шийдвэрийн бит» = log₂(эхний дэлгэцэнд харагдах control + 1).</li>
+  <li><b>Миллерийн 7 ± 2</b>: хүн нэг дор 5–9 бүлэг мэдээллийг санаж чадна. Тиймээс дэлгэц бүрийг ≤ 7 мэдээллийн бүлэгт багтаав.</li>
+  <li><b>Үгийн тоо</b>: уншиж ойлгох ачаалал. Дунджаар минутад 200 үг уншина гэж тооцов.</li>
+  <li><b>DOM элемент</b>: хуудасны бүтцийн нарийн төвөгтэй байдал, хөтчийн ачаалал.</li>
+</ul></div>
+<div class="card"><p class="note">Хэмжилт: Focus-ийн дэлгэц бүрийг <code>scripts/capture_mockups.mjs</code> ажиллаж буй сайтаас автоматаар хэмжинэ (1280 px өргөн, эхний 900 px). Shoppy.mn, AliExpress-ийг 2026-11-29-нд адил дүрмээр гараар хэмжив (1440 × 900, ачаалсны дараа, гүйлгээгүй). Тэдний хуудас өдөр бүр өөрчлөгддөг тул энэ нь агшин зуурын зураг юм. Focus-ийг 6 дэлгүүр, 62 бараатай жишээ өгөгдлөөр (нэг хуудсанд 20 бараа), бусад сайтыг хайлтын үр дүнгээр (40–60 бараа) хэмжив.</p>
+<p class="note">¹ Шийдвэрийн бит = log₂(эхний дэлгэцний control + 1). ² Бүх үгийг 200 үг/мин хурдаар уншихад.</p></div>
+</div>
+
+<h2>2. Харьцуулалт</h2>
+<div class="cmps"><div class="cmp"><h4>Нүүр хуудас</h4><div class="bar"><span class="who">Shoppy.mn</span><span class="track"><span class="fill " style="width:40%"></span></span><b>89</b></div><div class="bar"><span class="who">AliExpress</span><span class="track"><span class="fill " style="width:100%"></span></span><b>224</b></div><div class="bar"><span class="who">Focus</span><span class="track"><span class="fill me" style="width:26%"></span></span><b>59</b></div></div><div class="cmp"><h4>Барааны жагсаалт</h4><div class="bar"><span class="who">Shoppy.mn</span><span class="track"><span class="fill " style="width:100%"></span></span><b>436</b></div><div class="bar"><span class="who">AliExpress</span><span class="track"><span class="fill " style="width:58%"></span></span><b>253</b></div><div class="bar"><span class="who">Focus</span><span class="track"><span class="fill me" style="width:21%"></span></span><b>92</b></div></div><div class="cmp"><h4>Барааны хуудас</h4><div class="bar"><span class="who">Shoppy.mn</span><span class="track"><span class="fill " style="width:100%"></span></span><b>108</b></div><div class="bar"><span class="who">AliExpress</span><span class="track"><span class="fill " style="width:89%"></span></span><b>96</b></div><div class="bar"><span class="who">Focus</span><span class="track"><span class="fill me" style="width:20%"></span></span><b>22</b></div></div></div>
+<p class="note">Дээрх зураас: нийт control-ын тоо. Цэнхэр нь Focus.</p>
+</section>
+
+<section class="page">
+<table class="data"><thead><tr><th>Хуудас</th><th>Сайт</th><th>Control</th><th>Эхний дэлгэцэнд</th><th>Шийдвэрийн бит¹</th><th>Үг</th><th>Унших хугацаа²</th><th>Элемент (DOM)</th></tr></thead><tbody><tr class=""><td rowspan="3"><b>Нүүр хуудас</b></td><td>Shoppy.mn</td><td>89</td><td>42</td><td>5.4</td><td>337</td><td>1.7 мин</td><td>1,180</td></tr><tr class=""><td>AliExpress</td><td>224</td><td>35</td><td>5.2</td><td>4,068</td><td>20.3 мин</td><td>3,840</td></tr><tr class="me"><td>Focus</td><td>59</td><td>22</td><td>4.5</td><td>263</td><td>1.3 мин</td><td>915</td></tr><tr class=""><td rowspan="3"><b>Барааны жагсаалт</b></td><td>Shoppy.mn</td><td>436</td><td>109</td><td>6.8</td><td>1,311</td><td>6.6 мин</td><td>3,949</td></tr><tr class=""><td>AliExpress</td><td>253</td><td>44</td><td>5.5</td><td>1,486</td><td>7.4 мин</td><td>2,069</td></tr><tr class="me"><td>Focus</td><td>92</td><td>55</td><td>5.8</td><td>239</td><td>1.2 мин</td><td>1,053</td></tr><tr class=""><td rowspan="3"><b>Барааны хуудас</b></td><td>Shoppy.mn</td><td>108</td><td>74</td><td>6.2</td><td>806</td><td>4.0 мин</td><td>907</td></tr><tr class=""><td>AliExpress</td><td>96</td><td>16</td><td>4.1</td><td>571</td><td>2.9 мин</td><td>1,088</td></tr><tr class="me"><td>Focus</td><td>22</td><td>19</td><td>4.3</td><td>90</td><td>0.5 мин</td><td>359</td></tr></tbody></table>
+<h2>3. Focus-ийн давуу тал ба дутагдал</h2>
+<div class="two">
+<div class="card"><h4>Давуу тал</h4><ul class="rules">
+  <li><b>Нэг дэлгэц = нэг use case.</b> Дэлгэц бүр диаграмын нэг үйлдэлд зориулагдсан, нэг гол товчтой. Хямдрал, сурталчилгаа, апп татах зэрэг хажуугийн зүйл байхгүй.</li>
+  <li><b>Цөөн сонголт.</b> Барааны хуудас 22 control-той (Shoppy.mn 108, AliExpress 96), 90 үгтэй (806, 571).</li>
+  <li><b>Хөнгөн хуудас.</b> Барааны хуудас 359 элементтэй (907, 1088).</li>
+  <li><b>Захиалгын алхам ил тод.</b> Сагс → ① Хаяг оруулах ② Төлбөр сонгох → Баталгаажилт; хүлээн авмагц үнэлгээ рүү шууд шилжинэ (диаграмын «include»).</li>
+  <li><b>Олон дэлгүүр нэг сагс.</b> Дэлгүүр бүрээр бүлэглэгдэж, хүргэлт нь тусдаа харагдана. Баталгаажсан дэлгүүр ✓ тэмдэгтэй.</li>
+  <li><b>Монгол хэл, утасны дугаараар бүртгэл</b>, нэг мөр нэр томьёо (<code>docs/terminology.md</code>).</li>
+</ul></div>
+<div class="card"><h4>Дутагдал (шударгаар)</h4><ul class="rules">
+  <li>Барааны тоо, ассортимент бага. Зургаар хайх, апп, ваучер, хямдрал, хадгалах жагсаалт байхгүй (диаграмд байхгүй тул зориуд оруулаагүй).</li>
+  <li>AliExpress-ийн барааны хуудасны эхний дэлгэц илүү цөөн control-той (16 / 19), учир нь тэд бусад зүйлийг доош нь байрлуулдаг.</li>
+  <li>Барааны жагсаалт Focus-ийн хамгийн «хүнд» дэлгэц (92 control): толгой ~10 + шүүлтүүр + бараа бүрд ~4.</li>
+  <li>Дансаар төлөхөд шилжүүлгийг шалгах алхам үндсэн горимд байхгүй (диаграмд байхгүй).</li>
+  <li>Төсвөөс хэтэрсэн дэлгэц: байхгүй.</li>
+</ul></div>
+</div>
+
+<h2>4. Mock-ийн дүрэм</h2>
+<div class="card"><ol class="rules">
+  <li>Нэг дэлгэц нэг use case-ийг хэрэгжүүлнэ, нэг <b>гол товч</b>той (цэнхэр).</li>
+  <li>Дэлгэц ≤ <b>7 мэдээллийн бүлэг</b>. Бүлэг доторх сонголтуудыг (жишээ нь хаягийн 4 талбар) нэг бүлэг гэж тоолно.</li>
+  <li>Толгой хэсэг бүх хуудсанд адилхан (~10 control). Хэрэглэгч нэг удаа сурна, дахин санах шаардлагагүй.</li>
+  <li>Бөглөх талбар ≤ 8, шаардлагагүй талбар «заавал биш» гэж бичигдэнэ.</li>
+  <li>Robustness шинжилгээгээр: дэлгэц бүр <b>Boundary</b>, use case бүр нэг <b>Control class</b>, өгөгдөл нь ER диаграмын <b>Entity</b>.</li>
+</ol></div>
+
+<h2>5. Дэлгэц бүрт хэдэн control байх ёстой вэ? (төсөв)</h2>
+<div class="two">
+<div class="card"><ul class="rules">
+  <li><b>Бөглөх, шийдэх дэлгэц</b> (бүртгэл, сагс, захиалах, тохиргоо, маягт): эхний дэлгэцэнд <b>≤ 31 control</b> (≤ 5 бит), <b>≤ 8 талбар</b>, нэг гол товч.</li>
+  <li><b>Харах дэлгэц</b> (бараа хайх, жагсаалт, админы хүснэгт): эхний дэлгэцэнд <b>≤ 63 control</b> (≤ 6 бит); хэрэглэгч бүгдийг биш, нүдээрээ гүйлгэж хайна.</li>
+  <li>Аль ч дэлгэц <b>≤ 7 мэдээллийн бүлэг</b> (Миллер). Толгой хэсэг (~10 control) бүх хуудсанд ижил тул нэг бүлэг.</li>
+  <li>Ашиглагдсан control-ын төрөл (бүх дэлгэцэд нийт): товч, холбоос, текст талбар, сонгох жагсаалт, радио, чип, таб, хуудаслалт, од (1–5).</li>
+</ul></div>
+<div class="card"><h4>Ижил төрлийн системийн давуу тал, юу авсан бэ</h4><ul class="rules">
+  <li><b>Shoppy.mn</b>: монгол хэл, нэг «АНГИЛАЛ» товчийн mega menu, ангиллын тойрог дүрс, шүүлтүүрийн −/+ хэсгүүд, ил «Хамтран ажиллах» зам → Focus-д ангилал, шүүлтүүр, «Дэлгүүр нээх».</li>
+  <li><b>AliExpress</b>: ангиллын хуудас (зүүн таб, баруун тойрог зураг), хэрэглэгдсэн шүүлтүүрийн чип, нэвтрэх/бүртгүүлэх нэг картад, «Confirm received» дараа үнэлгээ → Focus-д ангиллын хуудас, чип, таб, «include» урсгал.</li>
+  <li><b>Аваагүй</b> (диаграмд байхгүй): хямдрал, flash deal, купон, хадгалах, апп татах, чат, дэлгүүрийн од, слайдер.</li>
+</ul></div>
+</div>
+
+<h2>6. Хэдэн control class вэ?</h2>
+<table class="sum"><thead><tr><th>№</th><th>Use case</th><th>Оролцогч</th><th>Control class</th><th>Мэдээллийн бүлэг</th><th>Control</th><th>Эхний дэлгэцэнд</th><th>Төсөв</th></tr></thead><tbody><tr><td>1</td><td>Бараа хайж үзэх</td><td>Зочин</td><td><code>ProductSearchControl</code></td><td>6</td><td>92</td><td>55</td><td class="good">≤ 63 ✓</td></tr><tr><td>2</td><td>Бүртгүүлэх</td><td>Зочин</td><td><code>RegistrationControl</code></td><td>4</td><td>10</td><td>10</td><td class="good">≤ 31 ✓</td></tr><tr><td>3</td><td>Сагсанд бараа нэмж, хасах</td><td>Хэрэглэгч</td><td><code>CartControl</code></td><td>4</td><td>23</td><td>23</td><td class="good">≤ 31 ✓</td></tr><tr><td>4</td><td>Бараа захиалах</td><td>Хэрэглэгч</td><td><code>OrderControl</code></td><td>5</td><td>22</td><td>17</td><td class="good">≤ 31 ✓</td></tr><tr><td>4.1</td><td>Хаяг оруулах</td><td>Хэрэглэгч</td><td><code>AddressControl</code></td><td>4</td><td>22</td><td>17</td><td class="good">≤ 31 ✓</td></tr><tr><td>4.2</td><td>Төлбөр сонгох</td><td>Хэрэглэгч</td><td><code>PaymentControl</code></td><td>5</td><td>16</td><td>16</td><td class="good">≤ 31 ✓</td></tr><tr><td>5</td><td>Захиалга цуцлах</td><td>Хэрэглэгч</td><td><code>OrderCancelControl</code></td><td>3</td><td>16</td><td>13</td><td class="good">≤ 31 ✓</td></tr><tr><td>6</td><td>Хүлээн авсныг баталгаажуулах</td><td>Хэрэглэгч</td><td><code>ReceiptConfirmControl</code></td><td>3</td><td>15</td><td>15</td><td class="good">≤ 31 ✓</td></tr><tr><td>6.1</td><td>Бараа үнэлэх</td><td>Хэрэглэгч</td><td><code>ReviewControl</code></td><td>4</td><td>21</td><td>15</td><td class="good">≤ 31 ✓</td></tr><tr><td>7</td><td>Дэлгүүр нээж тохируулах</td><td>Борлуулагч</td><td><code>StoreSetupControl</code></td><td>4</td><td>14</td><td>14</td><td class="good">≤ 31 ✓</td></tr><tr><td>8</td><td>Бараа нэмж, хасах, засах</td><td>Борлуулагч</td><td><code>ProductEditControl</code></td><td>6</td><td>18</td><td>18</td><td class="good">≤ 31 ✓</td></tr><tr><td>9</td><td>Үнэ шинэчлэх</td><td>Борлуулагч</td><td><code>PriceUpdateControl</code></td><td>3</td><td>23</td><td>23</td><td class="good">≤ 31 ✓</td></tr><tr><td>10</td><td>Бараа орлого авах</td><td>Борлуулагч</td><td><code>StockReceiptControl</code></td><td>4</td><td>23</td><td>23</td><td class="good">≤ 31 ✓</td></tr><tr><td>11</td><td>Дэлгүүр баталгаажуулж, хаах</td><td>Admin</td><td><code>StoreApprovalControl</code></td><td>3</td><td>13</td><td>12</td><td class="good">≤ 63 ✓</td></tr><tr><td>12</td><td>Ангилал нэмж, засах</td><td>Admin</td><td><code>CategoryControl</code></td><td>3</td><td>42</td><td>31</td><td class="good">≤ 63 ✓</td></tr><tr><td>13</td><td>Борлуулалтын статистик харах</td><td>Admin</td><td><code>SalesStatisticsControl</code></td><td>3</td><td>13</td><td>12</td><td class="good">≤ 63 ✓</td></tr></tbody></table>
+<p class="note">Нийт: <b>16 control class</b>, эхний дэлгэцний төсөвт багтсан нь <b>16 / 16</b> (use case бүрд нэг, «include» гурав нь тусдаа), <b>13 дэлгэц (Boundary)</b>, <b>15 entity</b> (ADMIN, CART, CART_ITEM, CATEGORY, CUSTOMER, DELIVERY, ORDER, ORDER_ITEM, PAYMENT, PRODUCT, REVIEW, SELLER, STOCK_RECEIPT, STORE, SUB_ORDER). Django дээр control class бүр <code>market/views_*.py</code>-ийн view функц ба <code>market/services.py</code>-ийн бизнес логикоор хэрэгжсэн.</p>
+</section>
+
+<section class="page">
+<h2>7. Shoppy.mn ба AliExpress-ээс авсан санаа (use case бүрээр)</h2>
+<table class="sum"><thead><tr><th>№</th><th>Use case</th><th>Shoppy.mn</th><th>AliExpress</th><th>Focus-ийн шийдэл</th><th>Давуу тал</th></tr></thead><tbody><tr><td>1</td><td>Бараа хайж үзэх</td><td>«АНГИЛАЛ» товч ба mega menu, ангиллын тойрог дүрс, хуудаслалт</td><td>Ангиллын хуудас (зүүн талд таб, баруун талд тойрог зураг), шүүлтүүрийн чип, хайлтын санал</td><td>«Бараа эсвэл дэлгүүр хайх», дэлгүүр/бараа гэж бүлэглэсэн санал; ангилал нэг товчинд (mega menu); шүүлтүүр −/+ хэсгүүдтэй, хэрэглэгдсэн шүүлтүүр чипээр; «‹ Өмнөх 1 2 3 Дараах ›»</td><td>Ангилал нүүрэнд нэг л газар; хоосон утгатай шүүлтүүр нуугдана; шүүлтүүрийг нэг даралтаар арилгана; карт бүр нэг линк (4 → 3 control); барааны хуудсанд борлуулагч нэрний доор, үлдэгдэл тоо ширхэгийн хажууд (Shoppy.mn).</td></tr><tr><td>2</td><td>Бүртгүүлэх</td><td>Толгойд «Нэвтрэх»</td><td>«Sign in / Register» нэг картад, таб</td><td>Нэвтрэх | Бүртгүүлэх таб нэг картад, цэс, хайлтгүй цэвэр хуудас; жишээ placeholder; нууц үг харах 👁; алдаа талбарын доор улаанаар</td><td>3 талбар, 10 control. Алдааг илгээхээс өмнө харуулж, дахин бөглөлтийг багасгана.</td></tr><tr><td>3</td><td>Сагсанд бараа нэмж, хасах</td><td>Толгойд «Сагс» дүрс</td><td>Сагсны дүрс дээр тоолуур</td><td>Сагсны дүрсний буланд улаан тоолуур (хоосон бол нуугдана); дэлгүүрээр бүлэглэсэн сагс; +/−/×</td><td>Купон, үнэгүй хүргэлтийн босго зэрэг диаграмд байхгүй зүйлгүй: зөвхөн нэмэх, хасах. Мөр бүр нэг линк, «−» 1 дээр зогсоно (санамсаргүй хасахгүй), «30,000 × 2 = 60,000», утсан дээр «Төлөх дүн · Захиалах» доод талд үргэлж харагдана.</td></tr><tr><td>4</td><td>Бараа захиалах</td><td>—</td><td>Checkout нэг хуудсанд</td><td>Сагс → Хаяг, төлбөр → Баталгаажилт; хуудас дотор ① Хаяг оруулах ② Төлбөр сонгох («include» 2)</td><td>Диаграмын 2 «include» хуудсан дээр дугаартай харагдана. Дутуу талбар, сонгоогүй төлбөрийг илгээхээс өмнө улаанаар хэлнэ.</td></tr><tr><td>4.1</td><td>Хаяг оруулах</td><td>—</td><td>—</td><td>Аймаг, хот → дүүрэг, сум → хороо, баг → дэлгэрэнгүй; бүгд заавал, жишээтэй; дараагийн удаа автоматаар бөглөгдөнө</td><td>Монголын хаягийн бүтэцтэй; хаягаа дахин бичихгүй.</td></tr><tr><td>4.2</td><td>Төлбөр сонгох</td><td>Олон төлбөрийн хэлбэр</td><td>—</td><td>Дансаар шилжүүлэх эсвэл хүргэлтээр бэлнээр: 2 сонголт, урьдчилан сонгогдоогүй; бэлэн мөнгөний хязгааргүй</td><td>Сонголт цөөн (Хикийн хууль); хэрэглэгч өөрөө ухамсартай сонгоно.</td></tr><tr><td>5</td><td>Захиалга цуцлах</td><td>—</td><td>—</td><td>Захиалгын дэлгэрэнгүйд нэг «Захиалга цуцлах» товч, бараа нөөцөд буцна</td><td>3 бүлэг, нэг товч.</td></tr><tr><td>6</td><td>Хүлээн авсныг баталгаажуулах</td><td>—</td><td>«Confirm received» товч, захиалгын төлөвүүд</td><td>Дээр нь төлөв үгээр, доор нь diagram-ын зам огноотой (Захиалсан → Төлөгдсөн → Хүлээн авсан); таб: Бүгд · Төлөх · Хүлээн авах · Үнэлэх; жагсаалтаас шууд «Хүлээн авснаа баталгаажуулах»</td><td>Захиалга хаана явааг нэг харцаар ойлгоно. Жагсаалтад захиалга бүр төлөв, бараа, хүлээгдэж буй ганц алхмаа (Төлөх / Хүлээн авснаа баталгаажуулах / Бараа үнэлэх) харуулна; 10-аар хуудаслана.</td></tr><tr><td>6.1</td><td>Бараа үнэлэх</td><td>—</td><td>Хүлээн авсны дараа үнэлгээ</td><td>Баталгаажуулмагц «Бараагаа үнэлэх» хэсэг рүү шууд шилжинэ (#review); 1–5 од, сэтгэгдэл заавал биш</td><td>«include» харилцааг хэрэглэгч алхам болгон мэдэрнэ; хүлээн авсан хүн л үнэлнэ; од урьдчилан сонгогдоогүй, сонгосон үнэлгээ үгээр («Сайн») гарна.</td></tr><tr><td>7</td><td>Дэлгүүр нээж тохируулах</td><td>Толгойд «Хамтран ажиллах»</td><td>—</td><td>Цэнхэр туузны баруун үзүүрт «Дэлгүүр нээх» товч; нэг дэлгэцийн бүртгэл; баталгаажтал «хүлээж байна» тууз</td><td>Борлуулагч болох зам ил; админы баталгааг хүлээж байгааг тодорхой хэлнэ.</td></tr><tr><td>8</td><td>Бараа нэмж, хасах, засах</td><td>—</td><td>—</td><td>Нэг маягт: нэр, ангилал, үнэ, үлдэгдэл, зураг, тайлбар; жишээтэй, илгээхээс өмнө шалгана. Жагсаалтад «…» цэс: Засах · Нуух · Устгах (бичигтэй)</td><td>6 бүлэг, 8 талбар; мөр бүрд нэг харандаа (үнэ).</td></tr><tr><td>9</td><td>Үнэ шинэчлэх</td><td>—</td><td>—</td><td>Жагсаалтаас шууд үнэ солих; самбарт «Үнэ шинэчлэх» карт</td><td>Тусдаа хуудас нээлгүй нэг мөрөнд.</td></tr><tr><td>10</td><td>Бараа орлого авах</td><td>—</td><td>—</td><td>Жагсаалтаас шууд «Бараа орлого авах»; самбарын карт үлдэгдэл бага бараа руу шууд хөтөлнө; бага үлдэгдэл шар өнгөтэй</td><td>Нэг мөрөнд, түүх нь мөрдөх боломжтой.</td></tr><tr><td>11</td><td>Дэлгүүр баталгаажуулж, хаах</td><td>—</td><td>—</td><td>Хүлээгдэж буй дэлгүүр эхэнд, барааны тоотой; «Баталгаажуулах», «Хаах» (хаахаас өмнө асууна); баталгаажсан дэлгүүр нүүрэнд ✓ тэмдэгтэй</td><td>Нэг дэлгэц; баталгаа нь худалдан авагчид харагдана.</td></tr><tr><td>12</td><td>Ангилал нэмж, засах</td><td>—</td><td>—</td><td>Ангиллын мод: нэр дээр дарж засна, устгах товч зөвхөн хоосон ангилалд; дэд ангилал, барааны тоо; маягт: нэр, эрэмбэ, эцэг ангилал</td><td>3 бүлэг; 62 → 40 control.</td></tr><tr><td>13</td><td>Борлуулалтын статистик харах</td><td>—</td><td>—</td><td>Нийт борлуулалт, төлөгдсөн захиалга, дэлгүүр тус бүрээр (зураасан график)</td><td>Тоонууд нэг дэлгэцэнд.</td></tr></tbody></table>
+<p class="note">Эх сурвалж: Shoppy.mn ба AliExpress-ийн нүүр, хайлт, барааны хуудсыг 2026-11-29-нд өөрөө харсан; хуваан төлөх нь shoppy.mn-ийн App Store-ийн тайлбараас; AliExpress-ийн «Confirm received», захиалгын төлөв нь худалдан авагчийн гарын авлагуудаас (албан бус эх сурвалж). «—» нь нэвтрэлгүйгээр харж, баталгаажуулж чадаагүй хэсэг (сагс, захиалга, борлуулагч, админ).</p>
+</section>
+
+<h2>8. Use case бүрийн дэлгэц</h2>
+<article class="uc">
+<header><span class="no">1</span><div><h3>Бараа хайж үзэх</h3><p class="who"><span class="actor">Зочин</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 120" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="44.0" r="7"/><path d="M30 51.0v18M18 58.0h24M30 69.0l-10 14M30 69.0l10 14"/></g><text x="30" y="96.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Зочин</text><line x1="48" y1="60.0" x2="120" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="44.0" x2="128" y2="76.0"/><line x1="128" y1="60.0" x2="136" y2="60.0"/><circle cx="152" cy="60.0" r="16"/></g><text x="152" y="92.0" text-anchor="middle" font-size="9.5" fill="#334155">/products/</text><line x1="170" y1="60.0" x2="268" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="60.0" r="16"/><path d="M286 40.0l6 4-6 4" fill="none"/></g><text x="290" y="92.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">ProductSearchControl</text><line x1="308" y1="60.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text><line x1="308" y1="60.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">CATEGORY</text><line x1="308" y1="60.0" x2="452" y2="94.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="94.0" r="13"/><line x1="459" y1="110.0" x2="485" y2="110.0"/></g><text x="494" y="98.0" font-size="11" font-weight="700" fill="#0f172a">STORE</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/products/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Барааг нээх</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">6</b> / 7: Толгой (хайлт, сагс) · Шүүлтүүр · Хэрэглэгдсэн шүүлтүүр · Эрэмбэ · Барааны жагсаалт · Хуудаслалт</td></tr>
+      <tr><th>Control</th><td>92 нийт · 55 эхний дэлгэцэнд · 3 бөглөх талбар · 5.8 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 63 control (харах дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>«Бараа эсвэл дэлгүүр хайх», дэлгүүр/бараа гэж бүлэглэсэн санал; ангилал нэг товчинд (mega menu); шүүлтүүр −/+ хэсгүүдтэй, хэрэглэгдсэн шүүлтүүр чипээр; «‹ Өмнөх 1 2 3 Дараах ›»</td></tr>
+      <tr><th>Давуу тал</th><td>Ангилал нүүрэнд нэг л газар; хоосон утгатай шүүлтүүр нуугдана; шүүлтүүрийг нэг даралтаар арилгана; карт бүр нэг линк (4 → 3 control); барааны хуудсанд борлуулагч нэрний доор, үлдэгдэл тоо ширхэгийн хажууд (Shoppy.mn).</td></tr>
+      <tr><th>Control class</th><td><code>ProductSearchControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>home, catalog, categories, product_detail, suggest</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>PRODUCT, CATEGORY, STORE</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/products/</span></div><div class="view"><img src="mockups/01-guest-browse.png" alt="Бараа хайж үзэх" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">2</span><div><h3>Бүртгүүлэх</h3><p class="who"><span class="actor">Зочин</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Зочин</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/register/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">RegistrationControl</text><line x1="308" y1="43.0" x2="452" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="43.0" r="13"/><line x1="459" y1="59.0" x2="485" y2="59.0"/></g><text x="494" y="47.0" font-size="11" font-weight="700" fill="#0f172a">CUSTOMER</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/register/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Бүртгүүлэх</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">4</b> / 7: Нэвтрэх | Бүртгүүлэх таб · Нэр, утас, нууц үг · Бүртгүүлэх товч · Дэлгүүр нээх холбоос</td></tr>
+      <tr><th>Control</th><td>10 нийт · 10 эхний дэлгэцэнд · 3 бөглөх талбар · 3.5 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Нэвтрэх | Бүртгүүлэх таб нэг картад, цэс, хайлтгүй цэвэр хуудас; жишээ placeholder; нууц үг харах 👁; алдаа талбарын доор улаанаар</td></tr>
+      <tr><th>Давуу тал</th><td>3 талбар, 10 control. Алдааг илгээхээс өмнө харуулж, дахин бөглөлтийг багасгана.</td></tr>
+      <tr><th>Control class</th><td><code>RegistrationControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>register_view, login_view</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>CUSTOMER</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/register/</span></div><div class="view"><img src="mockups/04-guest-register.png" alt="Бүртгүүлэх" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">3</span><div><h3>Сагсанд бараа нэмж, хасах</h3><p class="who"><span class="actor">Хэрэглэгч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 120" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="44.0" r="7"/><path d="M30 51.0v18M18 58.0h24M30 69.0l-10 14M30 69.0l10 14"/></g><text x="30" y="96.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="60.0" x2="120" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="44.0" x2="128" y2="76.0"/><line x1="128" y1="60.0" x2="136" y2="60.0"/><circle cx="152" cy="60.0" r="16"/></g><text x="152" y="92.0" text-anchor="middle" font-size="9.5" fill="#334155">/cart/</text><line x1="170" y1="60.0" x2="268" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="60.0" r="16"/><path d="M286 40.0l6 4-6 4" fill="none"/></g><text x="290" y="92.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">CartControl</text><line x1="308" y1="60.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">CART</text><line x1="308" y1="60.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">CART_ITEM</text><line x1="308" y1="60.0" x2="452" y2="94.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="94.0" r="13"/><line x1="459" y1="110.0" x2="485" y2="110.0"/></g><text x="494" y="98.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/cart/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Захиалах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">4</b> / 7: Дэлгүүрийн бүлэг · Бараа: тоо +/−, хасах × · Нийт дүн · Захиалах товч</td></tr>
+      <tr><th>Control</th><td>23 нийт · 23 эхний дэлгэцэнд · 1 бөглөх талбар · 4.6 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Сагсны дүрсний буланд улаан тоолуур (хоосон бол нуугдана); дэлгүүрээр бүлэглэсэн сагс; +/−/×</td></tr>
+      <tr><th>Давуу тал</th><td>Купон, үнэгүй хүргэлтийн босго зэрэг диаграмд байхгүй зүйлгүй: зөвхөн нэмэх, хасах. Мөр бүр нэг линк, «−» 1 дээр зогсоно (санамсаргүй хасахгүй), «30,000 × 2 = 60,000», утсан дээр «Төлөх дүн · Захиалах» доод талд үргэлж харагдана.</td></tr>
+      <tr><th>Control class</th><td><code>CartControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>cart_add, cart_update, cart_view</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>CART, CART_ITEM, PRODUCT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/cart/</span></div><div class="view"><img src="mockups/05-customer-cart.png" alt="Сагсанд бараа нэмж, хасах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">4</span><div><h3>Бараа захиалах</h3><p class="who"><span class="actor">Хэрэглэгч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 120" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="44.0" r="7"/><path d="M30 51.0v18M18 58.0h24M30 69.0l-10 14M30 69.0l10 14"/></g><text x="30" y="96.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="60.0" x2="120" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="44.0" x2="128" y2="76.0"/><line x1="128" y1="60.0" x2="136" y2="60.0"/><circle cx="152" cy="60.0" r="16"/></g><text x="152" y="92.0" text-anchor="middle" font-size="9.5" fill="#334155">/checkout/</text><line x1="170" y1="60.0" x2="268" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="60.0" r="16"/><path d="M286 40.0l6 4-6 4" fill="none"/></g><text x="290" y="92.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">OrderControl</text><line x1="308" y1="60.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">ORDER</text><line x1="308" y1="60.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">SUB_ORDER</text><line x1="308" y1="60.0" x2="452" y2="94.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="94.0" r="13"/><line x1="459" y1="110.0" x2="485" y2="110.0"/></g><text x="494" y="98.0" font-size="11" font-weight="700" fill="#0f172a">ORDER_ITEM</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/checkout/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Захиалга баталгаажуулах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">5</b> / 7: Алхам · ① Хаяг оруулах · ② Төлбөр сонгох · Захиалгын дүн · Баталгаажуулах товч</td></tr>
+      <tr><th>Control</th><td>22 нийт · 17 эхний дэлгэцэнд · 6 бөглөх талбар · 4.2 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Сагс → Хаяг, төлбөр → Баталгаажилт; хуудас дотор ① Хаяг оруулах ② Төлбөр сонгох («include» 2)</td></tr>
+      <tr><th>Давуу тал</th><td>Диаграмын 2 «include» хуудсан дээр дугаартай харагдана. Дутуу талбар, сонгоогүй төлбөрийг илгээхээс өмнө улаанаар хэлнэ.</td></tr>
+      <tr><th>Control class</th><td><code>OrderControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>checkout</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>ORDER, SUB_ORDER, ORDER_ITEM</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/checkout/</span></div><div class="view"><img src="mockups/06-customer-checkout-address.png" alt="Бараа захиалах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">4.1</span><div><h3>Хаяг оруулах</h3><p class="who"><span class="actor">Хэрэглэгч</span><span class="chip">«include» → 4</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/checkout/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">AddressControl</text><line x1="308" y1="43.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">ORDER</text><line x1="308" y1="43.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">DELIVERY</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/checkout/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>(4-ийн нэг хэсэг)</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">4</b> / 7: Утас · Аймаг, хот · Дүүрэг/сум, хороо/баг · Дэлгэрэнгүй хаяг</td></tr>
+      <tr><th>Control</th><td>22 нийт · 17 эхний дэлгэцэнд · 6 бөглөх талбар · 4.2 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Аймаг, хот → дүүрэг, сум → хороо, баг → дэлгэрэнгүй; бүгд заавал, жишээтэй; дараагийн удаа автоматаар бөглөгдөнө</td></tr>
+      <tr><th>Давуу тал</th><td>Монголын хаягийн бүтэцтэй; хаягаа дахин бичихгүй.</td></tr>
+      <tr><th>Control class</th><td><code>AddressControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>checkout (CheckoutForm, locations)</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>ORDER, DELIVERY</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/checkout/</span></div><div class="view"><img src="mockups/06-customer-checkout-address.png" alt="Хаяг оруулах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">4.2</span><div><h3>Төлбөр сонгох</h3><p class="who"><span class="actor">Хэрэглэгч</span><span class="chip">«include» → 4</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/pay/…/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">PaymentControl</text><line x1="308" y1="43.0" x2="452" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="43.0" r="13"/><line x1="459" y1="59.0" x2="485" y2="59.0"/></g><text x="494" y="47.0" font-size="11" font-weight="700" fill="#0f172a">PAYMENT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/pay/…/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Би шилжүүлсэн</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">5</b> / 7: Алхам · Дансны мэдээлэл · Би шилжүүлсэн · Захиалгын дүн · Цуцлах</td></tr>
+      <tr><th>Control</th><td>16 нийт · 16 эхний дэлгэцэнд · 2 бөглөх талбар · 4.1 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Дансаар шилжүүлэх эсвэл хүргэлтээр бэлнээр: 2 сонголт, урьдчилан сонгогдоогүй; бэлэн мөнгөний хязгааргүй</td></tr>
+      <tr><th>Давуу тал</th><td>Сонголт цөөн (Хикийн хууль); хэрэглэгч өөрөө ухамсартай сонгоно.</td></tr>
+      <tr><th>Control class</th><td><code>PaymentControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>checkout (сонголт), pay, pay_report</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>PAYMENT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/pay/…/</span></div><div class="view"><img src="mockups/07-customer-payment.png" alt="Төлбөр сонгох" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">5</span><div><h3>Захиалга цуцлах</h3><p class="who"><span class="actor">Хэрэглэгч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 120" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="44.0" r="7"/><path d="M30 51.0v18M18 58.0h24M30 69.0l-10 14M30 69.0l10 14"/></g><text x="30" y="96.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="60.0" x2="120" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="44.0" x2="128" y2="76.0"/><line x1="128" y1="60.0" x2="136" y2="60.0"/><circle cx="152" cy="60.0" r="16"/></g><text x="152" y="92.0" text-anchor="middle" font-size="9.5" fill="#334155">/orders/…/</text><line x1="170" y1="60.0" x2="268" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="60.0" r="16"/><path d="M286 40.0l6 4-6 4" fill="none"/></g><text x="290" y="92.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">OrderCancelControl</text><line x1="308" y1="60.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">ORDER</text><line x1="308" y1="60.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">SUB_ORDER</text><line x1="308" y1="60.0" x2="452" y2="94.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="94.0" r="13"/><line x1="459" y1="110.0" x2="485" y2="110.0"/></g><text x="494" y="98.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/orders/…/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Захиалга цуцлах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">3</b> / 7: Захиалгын төлөв · Бараа · Цуцлах товч</td></tr>
+      <tr><th>Control</th><td>16 нийт · 13 эхний дэлгэцэнд · 1 бөглөх талбар · 3.8 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Захиалгын дэлгэрэнгүйд нэг «Захиалга цуцлах» товч, бараа нөөцөд буцна</td></tr>
+      <tr><th>Давуу тал</th><td>3 бүлэг, нэг товч.</td></tr>
+      <tr><th>Control class</th><td><code>OrderCancelControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>order_cancel</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>ORDER, SUB_ORDER, PRODUCT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/orders/…/</span></div><div class="view"><img src="mockups/08-customer-order-cancel.png" alt="Захиалга цуцлах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">6</span><div><h3>Хүлээн авсныг баталгаажуулах</h3><p class="who"><span class="actor">Хэрэглэгч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/orders/…/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">ReceiptConfirmControl</text><line x1="308" y1="43.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">SUB_ORDER</text><line x1="308" y1="43.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">DELIVERY</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/orders/…/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Хүлээн авснаа баталгаажуулах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">3</b> / 7: Төлөвийн шугам · Бараа · Баталгаажуулах товч</td></tr>
+      <tr><th>Control</th><td>15 нийт · 15 эхний дэлгэцэнд · 1 бөглөх талбар · 4.0 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Дээр нь төлөв үгээр, доор нь diagram-ын зам огноотой (Захиалсан → Төлөгдсөн → Хүлээн авсан); таб: Бүгд · Төлөх · Хүлээн авах · Үнэлэх; жагсаалтаас шууд «Хүлээн авснаа баталгаажуулах»</td></tr>
+      <tr><th>Давуу тал</th><td>Захиалга хаана явааг нэг харцаар ойлгоно. Жагсаалтад захиалга бүр төлөв, бараа, хүлээгдэж буй ганц алхмаа (Төлөх / Хүлээн авснаа баталгаажуулах / Бараа үнэлэх) харуулна; 10-аар хуудаслана.</td></tr>
+      <tr><th>Control class</th><td><code>ReceiptConfirmControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>confirm_received</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>SUB_ORDER, DELIVERY</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/orders/…/</span></div><div class="view"><img src="mockups/09-customer-confirm-receipt.png" alt="Хүлээн авсныг баталгаажуулах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">6.1</span><div><h3>Бараа үнэлэх</h3><p class="who"><span class="actor">Хэрэглэгч</span><span class="chip">«include» → 6</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 120" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="44.0" r="7"/><path d="M30 51.0v18M18 58.0h24M30 69.0l-10 14M30 69.0l10 14"/></g><text x="30" y="96.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Хэрэглэгч</text><line x1="48" y1="60.0" x2="120" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="44.0" x2="128" y2="76.0"/><line x1="128" y1="60.0" x2="136" y2="60.0"/><circle cx="152" cy="60.0" r="16"/></g><text x="152" y="92.0" text-anchor="middle" font-size="9.5" fill="#334155">/orders/…/#review</text><line x1="170" y1="60.0" x2="268" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="60.0" r="16"/><path d="M286 40.0l6 4-6 4" fill="none"/></g><text x="290" y="92.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">ReviewControl</text><line x1="308" y1="60.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">REVIEW</text><line x1="308" y1="60.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">CUSTOMER</text><line x1="308" y1="60.0" x2="452" y2="94.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="94.0" r="13"/><line x1="459" y1="110.0" x2="485" y2="110.0"/></g><text x="494" y="98.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/orders/…/#review</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Илгээх</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">4</b> / 7: Бараа · Од 1–5 · Сэтгэгдэл · Илгээх товч</td></tr>
+      <tr><th>Control</th><td>21 нийт · 15 эхний дэлгэцэнд · 2 бөглөх талбар · 4.0 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Баталгаажуулмагц «Бараагаа үнэлэх» хэсэг рүү шууд шилжинэ (#review); 1–5 од, сэтгэгдэл заавал биш</td></tr>
+      <tr><th>Давуу тал</th><td>«include» харилцааг хэрэглэгч алхам болгон мэдэрнэ; хүлээн авсан хүн л үнэлнэ; од урьдчилан сонгогдоогүй, сонгосон үнэлгээ үгээр («Сайн») гарна.</td></tr>
+      <tr><th>Control class</th><td><code>ReviewControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>review_create</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>REVIEW, CUSTOMER, PRODUCT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/orders/…/#review</span></div><div class="view"><img src="mockups/10-customer-rate-goods.png" alt="Бараа үнэлэх" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">7</span><div><h3>Дэлгүүр нээж тохируулах</h3><p class="who"><span class="actor">Борлуулагч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Борлуулагч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/seller/shop/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">StoreSetupControl</text><line x1="308" y1="43.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">SELLER</text><line x1="308" y1="43.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">STORE</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/seller/shop/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Хадгалах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">4</b> / 7: Цэс · Дэлгүүрийн мэдээлэл · Хүргэлтийн нөхцөл · Хадгалах товч</td></tr>
+      <tr><th>Control</th><td>14 нийт · 14 эхний дэлгэцэнд · 4 бөглөх талбар · 3.9 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Цэнхэр туузны баруун үзүүрт «Дэлгүүр нээх» товч; нэг дэлгэцийн бүртгэл; баталгаажтал «хүлээж байна» тууз</td></tr>
+      <tr><th>Давуу тал</th><td>Борлуулагч болох зам ил; админы баталгааг хүлээж байгааг тодорхой хэлнэ.</td></tr>
+      <tr><th>Control class</th><td><code>StoreSetupControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>seller_register, shop_settings</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>SELLER, STORE</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/seller/shop/</span></div><div class="view"><img src="mockups/11-seller-shop-settings.png" alt="Дэлгүүр нээж тохируулах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">8</span><div><h3>Бараа нэмж, хасах, засах</h3><p class="who"><span class="actor">Борлуулагч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Борлуулагч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/seller/products/new/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">ProductEditControl</text><line x1="308" y1="43.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text><line x1="308" y1="43.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">CATEGORY</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/seller/products/new/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Хадгалах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">6</b> / 7: Цэс · Нэр, ангилал, төлөв · Үнэ, үлдэгдэл · Зураг · Тайлбар · Хадгалах товч</td></tr>
+      <tr><th>Control</th><td>18 нийт · 18 эхний дэлгэцэнд · 8 бөглөх талбар · 4.2 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Нэг маягт: нэр, ангилал, үнэ, үлдэгдэл, зураг, тайлбар; жишээтэй, илгээхээс өмнө шалгана. Жагсаалтад «…» цэс: Засах · Нуух · Устгах (бичигтэй)</td></tr>
+      <tr><th>Давуу тал</th><td>6 бүлэг, 8 талбар; мөр бүрд нэг харандаа (үнэ).</td></tr>
+      <tr><th>Control class</th><td><code>ProductEditControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>product_create, product_edit, product_toggle, product_delete</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>PRODUCT, CATEGORY</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/seller/products/new/</span></div><div class="view"><img src="mockups/14-seller-product-form.png" alt="Бараа нэмж, хасах, засах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">9</span><div><h3>Үнэ шинэчлэх</h3><p class="who"><span class="actor">Борлуулагч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Борлуулагч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/seller/products/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">PriceUpdateControl</text><line x1="308" y1="43.0" x2="452" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="43.0" r="13"/><line x1="459" y1="59.0" x2="485" y2="59.0"/></g><text x="494" y="47.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/seller/products/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Үнэ хадгалах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">3</b> / 7: Барааны мөр · Шинэ үнэ · Хадгалах</td></tr>
+      <tr><th>Control</th><td>23 нийт · 23 эхний дэлгэцэнд · 1 бөглөх талбар · 4.6 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Жагсаалтаас шууд үнэ солих; самбарт «Үнэ шинэчлэх» карт</td></tr>
+      <tr><th>Давуу тал</th><td>Тусдаа хуудас нээлгүй нэг мөрөнд.</td></tr>
+      <tr><th>Control class</th><td><code>PriceUpdateControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>product_price</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>PRODUCT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/seller/products/</span></div><div class="view"><img src="mockups/13b-seller-update-price.png" alt="Үнэ шинэчлэх" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">10</span><div><h3>Бараа орлого авах</h3><p class="who"><span class="actor">Борлуулагч</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Борлуулагч</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/seller/products/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">StockReceiptControl</text><line x1="308" y1="43.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">STOCK_RECEIPT</text><line x1="308" y1="43.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">PRODUCT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/seller/products/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Бараа орлого авах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">4</b> / 7: Барааны мөр · Орсон тоо · Тэмдэглэл · Бүртгэх</td></tr>
+      <tr><th>Control</th><td>23 нийт · 23 эхний дэлгэцэнд · 1 бөглөх талбар · 4.6 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 31 control (бөглөх, шийдэх дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Жагсаалтаас шууд «Бараа орлого авах»; самбарын карт үлдэгдэл бага бараа руу шууд хөтөлнө; бага үлдэгдэл шар өнгөтэй</td></tr>
+      <tr><th>Давуу тал</th><td>Нэг мөрөнд, түүх нь мөрдөх боломжтой.</td></tr>
+      <tr><th>Control class</th><td><code>StockReceiptControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>product_restock, stock_history</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>STOCK_RECEIPT, PRODUCT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/seller/products/</span></div><div class="view"><img src="mockups/13c-seller-receive-goods.png" alt="Бараа орлого авах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">11</span><div><h3>Дэлгүүр баталгаажуулж, хаах</h3><p class="who"><span class="actor">Admin</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Admin</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/manage/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">StoreApprovalControl</text><line x1="308" y1="43.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">STORE</text><line x1="308" y1="43.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">ADMIN</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/manage/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Баталгаажуулах / Хаах</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">3</b> / 7: Дэлгүүрийн жагсаалт · Төлөв · Баталгаажуулах, Хаах</td></tr>
+      <tr><th>Control</th><td>13 нийт · 12 эхний дэлгэцэнд · 0 бөглөх талбар · 3.7 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 63 control (харах дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Хүлээгдэж буй дэлгүүр эхэнд, барааны тоотой; «Баталгаажуулах», «Хаах» (хаахаас өмнө асууна); баталгаажсан дэлгүүр нүүрэнд ✓ тэмдэгтэй</td></tr>
+      <tr><th>Давуу тал</th><td>Нэг дэлгэц; баталгаа нь худалдан авагчид харагдана.</td></tr>
+      <tr><th>Control class</th><td><code>StoreApprovalControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>dashboard, store_status</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>STORE, ADMIN</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/manage/</span></div><div class="view"><img src="mockups/16-admin-approve-and-close-shops.png" alt="Дэлгүүр баталгаажуулж, хаах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">12</span><div><h3>Ангилал нэмж, засах</h3><p class="who"><span class="actor">Admin</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 86" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="27.0" r="7"/><path d="M30 34.0v18M18 41.0h24M30 52.0l-10 14M30 52.0l10 14"/></g><text x="30" y="79.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Admin</text><line x1="48" y1="43.0" x2="120" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="27.0" x2="128" y2="59.0"/><line x1="128" y1="43.0" x2="136" y2="43.0"/><circle cx="152" cy="43.0" r="16"/></g><text x="152" y="75.0" text-anchor="middle" font-size="9.5" fill="#334155">/manage/categories/</text><line x1="170" y1="43.0" x2="268" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="43.0" r="16"/><path d="M286 23.0l6 4-6 4" fill="none"/></g><text x="290" y="75.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">CategoryControl</text><line x1="308" y1="43.0" x2="452" y2="43.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="43.0" r="13"/><line x1="459" y1="59.0" x2="485" y2="59.0"/></g><text x="494" y="47.0" font-size="11" font-weight="700" fill="#0f172a">CATEGORY</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/manage/categories/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>Ангилал нэмэх</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">3</b> / 7: Ангиллын мод · Нэр, дүрс, эрэмбэ · Хадгалах товч</td></tr>
+      <tr><th>Control</th><td>42 нийт · 31 эхний дэлгэцэнд · 3 бөглөх талбар · 5.0 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 63 control (харах дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Ангиллын мод: нэр дээр дарж засна, устгах товч зөвхөн хоосон ангилалд; дэд ангилал, барааны тоо; маягт: нэр, эрэмбэ, эцэг ангилал</td></tr>
+      <tr><th>Давуу тал</th><td>3 бүлэг; 62 → 40 control.</td></tr>
+      <tr><th>Control class</th><td><code>CategoryControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>categories, category_save, category_delete</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>CATEGORY</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/manage/categories/</span></div><div class="view"><img src="mockups/17-admin-categories.png" alt="Ангилал нэмж, засах" loading="lazy"></div></figure>
+</div>
+</article><article class="uc">
+<header><span class="no">13</span><div><h3>Борлуулалтын статистик харах</h3><p class="who"><span class="actor">Admin</span></p></div></header>
+<div class="grid2">
+  <div>
+    <div class="ctx"><svg viewBox="0 0 640 120" role="img" aria-label="Boundary, control, entity"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="#64748b"/></marker></defs><g stroke="#0f172a" fill="none" stroke-width="1.5"><circle cx="30" cy="44.0" r="7"/><path d="M30 51.0v18M18 58.0h24M30 69.0l-10 14M30 69.0l10 14"/></g><text x="30" y="96.0" text-anchor="middle" font-size="10" font-weight="700" fill="#2b7fff">Admin</text><line x1="48" y1="60.0" x2="120" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#2b7fff" stroke-width="1.6" fill="#e8f1ff"><line x1="128" y1="44.0" x2="128" y2="76.0"/><line x1="128" y1="60.0" x2="136" y2="60.0"/><circle cx="152" cy="60.0" r="16"/></g><text x="152" y="92.0" text-anchor="middle" font-size="9.5" fill="#334155">/manage/</text><line x1="170" y1="60.0" x2="268" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#0b8a5c" stroke-width="1.6" fill="#e4f7ee"><circle cx="290" cy="60.0" r="16"/><path d="M286 40.0l6 4-6 4" fill="none"/></g><text x="290" y="92.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b8a5c">SalesStatisticsControl</text><line x1="308" y1="60.0" x2="452" y2="26.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="26.0" r="13"/><line x1="459" y1="42.0" x2="485" y2="42.0"/></g><text x="494" y="30.0" font-size="11" font-weight="700" fill="#0f172a">ORDER</text><line x1="308" y1="60.0" x2="452" y2="60.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="60.0" r="13"/><line x1="459" y1="76.0" x2="485" y2="76.0"/></g><text x="494" y="64.0" font-size="11" font-weight="700" fill="#0f172a">SUB_ORDER</text><line x1="308" y1="60.0" x2="452" y2="94.0" stroke="#64748b" marker-end="url(#ar)"/><g stroke="#b87400" stroke-width="1.6" fill="#fff3d9"><circle cx="472" cy="94.0" r="13"/><line x1="459" y1="110.0" x2="485" y2="110.0"/></g><text x="494" y="98.0" font-size="11" font-weight="700" fill="#0f172a">PAYMENT</text></svg></div>
+    <table class="spec">
+      <tr><th>Дэлгэц (Boundary)</th><td><code>/manage/</code></td></tr>
+      <tr><th>Гол үйлдэл</th><td><b>— (зөвхөн харах)</b> (нэг дэлгэцэнд нэг гол товч)</td></tr>
+      <tr><th>Мэдээллийн бүлэг</th><td><b class="good">3</b> / 7: Нийт борлуулалт · Төлөгдсөн захиалга · Дэлгүүр тус бүрээр</td></tr>
+      <tr><th>Control</th><td>13 нийт · 12 эхний дэлгэцэнд · 0 бөглөх талбар · 3.7 бит</td></tr>
+      <tr><th>Төсөв</th><td class="good">эхний дэлгэцэнд ≤ 63 control (харах дэлгэц) · ✓ багтсан</td></tr>
+      <tr><th>Авсан санаа</th><td>Нийт борлуулалт, төлөгдсөн захиалга, дэлгүүр тус бүрээр (зураасан график)</td></tr>
+      <tr><th>Давуу тал</th><td>Тоонууд нэг дэлгэцэнд.</td></tr>
+      <tr><th>Control class</th><td><code>SalesStatisticsControl</code></td></tr>
+      <tr><th>Хэрэгжүүлсэн view</th><td><code>dashboard (platform_stats)</code></td></tr>
+      <tr><th>Entity (ER)</th><td><code>ORDER, SUB_ORDER, PAYMENT</code></td></tr>
+    </table>
+  </div>
+  <figure class="win"><div class="bar3"><i></i><i></i><i></i><span>/manage/</span></div><div class="view"><img src="mockups/16b-admin-statistics-totals.png" alt="Борлуулалтын статистик харах" loading="lazy"></div></figure>
+</div>
+</article>
+<p class="note">Дахин үүсгэх: <code>scripts/make_mockups.sh</code> → <code>python3 scripts/build_ux_page.py</code> → <code>node scripts/build_mockups_pdf.mjs focus-ux</code></p>
+</main></body></html>

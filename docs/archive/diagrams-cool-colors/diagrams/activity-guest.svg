@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2108 560" width="2108" height="560" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13">
+<rect width="2108" height="560" fill="#fff"/>
+<text x="24" y="32" font-size="18" font-weight="700" fill="#0F172A">Зочин · UC1 Бараа хайж үзэх, UC2 Бүртгүүлэх</text>
+<rect x="24" y="56" width="2068" height="250" fill="#F1F5F9" fill-opacity="0.45" stroke="#94A3B8"/>
+<rect x="24" y="56" width="44" height="250" fill="#F1F5F9" stroke="#94A3B8"/>
+<text transform="translate(51 181) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#334155">Зочин</text>
+<rect x="24" y="306" width="2068" height="230" fill="#D1FAE5" fill-opacity="0.45" stroke="#059669"/>
+<rect x="24" y="306" width="44" height="230" fill="#D1FAE5" stroke="#059669"/>
+<text transform="translate(51 421) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Систем</text>
+<polyline points="210,128 284,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="284,128 275.0,132.6 275.0,123.4" fill="#475569"/>
+<polyline points="452,128 484,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="484,128 475.0,132.6 475.0,123.4" fill="#475569"/>
+<polyline points="652,128 666,128 666,378 684,378" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="684,378 675.0,382.6 675.0,373.4" fill="#475569"/>
+<polyline points="852,378 866,378 866,128 884,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="884,128 875.0,132.6 875.0,123.4" fill="#475569"/>
+<polyline points="1052,128 1066,128 1066,378 1084,378" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1084,378 1075.0,382.6 1075.0,373.4" fill="#475569"/>
+<polyline points="1252,378 1255,378 1255,128 1273,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1273,128 1264.0,132.6 1264.0,123.4" fill="#475569"/>
+<polyline points="1463,128 1526,128" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1526,128 1517.0,132.6 1517.0,123.4" fill="#475569"/>
+<polyline points="1368,174 1368,214" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1368,214 1363.4,205.0 1372.6,205.0" fill="#475569"/>
+<polyline points="1452,247 1568,247 1568,332" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1568,332 1563.4,323.0 1572.6,323.0" fill="#475569"/>
+<polyline points="1568,424 1568,464" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1568,464 1563.4,455.0 1572.6,455.0" fill="#475569"/>
+<polyline points="1484,487 1462,487 1462,297 1368,297 1368,280" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1368,280 1372.6,289.0 1363.4,289.0" fill="#475569"/>
+<polyline points="1663,378 1684,378" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1684,378 1675.0,382.6 1675.0,373.4" fill="#475569"/>
+<polyline points="1852,378 1926,378" fill="none" stroke="#475569" stroke-width="1.5" stroke-linejoin="round" />
+<polygon points="1926,378 1917.0,382.6 1917.0,373.4" fill="#475569"/>
+<rect x="126" y="112" width="84" height="32" rx="16" fill="#1E293B"/><text x="168" y="132.55" text-anchor="middle" fill="#fff" font-weight="600">Эхлэх</text>
+<rect x="284" y="103" width="168" height="50" rx="9" fill="#fff" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="368" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" letter-spacing=".04em">UC1</text>
+<text x="368" y="140.55" text-anchor="middle" fill="#0F172A" font-weight="600">Нүүр хуудас нээх</text>
+<rect x="484" y="95" width="168" height="66" rx="9" fill="#fff" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="568" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" letter-spacing=".04em">UC1</text>
+<text x="568" y="132.55" text-anchor="middle" fill="#0F172A" font-weight="600">Хайх, ангилал, үнэ,</text><text x="568" y="148.55" text-anchor="middle" fill="#0F172A" font-weight="600">дэлгүүрээр шүүх</text>
+<rect x="684" y="353" width="168" height="50" rx="9" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="768" y="374.55" text-anchor="middle" fill="#0F172A" font-weight="400">Тохирох барааны</text><text x="768" y="390.55" text-anchor="middle" fill="#0F172A" font-weight="400">жагсаалт харуулах</text>
+<rect x="884" y="95" width="168" height="66" rx="9" fill="#fff" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="968" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" letter-spacing=".04em">UC1</text>
+<text x="968" y="132.55" text-anchor="middle" fill="#0F172A" font-weight="600">Бараа сонгож</text><text x="968" y="148.55" text-anchor="middle" fill="#0F172A" font-weight="600">дэлгэрэнгүй үзэх</text>
+<rect x="1084" y="345" width="168" height="66" rx="9" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="1168" y="366.55" text-anchor="middle" fill="#0F172A" font-weight="400">Зураг, үнэ,</text><text x="1168" y="382.55" text-anchor="middle" fill="#0F172A" font-weight="400">дэлгүүр, үнэлгээ</text><text x="1168" y="398.55" text-anchor="middle" fill="#0F172A" font-weight="400">харуулах</text>
+<polygon points="1368,82 1463,128 1368,174 1273,128" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/><text x="1368" y="132.55" text-anchor="middle" fill="#075985" font-weight="600">Захиалах уу?</text>
+<rect x="1526" y="112" width="84" height="32" rx="16" fill="#D1FAE5" stroke="#059669" stroke-width="2"/><text x="1568" y="132.55" text-anchor="middle" fill="#064E3B" font-weight="600">Дуусах</text>
+<rect x="1284" y="214" width="168" height="66" rx="9" fill="#fff" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="1368" y="229" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" letter-spacing=".04em">UC2</text>
+<text x="1368" y="251.55" text-anchor="middle" fill="#0F172A" font-weight="600">Бүртгэлийн мэдээлэл</text><text x="1368" y="267.55" text-anchor="middle" fill="#0F172A" font-weight="600">оруулах</text>
+<polygon points="1568,332 1663,378 1568,424 1473,378" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/><text x="1568" y="374.55" text-anchor="middle" fill="#075985" font-weight="600">Мэдээлэл зөв</text><text x="1568" y="390.55" text-anchor="middle" fill="#075985" font-weight="600">үү?</text>
+<rect x="1484" y="464" width="168" height="46" rx="9" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="1568" y="491.55" text-anchor="middle" fill="#1E3A8A" font-weight="400">Алдаа харуулах</text>
+<rect x="1684" y="353" width="168" height="50" rx="9" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="1768" y="374.55" text-anchor="middle" fill="#0F172A" font-weight="400">Хэрэглэгч үүсгэж</text><text x="1768" y="390.55" text-anchor="middle" fill="#0F172A" font-weight="400">нэвтрүүлэх</text>
+<rect x="1926" y="362" width="84" height="32" rx="16" fill="#D1FAE5" stroke="#059669" stroke-width="2"/><text x="1968" y="382.55" text-anchor="middle" fill="#064E3B" font-weight="600">Дуусах</text>
+<rect x="1476.5" y="107" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1494.5" y="119" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Үгүй</text>
+<rect x="1372" y="182" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1376" y="194" text-anchor="start" font-size="12" font-weight="600" fill="#334155">Тийм</text>
+<rect x="1572" y="432" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1576" y="444" text-anchor="start" font-size="12" font-weight="600" fill="#334155">Үгүй</text>
+<rect x="1655.5" y="357" width="36" height="17" rx="4" fill="#fff" fill-opacity=".92"/><text x="1673.5" y="369" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Тийм</text>
+</svg>

@@ -1,0 +1,20 @@
+{% extends 'market/base.html' %}
+{% load market_extras %}
+{% block title %}Админ нэвтрэх{% endblock %}
+{% block content %}
+{% include 'market/partials/auth_shell_open.html' with kicker='Платформын админ' title_a='Админ' title_b='нэвтрэх' sub='Дэлгүүр баталгаажуулах, ангилал, борлуулалтын статистик.' %}
+    <form method="post" class="space-y-3" data-validate novalidate>{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% if form.non_field_errors %}<p role="alert" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 dark:bg-red-500/10 dark:text-red-400">{{ form.non_field_errors.0 }}</p>{% endif %}
+      {% include 'market/partials/field.html' with f=form.username %}
+      {% include 'market/partials/field.html' with f=form.password %}
+      <button class="press flex w-full items-center justify-center rounded-full bg-mk px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-mk-hover">Нэвтрэх</button>
+    </form>
+  </section>
+</div>
+<p class="mt-5 text-center"><a href="{% url 'market:home' %}" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-mk dark:text-slate-400">{% icon 'chevron-left' 15 %} Нүүр хуудас руу буцах</a></p>
+{% endblock %}
+
+{% block site_header %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block site_nav %}{% endblock %}

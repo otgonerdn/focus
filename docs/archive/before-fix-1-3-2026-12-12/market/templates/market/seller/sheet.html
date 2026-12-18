@@ -1,0 +1,12 @@
+{% load market_extras %}<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><title>Хүргэлтийн хуудас · {{ store.name }}</title>
+<style>body{font:13px/1.45 system-ui,sans-serif;margin:24px;color:#0f172a}h1{font-size:18px;margin:0 0 4px}table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9;font-size:12px}@media print{body{margin:0}}</style></head>
+<body onload="window.print()">
+<h1>{{ store.name }} — хүргэлтийн хуудас</h1><div>{{ today|date:"Y.m.d" }}</div>
+<table><thead><tr><th>№</th><th>Захиалга</th><th>Утас</th><th>Хаяг</th><th>Бараа</th><th>Дүн</th></tr></thead><tbody>
+{% for s in rows %}<tr><td>{{ forloop.counter }}</td><td>{{ s.order.order_number }}</td><td>{{ s.delivery.phone|phone }}</td>
+<td>{{ s.delivery.address }}{% if s.delivery.note %}<br><em>{{ s.delivery.note }}</em>{% endif %}</td>
+<td>{% for it in s.items.all %}{{ it.name }} × {{ it.quantity }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td><td>{{ s.sub_total|mnt }}</td></tr>
+{% empty %}<tr><td colspan="6">Хүргэх захиалга алга.</td></tr>{% endfor %}
+</tbody></table></body></html>
