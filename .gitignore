@@ -12,3 +12,5 @@ __pycache__/
 .DS_Store
 focus_app/build/
 focus_app/.dart_tool/
+.coverage
+htmlcov/
