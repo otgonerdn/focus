@@ -1,3 +1,4 @@
+from django.core.cache import cache
 from django.test import TestCase
 from django.urls import reverse
 
@@ -133,6 +134,9 @@ class GuestCartTests(TestCase):
 
 
 class AccessTests(TestCase):
+    def setUp(self):
+        cache.clear()  # login rate-limit counters are per-process and outlive a single test otherwise
+
     def test_login_required_pages_redirect(self):
         for name in ('market:checkout', 'market:orders', 'market:profile', 'market:seller', 'market:manage'):
             r = self.client.get(reverse(name))
@@ -158,6 +162,25 @@ class AccessTests(TestCase):
 
     def test_logout_requires_post(self):
         self.assertEqual(self.client.get(reverse('market:logout')).status_code, 405)
+
+    def test_login_is_locked_out_after_too_many_wrong_passwords(self):
+        make_customer('99887766')
+        for _ in range(5):
+            self.client.post(reverse('market:login'), {'phone': '99887766', 'password': 'nope'})
+        r = self.client.post(reverse('market:login'), {'phone': '99887766', 'password': PASSWORD})
+        self.assertContains(r, 'оролдлого хэт олон')
+        self.assertFalse(r.wsgi_request.user.is_authenticated)
+
+    def test_successful_login_clears_the_failure_count(self):
+        make_customer('99887766')
+        for _ in range(3):
+            self.client.post(reverse('market:login'), {'phone': '99887766', 'password': 'nope'})
+        self.client.post(reverse('market:login'), {'phone': '99887766', 'password': PASSWORD})
+        self.client.logout()
+        for _ in range(3):
+            self.client.post(reverse('market:login'), {'phone': '99887766', 'password': 'nope'})
+        r = self.client.post(reverse('market:login'), {'phone': '99887766', 'password': PASSWORD})
+        self.assertTrue(r.wsgi_request.user.is_authenticated)
 
 
 class CheckoutFlowTests(TestCase):
@@ -296,8 +319,16 @@ class SellerCenterTests(TestCase):
 class AdminPanelTests(TestCase):
     def setUp(self):
         from django.contrib.auth import get_user_model
+        cache.clear()
         get_user_model().objects.create_user('admin', password=PASSWORD, is_staff=True)
         self.store = make_store('88001234', 'Nova', status=StoreStatus.PENDING)
+
+    def test_admin_login_is_locked_out_after_too_many_wrong_passwords(self):
+        for _ in range(5):
+            self.client.post(reverse('market:manage_login'), {'username': 'admin', 'password': 'nope'})
+        r = self.client.post(reverse('market:manage_login'), {'username': 'admin', 'password': PASSWORD})
+        self.assertContains(r, 'оролдлого хэт олон')
+        self.assertFalse(r.wsgi_request.user.is_authenticated)
 
     def test_staff_approves_store_and_it_goes_live(self):
         self.client.login(username='admin', password=PASSWORD)

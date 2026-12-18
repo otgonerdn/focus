@@ -11,7 +11,11 @@ from django.contrib.auth import login
 from .decorators import extras_only, staff_required
 from .forms import AdminLoginForm
 from .models import Category, Order, PaymentMethod, PaymentStatus, PlatformSettings, ProductStatus, Settlement, Store, StoreStatus
-from .services import ServiceError, cancel_unpaid, delete_category, save_category, commission_of, confirm_transfer, platform_stats, money_axis, sales_by_category, sales_by_day, settle_store, store_balances
+from .services import (
+    ServiceError, cancel_unpaid, check_login_rate_limit, commission_of, confirm_transfer, delete_category, money_axis,
+    platform_stats, record_login_failure, record_login_success, sales_by_category, sales_by_day, save_category,
+    settle_store, store_balances,
+)
 from .trust import watchlist
 from .templatetags.market_extras import money as money_text
 
@@ -21,10 +25,19 @@ def login_view(request):
     if request.user.is_authenticated and request.user.is_staff:
         return redirect('market:manage')
     form = AdminLoginForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
-        login(request, form.cleaned_data['user'])
-        nxt = request.POST.get('next') or ''
-        return redirect(nxt if nxt.startswith('/manage/') else 'market:manage')
+    if request.method == 'POST':
+        key = (request.POST.get('username') or 'admin').strip().lower()
+        try:
+            check_login_rate_limit(key)
+        except ServiceError as e:
+            form.add_error(None, str(e))
+        else:
+            if form.is_valid():
+                record_login_success(key)
+                login(request, form.cleaned_data['user'])
+                nxt = request.POST.get('next') or ''
+                return redirect(nxt if nxt.startswith('/manage/') else 'market:manage')
+            record_login_failure(key)
     return render(request, 'market/manage/login.html', {'form': form, 'next': request.GET.get('next', '')})
 
 

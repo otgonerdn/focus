@@ -14,6 +14,7 @@ from typing import Iterable
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Avg, Count, F, Q, Sum
 from django.utils import timezone
@@ -48,6 +49,27 @@ def is_valid_phone(raw: str) -> bool:
 def format_phone(raw: str) -> str:
     p = normalize_phone(raw)
     return f'{p[:4]} {p[4:]}' if len(p) == 8 else raw
+
+
+LOGIN_MAX_ATTEMPTS = 5
+LOGIN_LOCKOUT_SECONDS = 15 * 60
+
+
+def check_login_rate_limit(key: str) -> None:
+    """Raises if `key` (a phone number or admin username) has just failed to log in too many times."""
+    if cache.get(f'login-fail:{key}', 0) >= LOGIN_MAX_ATTEMPTS:
+        raise ServiceError('Нэвтрэх оролдлого хэт олон удаа амжилтгүй боллоо. 15 минутын дараа дахин оролдоно уу.')
+
+
+def record_login_failure(key: str) -> None:
+    try:
+        cache.incr(f'login-fail:{key}')
+    except ValueError:
+        cache.set(f'login-fail:{key}', 1, LOGIN_LOCKOUT_SECONDS)
+
+
+def record_login_success(key: str) -> None:
+    cache.delete(f'login-fail:{key}')
 
 
 @transaction.atomic
