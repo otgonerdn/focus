@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: flake8 market/ manage.py focus/
+      # Pre-existing files predate the Black convention and are reformatted separately
+      # (see CONTRIBUTING.md); only files this PR touches must already be Black-clean.
+      - name: black --check (changed files only)
+        run: |
+          git fetch origin ${{ github.event.repository.default_branch }} --depth=1
+          changed=$(git diff --name-only origin/${{ github.event.repository.default_branch }}...HEAD -- '*.py' | grep -v -E '(migrations/|focus_app/)' || true)
+          if [ -n "$changed" ]; then black --check $changed; else echo "no changed Python files"; fi
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - run: coverage run --source=market manage.py test market
+      - run: coverage report --fail-under=85
+      - if: matrix.python-version == '3.12'
+        run: coverage html
+      - if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html
+          path: htmlcov/
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: pip-audit -r requirements.txt
