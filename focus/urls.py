@@ -14,3 +14,4 @@ if not settings.DEBUG and settings.SERVE_MEDIA:
     urlpatterns += [re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT})]
 
 handler404 = 'market.views_shop.not_found'
+handler500 = 'market.views_shop.server_error'

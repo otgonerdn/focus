@@ -10,6 +10,20 @@ from .factories import PASSWORD, make_customer, make_product, make_store
 ADDRESS = {'region': 'Улаанбаатар', 'district': 'Сүхбаатар', 'khoroo': '1-р хороо', 'details': 'Peace Tower 12 тоот'}
 
 
+class ErrorPageTests(TestCase):
+    def test_server_error_page_is_in_mongolian_and_hides_the_traceback(self):
+        from django.contrib.auth.models import AnonymousUser
+        from django.test import RequestFactory
+
+        from market.views_shop import server_error
+        request = RequestFactory().get('/')
+        request.user = AnonymousUser()
+        r = server_error(request)
+        self.assertEqual(r.status_code, 500)
+        self.assertContains(r, 'Дотоод алдаа', status_code=500)
+        self.assertNotContains(r, 'Traceback', status_code=500)
+
+
 class PublicPagesTests(TestCase):
     def setUp(self):
         self.store = make_store(name='Mobi')
