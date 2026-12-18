@@ -111,3 +111,15 @@ node scripts/build_mockups_pdf.mjs focus-ux  # docs/focus-ux.pdf
 .venv/bin/python manage.py shell -c "from market.services import expire_unpaid; print(expire_unpaid(30))"
 ```
 
+## Хөгжүүлэлтийн баг
+
+«Програм хангамж хөгжүүлэлтийн процесс» хичээлийн лабораторийн ажлуудыг энэ төсөл дээр ганцаараа
+гүйцэтгэж байгаа тул Scrum-ийн бүх үүргийг нэг хүн хавсран гүйцэтгэнэ:
+
+| Гишүүн | Үүрэг |
+|---|---|
+| Д. Отгон-Эрдэнэ | Product Owner, Scrum Master, Developer (ганц гишүүнтэй баг) |
+
+Хөгжүүлэлтийн урсгал, commit/branch конвенц, Definition of Done, код хянах чиглэл:
+[CONTRIBUTING.md](CONTRIBUTING.md). Лабораторийн ажлын тайлангууд: `docs/lab-reports/`.
+
