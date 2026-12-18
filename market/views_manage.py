@@ -146,7 +146,7 @@ def confirm_transfer_view(request, pk):
 def cancel_order_view(request, pk):
     order = get_object_or_404(Order, pk=pk)
     try:
-        cancel_unpaid(order)
+        cancel_unpaid(order, reason=request.POST.get('reason', '').strip())
         messages.info(request, f'{order.order_number}: захиалга цуцлагдлаа, бараа нөөцөд буцлаа.')
     except ServiceError as e:
         messages.error(request, str(e))

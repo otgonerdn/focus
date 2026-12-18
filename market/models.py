@@ -370,6 +370,7 @@ class Order(models.Model):
     payment_method = models.CharField(max_length=8, choices=PaymentMethod.choices, default=PaymentMethod.TRANSFER)
     region = models.CharField('Аймаг, хот', max_length=40, default='Улаанбаатар')
     zone = models.CharField(max_length=12, default='city', db_index=True)
+    cancel_reason = models.CharField('Цуцалсан шалтгаан', max_length=240, blank=True)
     created_at = models.DateTimeField(default=timezone.now, db_index=True)
 
     class Meta:

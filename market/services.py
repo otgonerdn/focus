@@ -18,7 +18,7 @@ from django.db import transaction
 from django.db.models import Avg, Count, F, Q, Sum
 from django.utils import timezone
 
-from .locations import CAPITAL, ZONE_CITY, ZONE_COUNTRY, ZONE_LABELS, compose_address, is_region, zone_of
+from .locations import CAPITAL, ZONE_CITY, ZONE_COUNTRY, ZONE_LABELS, is_region, zone_of
 from .models import (
     LIVE_STATUSES, NEXT_STATUS, Cart, CartItem, Category, Customer, Delivery, Expense, Income, Order, OrderItem, OrderSource,
     Payment, PaymentMethod, PaymentStatus, PlatformSettings, Payout, Product, ProductStatus, Report, Review, Seller,
@@ -205,7 +205,7 @@ class ShopGroup:
 
     @property
     def goods(self) -> int:
-        return sum(l.total for l in self.lines)
+        return sum(line.total for line in self.lines)
 
     @property
     def delivery(self) -> int:
@@ -355,7 +355,7 @@ class CartService:
         return sorted(by_store.values(), key=lambda g: g.store.name)
 
     def count(self) -> int:
-        return sum(l.quantity for l in self.lines())
+        return sum(line.quantity for line in self.lines())
 
     def totals(self) -> dict:
         groups = self.groups()
@@ -570,7 +570,7 @@ def _book_sale(order: Order, sub: SubOrder) -> None:
 
 
 @transaction.atomic
-def cancel_unpaid(order: Order) -> Order:
+def cancel_unpaid(order: Order, reason: str = '') -> Order:
     """Unpaid orders give their stock back; a paid order can not be cancelled this way.
 
     A cash-on-delivery order can be cancelled until the shop starts packing it.
@@ -585,7 +585,8 @@ def cancel_unpaid(order: Order) -> Order:
     for item in OrderItem.objects.filter(sub_order__order=order).exclude(product=None):
         Product.objects.filter(pk=item.product_id).update(stock=F('stock') + item.quantity)
     order.payment_status = PaymentStatus.FAILED
-    order.save(update_fields=['payment_status'])
+    order.cancel_reason = reason
+    order.save(update_fields=['payment_status', 'cancel_reason'])
     Payment.objects.filter(order=order).update(status=PaymentStatus.FAILED)
     order.sub_orders.update(status=SubStatus.CANCELLED)
     return order

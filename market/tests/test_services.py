@@ -3,7 +3,7 @@ from datetime import date
 from django.test import TestCase
 
 from market.models import (
-    Expense, Income, Order, PaymentStatus, PlatformSettings, Product, ProductStatus, Review, StoreStatus, SubStatus,
+    Expense, Income, Order, PaymentStatus, PlatformSettings, ProductStatus, Review, StoreStatus, SubStatus,
 )
 from market.services import (
     ServiceError, advance_sub_order, cancel_unpaid, commission_of, delivery_for, expire_unpaid, filter_products,
@@ -130,10 +130,12 @@ class OrderFlowTests(TestCase):
 
     def test_stock_is_reserved_and_released_on_cancel(self):
         order = self._order()
-        self.phone.refresh_from_db(); self.hoodie.refresh_from_db()
+        self.phone.refresh_from_db()
+        self.hoodie.refresh_from_db()
         self.assertEqual((self.phone.stock, self.hoodie.stock), (2, 3))
         cancel_unpaid(order)
-        self.phone.refresh_from_db(); self.hoodie.refresh_from_db()
+        self.phone.refresh_from_db()
+        self.hoodie.refresh_from_db()
         self.assertEqual((self.phone.stock, self.hoodie.stock), (3, 5))
         order.refresh_from_db()
         self.assertEqual(order.payment_status, PaymentStatus.FAILED)
@@ -174,6 +176,18 @@ class OrderFlowTests(TestCase):
         cancel_unpaid(order)
         with self.assertRaises(ServiceError):
             mark_paid(order)
+
+    def test_cancel_reason_is_recorded(self):
+        order = self._order()
+        cancel_unpaid(order, reason='Үйлчлүүлэгч татгалзсан')
+        order.refresh_from_db()
+        self.assertEqual(order.cancel_reason, 'Үйлчлүүлэгч татгалзсан')
+
+    def test_cancel_without_reason_leaves_it_blank(self):
+        order = self._order()
+        cancel_unpaid(order)
+        order.refresh_from_db()
+        self.assertEqual(order.cancel_reason, '')
 
     def test_unpaid_orders_expire(self):
         order = self._order()
