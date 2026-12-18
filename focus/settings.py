@@ -121,9 +121,28 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 3600
 
+LOG_DIR = BASE_DIR / 'logs'
+if not DEBUG:
+    LOG_DIR.mkdir(exist_ok=True)
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
-    'handlers': {'console': {'class': 'logging.StreamHandler'}},
-    'root': {'handlers': ['console'], 'level': os.environ.get('DJANGO_LOG_LEVEL', 'WARNING')},
+    'formatters': {'default': {'format': '{asctime} {levelname} {name}: {message}', 'style': '{'}},
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler', 'formatter': 'default'},
+        **({} if DEBUG else {
+            'file': {
+                'class': 'logging.handlers.RotatingFileHandler',
+                'filename': LOG_DIR / 'focus.log',
+                'maxBytes': 5 * 1024 * 1024,
+                'backupCount': 3,
+                'formatter': 'default',
+            },
+        }),
+    },
+    'root': {
+        'handlers': ['console'] if DEBUG else ['console', 'file'],
+        'level': os.environ.get('DJANGO_LOG_LEVEL', 'WARNING'),
+    },
 }

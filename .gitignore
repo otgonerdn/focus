@@ -3,6 +3,7 @@ node_modules/
 db.sqlite3*
 demo.sqlite3*
 backups/
+logs/
 media/
 staticfiles/
 __pycache__/

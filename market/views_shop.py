@@ -79,6 +79,11 @@ def not_found(request, exception=None):
     return render(request, 'market/404.html', status=404)
 
 
+def server_error(request):
+    """`handler500`: a friendly Mongolian page instead of Django's English, trace-showing default."""
+    return render(request, 'market/500.html', status=500)
+
+
 def _category_counts(scope, selected_slug):
     """Parent categories (and the children of the selected one) with how many goods of `scope` each holds."""
     leaf = {r['category_id']: r['n'] for r in scope.order_by().values('category_id').annotate(n=Count('id', distinct=True))}
