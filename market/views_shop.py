@@ -13,7 +13,7 @@ from django.views.decorators.http import require_POST
 
 from .decorators import customer_required, extras_only
 from .forms import CheckoutForm, ReviewForm
-from .locations import CAPITAL, UB_DISTRICTS, ZONE_COUNTRY, compose_address, is_region, zone_of
+from .locations import CAPITAL, UB_DISTRICTS, compose_address, is_region, zone_of
 from .models import (
     LIVE_STATUSES, Category, Favourite, Order, OrderSource, PaymentMethod, PaymentStatus, PlatformSettings, Product, Store, StoreStatus,
     SubOrder, SubStatus,
@@ -21,7 +21,7 @@ from .models import (
 from .trust import trust_of
 from .services import (
     SORTS, CartService, ServiceError, advance_sub_order, cancel_unpaid, filter_products, mark_paid, market_products,
-    normalize_phone, order_tab, payment_options, place_order, receipt_of, report_transfer, reviewable_items,
+    order_tab, payment_options, place_order, receipt_of, report_transfer, reviewable_items,
     submit_review, suggestions, zone_summary, demo_gateway_on, TRANSFER_HOLD_HOURS, receivable,
     receive_sub_order,
 )
@@ -77,8 +77,6 @@ def help_page(request):
 
 def not_found(request, exception=None):
     return render(request, 'market/404.html', status=404)
-
-
 
 
 def _category_counts(scope, selected_slug):
@@ -321,6 +319,7 @@ def categories(request):
                 subs.append({'name': child.name, 'slug': child.slug, 'count': count, 'sample': sample})
     return render(request, 'market/shop/categories.html', {'cats': cats, 'chosen': chosen, 'subs': subs})
 
+
 def _rating_distribution(product):
     """How many 5, 4, 3, 2 and 1 star reviews a product has, with each one's share of all."""
     counts = {row['rating']: row['n'] for row in product.reviews.values('rating').annotate(n=Count('id'))}
@@ -475,7 +474,7 @@ def checkout(request):
         elif summary['blocked']:
             messages.error(request, f'Орон нутаг руу хүргэдэггүй дэлгүүр байна: {", ".join(summary["blocked"])}. Сагснаасаа хасах эсвэл Улаанбаатар хаяг сонгоно уу.')
         else:
-            wanted = {l.product.pk: l.quantity for g in groups for l in g.lines}
+            wanted = {line.product.pk: line.quantity for g in groups for line in g.lines}
             address = compose_address(d['region'], d['district'], d['khoroo'], d['details'])
             try:
                 order = place_order(customer, wanted, d['phone'], address, d['note'], payment_method=chosen, region=d['region'])

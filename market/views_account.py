@@ -7,7 +7,11 @@ from django.views.decorators.http import require_POST
 
 from .decorators import customer_required
 from .forms import OpenStoreForm, PhoneLoginForm, ProfileForm, RegisterForm, SellerRegisterForm
-from .services import CartService, ServiceError, open_store_for, register_customer, register_seller
+from .services import (
+    CartService, ServiceError, check_login_rate_limit, normalize_phone, open_store_for, record_login_failure,
+    record_login_success, register_customer, register_seller,
+)
+
 
 def _next(request, default='market:home'):
     target = request.POST.get('next') or request.GET.get('next') or ''
@@ -25,11 +29,20 @@ def login_view(request):
     if request.user.is_authenticated:
         return redirect(_next(request))
     form = PhoneLoginForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
-        _signin(request, form.cleaned_data['user'])
-        if request.user.is_staff and not request.POST.get('next'):
-            return redirect('market:manage')
-        return redirect(_next(request, 'market:seller' if hasattr(request.user, 'seller') and not hasattr(request.user, 'customer') else 'market:home'))
+    if request.method == 'POST':
+        key = normalize_phone(request.POST.get('phone', '')) or 'login'
+        try:
+            check_login_rate_limit(key)
+        except ServiceError as e:
+            form.add_error(None, str(e))
+        else:
+            if form.is_valid():
+                record_login_success(key)
+                _signin(request, form.cleaned_data['user'])
+                if request.user.is_staff and not request.POST.get('next'):
+                    return redirect('market:manage')
+                return redirect(_next(request, 'market:seller' if hasattr(request.user, 'seller') and not hasattr(request.user, 'customer') else 'market:home'))
+            record_login_failure(key)
     return render(request, 'market/account/login.html', {'form': form, 'next': request.GET.get('next', '')})
 
 

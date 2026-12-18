@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 
-from market.models import Category, Product, Store, StoreStatus
+from market.models import Category, Product, StoreStatus
 from market.services import register_customer, register_seller
 
 User = get_user_model()

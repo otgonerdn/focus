@@ -1,5 +1,4 @@
 import re
-from datetime import date
 
 from django.conf import settings
 from django.contrib import messages
@@ -7,7 +6,7 @@ from django.contrib.auth import update_session_auth_hash
 from django.contrib.auth.forms import PasswordChangeForm
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, F, Q, Sum
+from django.db.models import Count, Q, Sum
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -19,7 +18,7 @@ from .decorators import seller_required, extras_only
 from .forms import ChatOrderForm, ExpenseForm, IncomeForm, ProductForm, SellerProfileForm, StoreSettingsForm
 from .locations import UB_DISTRICTS, compose_address
 from .models import (
-    LIVE_STATUSES, Expense, ExpenseCategory, Income, Order, OrderSource, Payout, PaymentMethod, PaymentStatus, Product, ProductStatus,
+    LIVE_STATUSES, Expense, ExpenseCategory, Income, Order, OrderSource, Payout, PaymentMethod, Product, ProductStatus,
     Report, StockReceipt, StoreStatus, SubOrder, SubStatus,
 )
 from . import planner

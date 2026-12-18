@@ -21,7 +21,7 @@ from django.utils import timezone
 from market import planner
 from market.models import (
     Category, Customer, Delivery, Expense, ExpenseCategory, Income, Order, OrderItem, PaymentMethod, PaymentStatus, PlatformSettings,
-    Product, ProductStatus, Review, Seller, Store, StoreStatus,
+    Product, ProductStatus, Review, Store, StoreStatus,
 )
 from market.services import (
     ServiceError, advance_sub_order, confirm_transfer, mark_paid, place_order, register_customer, register_seller, report_transfer,
@@ -87,7 +87,6 @@ DESCRIPTIONS = {
 
 def describe(cat: str) -> str:
     return DESCRIPTIONS.get(cat, 'Чанартай, өдөр тутамд хэрэглэхэд тохиромжтой.')
-
 
 
 # extra "sold" so these shops come first among the featured ones on the home page

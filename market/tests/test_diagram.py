@@ -6,7 +6,7 @@ from django.urls import reverse
 
 from market.models import Category, Order, PaymentMethod, PaymentStatus, PlatformSettings, Product, StockReceipt, SubStatus
 from market.services import (
-    ServiceError, advance_sub_order, cancel_unpaid, confirm_transfer, delete_category, expire_unpaid, place_order, receive_stock,
+    ServiceError, advance_sub_order, confirm_transfer, delete_category, expire_unpaid, place_order, receive_stock,
     save_category, set_price, submit_review,
 )
 
