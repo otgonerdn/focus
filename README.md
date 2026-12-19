@@ -1,7 +1,7 @@
 # Focus — олон дэлгүүрийн нэгдсэн цахим худалдааны систем
 
 Олон борлуулагч нэг платформ дээр дэлгүүрээ нээж, худалдан авагч олон дэлгүүрийн барааг нэг сагсанд хийж, нэг
-захиалгаар авдаг marketplace. Django 4.2 + Tailwind v4. Систем нь use case диаграмын 4 actor (Зочин, Хэрэглэгч,
+захиалгаар авдаг marketplace. Django 5.2 LTS + Tailwind v4. Систем нь use case диаграмын 4 actor (Зочин, Хэрэглэгч,
 Борлуулагч, Админ), 15 use case-ийг хэрэгжүүлнэ.
 
 ## Ажиллуулах
@@ -12,7 +12,7 @@ npm install && npm run build:css               # Tailwind CSS -> market/static/m
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py seed_demo --photos  # жишээ ангилал, 2 дэлгүүр, 16 бараа, захиалга
 .venv/bin/python manage.py runserver           # http://127.0.0.1:8000/
-.venv/bin/python manage.py test market         # 325 тест
+.venv/bin/python manage.py test market         # 363 тест
 ```
 
 `seed_demo`-ийн сонголтууд:
