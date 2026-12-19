@@ -21,9 +21,9 @@ from django.utils import timezone
 
 from .locations import CAPITAL, ZONE_CITY, ZONE_COUNTRY, ZONE_LABELS, is_region, zone_of
 from .models import (
-    LIVE_STATUSES, NEXT_STATUS, Cart, CartItem, Category, Customer, Delivery, Expense, Income, Order, OrderItem, OrderSource,
-    Payment, PaymentMethod, PaymentStatus, PlatformSettings, Payout, Product, ProductStatus, Report, Review, Seller,
-    Settlement, StockReceipt, Store, StoreStatus, SubOrder, SubStatus, latin_slug,
+    LIVE_STATUSES, NEXT_STATUS, Cart, CartItem, Category, Customer, Delivery, Expense, Income, LoginAttempt, Order,
+    OrderItem, OrderSource, Payment, PaymentMethod, PaymentStatus, PlatformSettings, Payout, Product, ProductStatus,
+    Report, Review, Seller, Settlement, StockReceipt, Store, StoreStatus, SubOrder, SubStatus, latin_slug,
 )
 
 User = get_user_model()
@@ -66,10 +66,17 @@ def record_login_failure(key: str) -> None:
         cache.incr(f'login-fail:{key}')
     except ValueError:
         cache.set(f'login-fail:{key}', 1, LOGIN_LOCKOUT_SECONDS)
+    LoginAttempt.objects.create(identifier=key, success=False)
 
 
 def record_login_success(key: str) -> None:
     cache.delete(f'login-fail:{key}')
+    LoginAttempt.objects.create(identifier=key, success=True)
+
+
+def recent_login_attempts(key: str, limit: int = 5) -> list[LoginAttempt]:
+    """A customer's own last sign-in tries, newest first, for the profile page's history table (Lab 10)."""
+    return list(LoginAttempt.objects.filter(identifier=key)[:limit])
 
 
 @transaction.atomic

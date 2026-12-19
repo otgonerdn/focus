@@ -65,6 +65,21 @@ class PlatformSettings(models.Model):
 # ---------------------------------------------------------------- people
 
 
+class LoginAttempt(models.Model):
+    """One sign-in try (phone or admin username), kept so a customer can see their own recent history."""
+    identifier = models.CharField('Нэвтрэх нэр', max_length=32, db_index=True)
+    success = models.BooleanField('Амжилттай')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Нэвтрэх оролдлого'
+        verbose_name_plural = 'Нэвтрэх оролдлогууд'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.identifier}: {"OK" if self.success else "X"} ({self.created_at:%Y-%m-%d %H:%M})'
+
+
 class Customer(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='customer')
     phone = models.CharField('Утас', max_length=8, unique=True, validators=[phone_validator])

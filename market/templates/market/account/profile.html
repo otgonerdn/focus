@@ -31,5 +31,24 @@
     <button class="press rounded-full bg-mk px-6 py-2.5 text-sm font-bold text-white hover:bg-mk-hover">Хадгалах</button>
   </form>
   {% endif %}
+
+  {% if login_history %}
+  <div class="mk-card space-y-3 p-5">
+    <h2 class="text-sm font-bold">Нэвтрэх түүх</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead><tr class="text-slate-400"><th class="pb-2 font-medium">Огноо</th><th class="pb-2 font-medium">Төлөв</th></tr></thead>
+        <tbody>
+          {% for a in login_history %}
+          <tr class="border-t border-mk-line dark:border-slate-800">
+            <td class="py-2 text-slate-500 dark:text-slate-400">{{ a.created_at|date:'Y-m-d H:i' }}</td>
+            <td class="py-2"><span class="rounded-full px-2.5 py-1 text-[11px] font-semibold {% if a.success %}bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300{% else %}bg-red-100 text-red-600 dark:bg-red-500/10 dark:text-red-400{% endif %}">{% if a.success %}Амжилттай{% else %}Амжилтгүй{% endif %}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endif %}
 </div>
 {% endblock %}

@@ -9,7 +9,7 @@ from .decorators import customer_required
 from .forms import OpenStoreForm, PhoneLoginForm, ProfileForm, RegisterForm, SellerRegisterForm
 from .services import (
     CartService, ServiceError, check_login_rate_limit, normalize_phone, open_store_for, record_login_failure,
-    record_login_success, register_customer, register_seller,
+    record_login_success, recent_login_attempts, register_customer, register_seller,
 )
 
 
@@ -68,9 +68,10 @@ def logout_view(request):
 
 @customer_required
 def profile(request):
+    history = recent_login_attempts(request.user.username)
     if not settings.FOCUS_EXTRAS:
         # no use case edits a name or an address: the address is asked and kept at checkout (UC4a), so nothing is saved here
-        return render(request, 'market/account/profile.html')
+        return render(request, 'market/account/profile.html', {'login_history': history})
     form = ProfileForm(request.POST or None, instance=request.user.customer)
     if request.method == 'POST' and form.is_valid():
         form.save()
@@ -78,7 +79,7 @@ def profile(request):
         request.user.save(update_fields=['first_name'])
         messages.success(request, 'Өөрчлөлт хадгалагдлаа.')
         return redirect('market:profile')
-    return render(request, 'market/account/profile.html', {'form': form})
+    return render(request, 'market/account/profile.html', {'form': form, 'login_history': history})
 
 
 def seller_register(request):
